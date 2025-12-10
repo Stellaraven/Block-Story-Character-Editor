@@ -1,0 +1,2350 @@
+{
+  "meta": {
+    "total_count": 79,
+    "categories": {
+      "0": {
+        "name": "Player",
+        "count": 11
+      },
+      "1": {
+        "name": "Creative",
+        "count": 10
+      },
+      "2": {
+        "name": "Combat",
+        "count": 27
+      },
+      "3": {
+        "name": "Collect",
+        "count": 31
+      }
+    },
+    "hidden_count": 8,
+    "quest_locked_count": 8
+  },
+  "achievements": [
+    {
+      "id": "Player_001",
+      "title": "Apprentice Blockster",
+      "title_cn": "学徒方块",
+      "category": "Player",
+      "category_id": 0,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "player",
+        "description": "达到等级 25",
+        "parameters": {
+          "level": "25"
+        },
+        "description_en": "Reach Level 25"
+      },
+      "rewards": [
+        {
+          "type": "item",
+          "description": "Diamond x5",
+          "parameters": {
+            "item": "Diamond",
+            "count": "5"
+          },
+          "description_en": "Diamond x5"
+        }
+      ]
+    },
+    {
+      "id": "Player_002",
+      "title": "Journeyman Blockster",
+      "title_cn": "熟练方块",
+      "category": "Player",
+      "category_id": 0,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "player",
+        "description": "达到等级 50",
+        "parameters": {
+          "level": "50"
+        },
+        "description_en": "Reach Level 50"
+      },
+      "rewards": [
+        {
+          "type": "item",
+          "description": "Diamond x10",
+          "parameters": {
+            "item": "Diamond",
+            "count": "10"
+          },
+          "description_en": "Diamond x10"
+        }
+      ]
+    },
+    {
+      "id": "Player_003",
+      "title": "Heroic Blockster",
+      "title_cn": "英雄方块",
+      "category": "Player",
+      "category_id": 0,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "player",
+        "description": "达到等级 100",
+        "parameters": {
+          "level": "100"
+        },
+        "description_en": "Reach Level 100"
+      },
+      "rewards": [
+        {
+          "type": "item",
+          "description": "Diamond x25",
+          "parameters": {
+            "item": "Diamond",
+            "count": "25"
+          },
+          "description_en": "Diamond x25"
+        }
+      ]
+    },
+    {
+      "id": "Player_004",
+      "title": "Legendary Blockster",
+      "title_cn": "传奇方块",
+      "category": "Player",
+      "category_id": 0,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "player",
+        "description": "达到等级 200",
+        "parameters": {
+          "level": "200"
+        },
+        "description_en": "Reach Level 200"
+      },
+      "rewards": [
+        {
+          "type": "item",
+          "description": "Diamond x50",
+          "parameters": {
+            "item": "Diamond",
+            "count": "50"
+          },
+          "description_en": "Diamond x50"
+        }
+      ]
+    },
+    {
+      "id": "Player_005",
+      "title": "Heroic Pathfinder",
+      "title_cn": "英雄矿工",
+      "category": "Player",
+      "category_id": 0,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "travel",
+        "description": "步行 100000 米 (100.0公里)",
+        "parameters": {
+          "type": "Walk",
+          "distance": "100000"
+        },
+        "description_en": "Walk 100000 meters"
+      },
+      "rewards": [
+        {
+          "type": "item",
+          "description": "Diamond x25",
+          "parameters": {
+            "item": "Diamond",
+            "count": "25"
+          },
+          "description_en": "Diamond x25"
+        }
+      ]
+    },
+    {
+      "id": "Player_006",
+      "title": "Legendary Discoverer",
+      "title_cn": "传奇矿工",
+      "category": "Player",
+      "category_id": 0,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "travel",
+        "description": "骑乘生物行驶 50000 米 (50.0公里)",
+        "parameters": {
+          "type": "Mount",
+          "distance": "50000"
+        },
+        "description_en": "Travel 50000 meters while mounted"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Snowman",
+          "parameters": {
+            "recipe": "Snowman"
+          },
+          "description_en": "Unlock recipe: Snowman"
+        }
+      ]
+    },
+    {
+      "id": "Player_007",
+      "title": "Stunt Tester",
+      "title_cn": "特技测试员",
+      "category": "Player",
+      "category_id": 0,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "travel",
+        "description": "驾驶载具行驶 25000 米 (25.0公里)",
+        "parameters": {
+          "type": "Vehicle",
+          "distance": "25000"
+        },
+        "description_en": "Drive 25000 meters in vehicle"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Locomotive",
+          "parameters": {
+            "recipe": "Locomotive"
+          },
+          "description_en": "Unlock recipe: Locomotive"
+        }
+      ]
+    },
+    {
+      "id": "Player_008",
+      "title": "Heroic Explorer",
+      "title_cn": "英雄方块",
+      "category": "Player",
+      "category_id": 0,
+      "hidden": true,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "travel",
+        "description": "驾驶载具行驶 75000 米 (75.0公里)",
+        "parameters": {
+          "type": "Vehicle",
+          "distance": "75000"
+        },
+        "description_en": "Drive 75000 meters in vehicle"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Airplane",
+          "parameters": {
+            "recipe": "Airplane"
+          },
+          "description_en": "Unlock recipe: Airplane"
+        }
+      ]
+    },
+    {
+      "id": "Player_009",
+      "title": "Community Service",
+      "title_cn": "社区服务",
+      "category": "Player",
+      "category_id": 0,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "daily",
+        "description": "完成 200 个每日任务",
+        "parameters": {
+          "count": "200"
+        },
+        "description_en": "Complete 200 daily quests"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Rockets",
+          "parameters": {
+            "recipe": "Rockets"
+          },
+          "description_en": "Unlock recipe: Rockets"
+        }
+      ]
+    },
+    {
+      "id": "Player_010",
+      "title": "Grand Giveaway",
+      "title_cn": "大赠品",
+      "category": "Player",
+      "category_id": 0,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "dailygift",
+        "description": "连续领取 20 天每日礼物",
+        "parameters": {
+          "count": "20"
+        },
+        "description_en": "Receive 20 consecutive daily gifts"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Baby Ashkore Soul",
+          "parameters": {
+            "recipe": "Baby Ashkore Soul"
+          },
+          "description_en": "Unlock recipe: Baby Ashkore Soul"
+        }
+      ]
+    },
+    {
+      "id": "Player_011",
+      "title": "World Breaker",
+      "title_cn": "石头打破器",
+      "category": "Player",
+      "category_id": 0,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "dailygift",
+        "description": "连续领取 30 天每日礼物",
+        "parameters": {
+          "count": "30"
+        },
+        "description_en": "Receive 30 consecutive daily gifts"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: 石头打破器",
+          "parameters": {
+            "recipe": "World Breaker"
+          },
+          "description_en": "Unlock recipe: World Breaker"
+        }
+      ]
+    },
+    {
+      "id": "Creative_001",
+      "title": "Apprentice Miner",
+      "title_cn": "学徒矿工",
+      "category": "Creative",
+      "category_id": 1,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "breakblock",
+        "description": "破坏 100 个方块",
+        "parameters": {
+          "count": "100"
+        },
+        "description_en": "Break 100 blocks"
+      },
+      "rewards": [
+        {
+          "type": "item",
+          "description": "Diamond x5",
+          "parameters": {
+            "item": "Diamond",
+            "count": "5"
+          },
+          "description_en": "Diamond x5"
+        }
+      ]
+    },
+    {
+      "id": "Creative_002",
+      "title": "Journeyman Miner",
+      "title_cn": "熟练矿工",
+      "category": "Creative",
+      "category_id": 1,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "breakblock",
+        "description": "破坏 1000 个方块",
+        "parameters": {
+          "count": "1000"
+        },
+        "description_en": "Break 1000 blocks"
+      },
+      "rewards": [
+        {
+          "type": "item",
+          "description": "Diamond x10",
+          "parameters": {
+            "item": "Diamond",
+            "count": "10"
+          },
+          "description_en": "Diamond x10"
+        }
+      ]
+    },
+    {
+      "id": "Creative_003",
+      "title": "Heroic Miner",
+      "title_cn": "英雄矿工",
+      "category": "Creative",
+      "category_id": 1,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "breakblock",
+        "description": "破坏 10000 个方块",
+        "parameters": {
+          "count": "10000"
+        },
+        "description_en": "Break 10000 blocks"
+      },
+      "rewards": [
+        {
+          "type": "item",
+          "description": "Diamond x25",
+          "parameters": {
+            "item": "Diamond",
+            "count": "25"
+          },
+          "description_en": "Diamond x25"
+        }
+      ]
+    },
+    {
+      "id": "Creative_004",
+      "title": "Legendary Miner",
+      "title_cn": "传奇矿工",
+      "category": "Creative",
+      "category_id": 1,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "breakblock",
+        "description": "破坏 100000 个方块",
+        "parameters": {
+          "count": "100000"
+        },
+        "description_en": "Break 100000 blocks"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Miner Helmet",
+          "parameters": {
+            "recipe": "Miner Helmet"
+          },
+          "description_en": "Unlock recipe: Miner Helmet"
+        }
+      ]
+    },
+    {
+      "id": "Creative_005",
+      "title": "Stone Miner",
+      "title_cn": "石头矿工",
+      "category": "Creative",
+      "category_id": 1,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "breakblock",
+        "description": "使用 Dig 破坏 250 个方块",
+        "parameters": {
+          "tool": "Dig",
+          "count": "250"
+        },
+        "description_en": "Break 250 blocks with Dig"
+      },
+      "rewards": [
+        {
+          "type": "item",
+          "description": "Gold Ore x25",
+          "parameters": {
+            "item": "Gold Ore",
+            "count": "25"
+          },
+          "description_en": "Gold Ore x25"
+        }
+      ]
+    },
+    {
+      "id": "Creative_006",
+      "title": "Stone Chopper",
+      "title_cn": "石头刀",
+      "category": "Creative",
+      "category_id": 1,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "breakblock",
+        "description": "使用 Axe 破坏 250 个方块",
+        "parameters": {
+          "tool": "Axe",
+          "count": "250"
+        },
+        "description_en": "Break 250 blocks with Axe"
+      },
+      "rewards": [
+        {
+          "type": "item",
+          "description": "Apple x25",
+          "parameters": {
+            "item": "Apple",
+            "count": "25"
+          },
+          "description_en": "Apple x25"
+        }
+      ]
+    },
+    {
+      "id": "Creative_007",
+      "title": "Stone Breaker",
+      "title_cn": "石头打破器",
+      "category": "Creative",
+      "category_id": 1,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "breakblock",
+        "description": "使用 Hammer 破坏 250 个方块",
+        "parameters": {
+          "tool": "Hammer",
+          "count": "250"
+        },
+        "description_en": "Break 250 blocks with Hammer"
+      },
+      "rewards": [
+        {
+          "type": "item",
+          "description": "Iron Ore x25",
+          "parameters": {
+            "item": "Iron Ore",
+            "count": "25"
+          },
+          "description_en": "Iron Ore x25"
+        }
+      ]
+    },
+    {
+      "id": "Creative_008",
+      "title": "Stone Digger",
+      "title_cn": "石头挖掘机",
+      "category": "Creative",
+      "category_id": 1,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "breakblock",
+        "description": "使用 Shovel 破坏 250 个方块",
+        "parameters": {
+          "tool": "Shovel",
+          "count": "250"
+        },
+        "description_en": "Break 250 blocks with Shovel"
+      },
+      "rewards": [
+        {
+          "type": "item",
+          "description": "Coal Ore x25",
+          "parameters": {
+            "item": "Coal Ore",
+            "count": "25"
+          },
+          "description_en": "Coal Ore x25"
+        }
+      ]
+    },
+    {
+      "id": "Creative_009",
+      "title": "Iron Miner",
+      "title_cn": "钢铁矿工",
+      "category": "Creative",
+      "category_id": 1,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "breakblock",
+        "description": "使用 Iron Dig 破坏 250 个方块",
+        "parameters": {
+          "tool": "Iron Dig",
+          "count": "250"
+        },
+        "description_en": "Break 250 blocks with Iron Dig"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Goblin PickAxe",
+          "parameters": {
+            "recipe": "Goblin PickAxe"
+          },
+          "description_en": "Unlock recipe: Goblin PickAxe"
+        }
+      ]
+    },
+    {
+      "id": "Creative_010",
+      "title": "Goblin Miner",
+      "title_cn": "小妖精矿工",
+      "category": "Creative",
+      "category_id": 1,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "breakblock",
+        "description": "使用 Goblin PickAxe 破坏 500 个方块",
+        "parameters": {
+          "tool": "Goblin PickAxe",
+          "count": "500"
+        },
+        "description_en": "Break 500 blocks with Goblin PickAxe"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Crystal Sword",
+          "parameters": {
+            "recipe": "Crystal Sword"
+          },
+          "description_en": "Unlock recipe: Crystal Sword"
+        }
+      ]
+    },
+    {
+      "id": "Combat_001",
+      "title": "Professional Hunter",
+      "title_cn": "专业猎人",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "使用 Bow 击杀 100 个 任意敌人",
+        "parameters": {
+          "enemy": "Any",
+          "count": "100",
+          "item": "Bow"
+        },
+        "description_en": "Kill 100 Any with Bow"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Fire Arrow",
+          "parameters": {
+            "recipe": "Fire Arrow"
+          },
+          "description_en": "Unlock recipe: Fire Arrow"
+        }
+      ]
+    },
+    {
+      "id": "Combat_002",
+      "title": "Arachnophobia",
+      "title_cn": "蜘蛛恐惧症",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "击杀 100 个 Spider",
+        "parameters": {
+          "enemy": "Spider",
+          "count": "100"
+        },
+        "description_en": "Kill 100 Spider"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Poisoned Arrow",
+          "parameters": {
+            "recipe": "Poisoned Arrow"
+          },
+          "description_en": "Unlock recipe: Poisoned Arrow"
+        }
+      ]
+    },
+    {
+      "id": "Combat_003",
+      "title": "Necrophobia",
+      "title_cn": "蜘蛛恐惧症",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "击杀 100 个 SkeletonDark",
+        "parameters": {
+          "enemy": "SkeletonDark",
+          "count": "100"
+        },
+        "description_en": "Kill 100 SkeletonDark"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Skeletone Helmet",
+          "parameters": {
+            "recipe": "Skeletone Helmet"
+          },
+          "description_en": "Unlock recipe: Skeletone Helmet"
+        }
+      ]
+    },
+    {
+      "id": "Combat_004",
+      "title": "Angelic Avenger",
+      "title_cn": "天使复仇者",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "使用 Angelic Swords 击杀 200 个 任意敌人",
+        "parameters": {
+          "enemy": "Any",
+          "count": "200",
+          "item": "Angelic Swords"
+        },
+        "description_en": "Kill 200 Any with Angelic Swords"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Battle Axe",
+          "parameters": {
+            "recipe": "Battle Axe"
+          },
+          "description_en": "Unlock recipe: Battle Axe"
+        }
+      ]
+    },
+    {
+      "id": "Combat_005",
+      "title": "Ice Sculpturing",
+      "title_cn": "冰雕",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "使用 Battle Axe 击杀 50 个 IceElemental",
+        "parameters": {
+          "enemy": "IceElemental",
+          "count": "50",
+          "item": "Battle Axe"
+        },
+        "description_en": "Kill 50 IceElemental with Battle Axe"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Ice Axe",
+          "parameters": {
+            "recipe": "Ice Axe"
+          },
+          "description_en": "Unlock recipe: Ice Axe"
+        }
+      ]
+    },
+    {
+      "id": "Combat_006",
+      "title": "Fire Extinguisher",
+      "title_cn": "灭火器",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "使用 Ice Axe 击杀 50 个 Barlog",
+        "parameters": {
+          "enemy": "Barlog",
+          "count": "50",
+          "item": "Ice Axe"
+        },
+        "description_en": "Kill 50 Barlog with Ice Axe"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Fire Axe",
+          "parameters": {
+            "recipe": "Fire Axe"
+          },
+          "description_en": "Unlock recipe: Fire Axe"
+        }
+      ]
+    },
+    {
+      "id": "Combat_007",
+      "title": "Scorched Fate",
+      "title_cn": "焦灼的命运",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "使用 Fire Axe 击杀 50 个 SnowBigWorm",
+        "parameters": {
+          "enemy": "SnowBigWorm",
+          "count": "50",
+          "item": "Fire Axe"
+        },
+        "description_en": "Kill 50 SnowBigWorm with Fire Axe"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Dark Axe",
+          "parameters": {
+            "recipe": "Dark Axe"
+          },
+          "description_en": "Unlock recipe: Dark Axe"
+        }
+      ]
+    },
+    {
+      "id": "Combat_008",
+      "title": "3...2...1...Ignition",
+      "title_cn": "3...2...1...点火",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "使用 Rockets 击杀 500 个 任意敌人",
+        "parameters": {
+          "enemy": "Any",
+          "count": "500",
+          "item": "Rockets"
+        },
+        "description_en": "Kill 500 Any with Rockets"
+      },
+      "rewards": [
+        {
+          "type": "item",
+          "description": "Rockets x2500",
+          "parameters": {
+            "item": "Rockets",
+            "count": "2500"
+          },
+          "description_en": "Rockets x2500"
+        }
+      ]
+    },
+    {
+      "id": "Combat_009",
+      "title": "Necromancy",
+      "title_cn": "招亡魂武术",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "击杀 100 个 SkeletonMage",
+        "parameters": {
+          "enemy": "SkeletonMage",
+          "count": "100"
+        },
+        "description_en": "Kill 100 SkeletonMage"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Magic",
+          "parameters": {
+            "recipe": "Magic"
+          },
+          "description_en": "Unlock recipe: Magic"
+        }
+      ]
+    },
+    {
+      "id": "Combat_010",
+      "title": "Thalassophobia",
+      "title_cn": "恐海症",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "击杀 25 个 Megalodon",
+        "parameters": {
+          "enemy": "Megalodon",
+          "count": "25"
+        },
+        "description_en": "Kill 25 Megalodon"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Trident",
+          "parameters": {
+            "recipe": "Trident"
+          },
+          "description_en": "Unlock recipe: Trident"
+        }
+      ]
+    },
+    {
+      "id": "Combat_011",
+      "title": "Dragon Slayer",
+      "title_cn": "屠龙者",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "击杀 25 个 Dragon",
+        "parameters": {
+          "enemy": "Dragon",
+          "count": "25"
+        },
+        "description_en": "Kill 25 Dragon"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Tentackle Magic",
+          "parameters": {
+            "recipe": "Tentackle Magic"
+          },
+          "description_en": "Unlock recipe: Tentackle Magic"
+        }
+      ]
+    },
+    {
+      "id": "Combat_012",
+      "title": "Itsy Bitsy Spider",
+      "title_cn": "水管小蜘蛛",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "击杀 1 个 GiantSpider",
+        "parameters": {
+          "enemy": "GiantSpider",
+          "count": "1"
+        },
+        "description_en": "Kill 1 GiantSpider"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: GiantSpider",
+          "parameters": {
+            "recipe": "GiantSpider"
+          },
+          "description_en": "Unlock recipe: GiantSpider"
+        }
+      ]
+    },
+    {
+      "id": "Combat_013",
+      "title": "Mythical Beast",
+      "title_cn": "神话野兽",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "击杀 1 个 Hydra",
+        "parameters": {
+          "enemy": "Hydra",
+          "count": "1"
+        },
+        "description_en": "Kill 1 Hydra"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Hydra",
+          "parameters": {
+            "recipe": "Hydra"
+          },
+          "description_en": "Unlock recipe: Hydra"
+        }
+      ]
+    },
+    {
+      "id": "Combat_014",
+      "title": "Prehistoric Legend",
+      "title_cn": "史前传说",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "击杀 1 个 TRex",
+        "parameters": {
+          "enemy": "TRex",
+          "count": "1"
+        },
+        "description_en": "Kill 1 TRex"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: TRex",
+          "parameters": {
+            "recipe": "TRex"
+          },
+          "description_en": "Unlock recipe: TRex"
+        }
+      ]
+    },
+    {
+      "id": "Combat_015",
+      "title": "Skull and Bones",
+      "title_cn": "骷髅骨",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "击杀 1 个 DarkBoss",
+        "parameters": {
+          "enemy": "DarkBoss",
+          "count": "1"
+        },
+        "description_en": "Kill 1 DarkBoss"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: DarkBoss",
+          "parameters": {
+            "recipe": "DarkBoss"
+          },
+          "description_en": "Unlock recipe: DarkBoss"
+        }
+      ]
+    },
+    {
+      "id": "Combat_016",
+      "title": "Tasty Frog Legs",
+      "title_cn": "美味的青蛙腿",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "击杀 1 个 Shiva",
+        "parameters": {
+          "enemy": "Shiva",
+          "count": "1"
+        },
+        "description_en": "Kill 1 Shiva"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Shiva",
+          "parameters": {
+            "recipe": "Shiva"
+          },
+          "description_en": "Unlock recipe: Shiva"
+        }
+      ]
+    },
+    {
+      "id": "Combat_017",
+      "title": "Frog Leg Delicacy",
+      "title_cn": "青蛙腿微妙",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "击杀 10 个 Shiva",
+        "parameters": {
+          "enemy": "Shiva",
+          "count": "10"
+        },
+        "description_en": "Kill 10 Shiva"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Drill",
+          "parameters": {
+            "recipe": "Drill"
+          },
+          "description_en": "Unlock recipe: Drill"
+        }
+      ]
+    },
+    {
+      "id": "Combat_018",
+      "title": "Frog Leg Feast",
+      "title_cn": "青蛙腿盛宴",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "击杀 30 个 Shiva",
+        "parameters": {
+          "enemy": "Shiva",
+          "count": "30"
+        },
+        "description_en": "Kill 30 Shiva"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Replicator",
+          "parameters": {
+            "recipe": "Replicator"
+          },
+          "description_en": "Unlock recipe: Replicator"
+        }
+      ]
+    },
+    {
+      "id": "Combat_019",
+      "title": "Slayer of Legends",
+      "title_cn": "传奇杀手",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "击杀 1 个 Ashkore",
+        "parameters": {
+          "enemy": "Ashkore",
+          "count": "1"
+        },
+        "description_en": "Kill 1 Ashkore"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Ashkore",
+          "parameters": {
+            "recipe": "Ashkore"
+          },
+          "description_en": "Unlock recipe: Ashkore"
+        }
+      ]
+    },
+    {
+      "id": "Combat_020",
+      "title": "King of Dragons",
+      "title_cn": "龙王",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "击杀 1 个 DragonLord",
+        "parameters": {
+          "enemy": "DragonLord",
+          "count": "1"
+        },
+        "description_en": "Kill 1 DragonLord"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: DragonLord",
+          "parameters": {
+            "recipe": "DragonLord"
+          },
+          "description_en": "Unlock recipe: DragonLord"
+        }
+      ]
+    },
+    {
+      "id": "Combat_021",
+      "title": "Darkness",
+      "title_cn": "黑暗",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "击杀 20 个 Mati",
+        "parameters": {
+          "enemy": "Mati",
+          "count": "20"
+        },
+        "description_en": "Kill 20 Mati"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Mati Soul",
+          "parameters": {
+            "recipe": "Mati Soul"
+          },
+          "description_en": "Unlock recipe: Mati Soul"
+        }
+      ]
+    },
+    {
+      "id": "Combat_022",
+      "title": "Stone Lifeform",
+      "title_cn": "石头矿工",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "击杀 1 个 SwampGolem",
+        "parameters": {
+          "enemy": "SwampGolem",
+          "count": "1"
+        },
+        "description_en": "Kill 1 SwampGolem"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: SwampGolem",
+          "parameters": {
+            "recipe": "SwampGolem"
+          },
+          "description_en": "Unlock recipe: SwampGolem"
+        }
+      ]
+    },
+    {
+      "id": "Combat_023",
+      "title": "New Tech",
+      "title_cn": "新技术",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "击杀 50 个 Mech",
+        "parameters": {
+          "enemy": "Mech",
+          "count": "50"
+        },
+        "description_en": "Kill 50 Mech"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Mashine Gun",
+          "parameters": {
+            "recipe": "Mashine Gun"
+          },
+          "description_en": "Unlock recipe: Mashine Gun"
+        }
+      ]
+    },
+    {
+      "id": "Combat_024",
+      "title": "Rocket Power",
+      "title_cn": "火箭动力",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "击杀 100 个 Mech",
+        "parameters": {
+          "enemy": "Mech",
+          "count": "100"
+        },
+        "description_en": "Kill 100 Mech"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Goblin Rocket Launcher",
+          "parameters": {
+            "recipe": "Goblin Rocket Launcher"
+          },
+          "description_en": "Unlock recipe: Goblin Rocket Launcher"
+        }
+      ]
+    },
+    {
+      "id": "Combat_025",
+      "title": "Fire Essence",
+      "title_cn": "火焰精华",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "击杀 20 个 Phoenix",
+        "parameters": {
+          "enemy": "Phoenix",
+          "count": "20"
+        },
+        "description_en": "Kill 20 Phoenix"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Onyx Soul",
+          "parameters": {
+            "recipe": "Onyx Soul"
+          },
+          "description_en": "Unlock recipe: Onyx Soul"
+        }
+      ]
+    },
+    {
+      "id": "Combat_026",
+      "title": "Vicious Seal",
+      "title_cn": "恶毒封印",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "击杀 50 个 Phoenix",
+        "parameters": {
+          "enemy": "Phoenix",
+          "count": "50"
+        },
+        "description_en": "Kill 50 Phoenix"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Phoenix Swords",
+          "parameters": {
+            "recipe": "Phoenix Swords"
+          },
+          "description_en": "Unlock recipe: Phoenix Swords"
+        }
+      ]
+    },
+    {
+      "id": "Combat_027",
+      "title": "Moonlight",
+      "title_cn": "月光",
+      "category": "Combat",
+      "category_id": 2,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "kill",
+        "description": "击杀 10 个 Manowar",
+        "parameters": {
+          "enemy": "Manowar",
+          "count": "10"
+        },
+        "description_en": "Kill 10 Manowar"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Phoenix Shield",
+          "parameters": {
+            "recipe": "Phoenix Shield"
+          },
+          "description_en": "Unlock recipe: Phoenix Shield"
+        }
+      ]
+    },
+    {
+      "id": "Collect_001",
+      "title": "First Dragon",
+      "title_cn": "第一龙",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": false,
+      "complete_quest": "Dragon Master",
+      "npc": "Wizard",
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Dragon Soul",
+        "parameters": {
+          "item": "Dragon Soul",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Dragon Soul"
+      },
+      "rewards": [
+        {
+          "type": "item",
+          "description": "Diamond x2",
+          "parameters": {
+            "item": "Diamond",
+            "count": "2"
+          },
+          "description_en": "Diamond x2"
+        }
+      ],
+      "unlock_condition": "完成 Wizard 的任务: Dragon Master",
+      "unlock_condition_en": "Complete quest from Wizard: Dragon Master"
+    },
+    {
+      "id": "Collect_002",
+      "title": "Driver",
+      "title_cn": "司机",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": false,
+      "complete_quest": "Staking Claim",
+      "npc": "Viking",
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Car",
+        "parameters": {
+          "item": "Car",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Car"
+      },
+      "rewards": [
+        {
+          "type": "item",
+          "description": "Diamond x10",
+          "parameters": {
+            "item": "Diamond",
+            "count": "10"
+          },
+          "description_en": "Diamond x10"
+        }
+      ],
+      "unlock_condition": "完成 Viking 的任务: Staking Claim",
+      "unlock_condition_en": "Complete quest from Viking: Staking Claim"
+    },
+    {
+      "id": "Collect_003",
+      "title": "Slippery Lizard",
+      "title_cn": "滑蜥蜴",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": false,
+      "complete_quest": "Sea Life",
+      "npc": "Viking",
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Rainbow Basilisk Soul",
+        "parameters": {
+          "item": "Rainbow Basilisk Soul",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Rainbow Basilisk Soul"
+      },
+      "rewards": [
+        {
+          "type": "item",
+          "description": "Diamond x20",
+          "parameters": {
+            "item": "Diamond",
+            "count": "20"
+          },
+          "description_en": "Diamond x20"
+        }
+      ],
+      "unlock_condition": "完成 Viking 的任务: Sea Life",
+      "unlock_condition_en": "Complete quest from Viking: Sea Life"
+    },
+    {
+      "id": "Collect_004",
+      "title": "Viking legacy",
+      "title_cn": "维京遗产",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": false,
+      "complete_quest": "Sea Life",
+      "npc": "Viking",
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Viking Boat",
+        "parameters": {
+          "item": "Viking Boat",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Viking Boat"
+      },
+      "rewards": [
+        {
+          "type": "item",
+          "description": "Diamond x10",
+          "parameters": {
+            "item": "Diamond",
+            "count": "10"
+          },
+          "description_en": "Diamond x10"
+        }
+      ],
+      "unlock_condition": "完成 Viking 的任务: Sea Life",
+      "unlock_condition_en": "Complete quest from Viking: Sea Life"
+    },
+    {
+      "id": "Collect_005",
+      "title": "Astronaut",
+      "title_cn": "宇航员",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": false,
+      "complete_quest": "Spacesuit",
+      "npc": "FemaleWarrior",
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Space Suit",
+        "parameters": {
+          "item": "Space Suit",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Space Suit"
+      },
+      "rewards": [
+        {
+          "type": "item",
+          "description": "Diamond x20",
+          "parameters": {
+            "item": "Diamond",
+            "count": "20"
+          },
+          "description_en": "Diamond x20"
+        }
+      ],
+      "unlock_condition": "完成 FemaleWarrior 的任务: Spacesuit",
+      "unlock_condition_en": "Complete quest from FemaleWarrior: Spacesuit"
+    },
+    {
+      "id": "Collect_006",
+      "title": "Fire Essence",
+      "title_cn": "火焰精华",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": false,
+      "complete_quest": "The Flamy Bird",
+      "npc": "FemaleWarrior",
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Onyx Soul",
+        "parameters": {
+          "item": "Onyx Soul",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Onyx Soul"
+      },
+      "rewards": [
+        {
+          "type": "item",
+          "description": "Diamond x30",
+          "parameters": {
+            "item": "Diamond",
+            "count": "30"
+          },
+          "description_en": "Diamond x30"
+        }
+      ],
+      "unlock_condition": "完成 FemaleWarrior 的任务: The Flamy Bird",
+      "unlock_condition_en": "Complete quest from FemaleWarrior: The Flamy Bird"
+    },
+    {
+      "id": "Collect_007",
+      "title": "World Breaker",
+      "title_cn": "石头打破器",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": false,
+      "complete_quest": "The Maturation of the Dragon",
+      "npc": "FemaleWarrior",
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 石头打破器",
+        "parameters": {
+          "item": "World Breaker",
+          "count": "1"
+        },
+        "description_en": "Collect 1 World Breaker"
+      },
+      "rewards": [
+        {
+          "type": "item",
+          "description": "Diamond x20",
+          "parameters": {
+            "item": "Diamond",
+            "count": "20"
+          },
+          "description_en": "Diamond x20"
+        }
+      ],
+      "unlock_condition": "完成 FemaleWarrior 的任务: The Maturation of the Dragon",
+      "unlock_condition_en": "Complete quest from FemaleWarrior: The Maturation of the Dragon"
+    },
+    {
+      "id": "Collect_008",
+      "title": "Sandman",
+      "title_cn": "桑德曼",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": false,
+      "complete_quest": "City Construction",
+      "npc": "Viking",
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1000 个 Sand",
+        "parameters": {
+          "item": "Sand",
+          "count": "1000"
+        },
+        "description_en": "Collect 1000 Sand"
+      },
+      "rewards": [
+        {
+          "type": "item",
+          "description": "Diamond x20",
+          "parameters": {
+            "item": "Diamond",
+            "count": "20"
+          },
+          "description_en": "Diamond x20"
+        }
+      ],
+      "unlock_condition": "完成 Viking 的任务: City Construction",
+      "unlock_condition_en": "Complete quest from Viking: City Construction"
+    },
+    {
+      "id": "Collect_009",
+      "title": "Petrified Egg",
+      "title_cn": "石化蛋",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Dragon Egg",
+        "parameters": {
+          "item": "Dragon Egg",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Dragon Egg"
+      },
+      "rewards": [
+        {
+          "type": "exp",
+          "description": "经验值 +500",
+          "parameters": {
+            "exp": "500"
+          },
+          "description_en": "Experience +500"
+        }
+      ]
+    },
+    {
+      "id": "Collect_010",
+      "title": "Steel and skin",
+      "title_cn": "钢铁与皮肤",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Old Dragon Armor",
+        "parameters": {
+          "item": "Old Dragon Armor",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Old Dragon Armor"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Old Dragon Armor",
+          "parameters": {
+            "recipe": "Old Dragon Armor"
+          },
+          "description_en": "Unlock recipe: Old Dragon Armor"
+        }
+      ]
+    },
+    {
+      "id": "Collect_011",
+      "title": "Fire steel",
+      "title_cn": "防火钢",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Red Dragon Armor",
+        "parameters": {
+          "item": "Red Dragon Armor",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Red Dragon Armor"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Red Dragon Armor",
+          "parameters": {
+            "recipe": "Red Dragon Armor"
+          },
+          "description_en": "Unlock recipe: Red Dragon Armor"
+        }
+      ]
+    },
+    {
+      "id": "Collect_012",
+      "title": "Cold metal",
+      "title_cn": "冷金属",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Blue Dragon Armor",
+        "parameters": {
+          "item": "Blue Dragon Armor",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Blue Dragon Armor"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Blue Dragon Armor",
+          "parameters": {
+            "recipe": "Blue Dragon Armor"
+          },
+          "description_en": "Unlock recipe: Blue Dragon Armor"
+        }
+      ]
+    },
+    {
+      "id": "Collect_013",
+      "title": "Perfect forging",
+      "title_cn": "完美锻造",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Emerald Dragon Armor",
+        "parameters": {
+          "item": "Emerald Dragon Armor",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Emerald Dragon Armor"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Emerald Dragon Armor",
+          "parameters": {
+            "recipe": "Emerald Dragon Armor"
+          },
+          "description_en": "Unlock recipe: Emerald Dragon Armor"
+        }
+      ]
+    },
+    {
+      "id": "Collect_014",
+      "title": "Piston collector",
+      "title_cn": "活塞收集器",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Piston",
+        "parameters": {
+          "item": "Piston",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Piston"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Piston",
+          "parameters": {
+            "recipe": "Piston"
+          },
+          "description_en": "Unlock recipe: Piston"
+        }
+      ]
+    },
+    {
+      "id": "Collect_015",
+      "title": "Wood Piston collector",
+      "title_cn": "木活塞收集器",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Wood Piston",
+        "parameters": {
+          "item": "Wood Piston",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Wood Piston"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Wood Piston",
+          "parameters": {
+            "recipe": "Wood Piston"
+          },
+          "description_en": "Unlock recipe: Wood Piston"
+        }
+      ]
+    },
+    {
+      "id": "Collect_016",
+      "title": "Electric Torch collector",
+      "title_cn": "电筒收集器",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Electric Torch",
+        "parameters": {
+          "item": "Electric Torch",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Electric Torch"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Electric Torch",
+          "parameters": {
+            "recipe": "Electric Torch"
+          },
+          "description_en": "Unlock recipe: Electric Torch"
+        }
+      ]
+    },
+    {
+      "id": "Collect_017",
+      "title": "Light Sensor collector",
+      "title_cn": "光传感器收集器",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Light Sensor",
+        "parameters": {
+          "item": "Light Sensor",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Light Sensor"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Light Sensor",
+          "parameters": {
+            "recipe": "Light Sensor"
+          },
+          "description_en": "Unlock recipe: Light Sensor"
+        }
+      ]
+    },
+    {
+      "id": "Collect_018",
+      "title": "Motion Sensor collector",
+      "title_cn": "运动传感器收集器",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Motion Sensor",
+        "parameters": {
+          "item": "Motion Sensor",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Motion Sensor"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Motion Sensor",
+          "parameters": {
+            "recipe": "Motion Sensor"
+          },
+          "description_en": "Unlock recipe: Motion Sensor"
+        }
+      ]
+    },
+    {
+      "id": "Collect_019",
+      "title": "Timer collector",
+      "title_cn": "定时器收集器",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Timer Sensor",
+        "parameters": {
+          "item": "Timer Sensor",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Timer Sensor"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Timer Sensor",
+          "parameters": {
+            "recipe": "Timer Sensor"
+          },
+          "description_en": "Unlock recipe: Timer Sensor"
+        }
+      ]
+    },
+    {
+      "id": "Collect_020",
+      "title": "Relay collector",
+      "title_cn": "继电器收集器",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Relay Sensor",
+        "parameters": {
+          "item": "Relay Sensor",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Relay Sensor"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Relay Sensor",
+          "parameters": {
+            "recipe": "Relay Sensor"
+          },
+          "description_en": "Unlock recipe: Relay Sensor"
+        }
+      ]
+    },
+    {
+      "id": "Collect_021",
+      "title": "Remote Transmitter collector",
+      "title_cn": "远程发射器收集器",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Remote Sensor",
+        "parameters": {
+          "item": "Remote Sensor",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Remote Sensor"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Remote Sensor",
+          "parameters": {
+            "recipe": "Remote Sensor"
+          },
+          "description_en": "Unlock recipe: Remote Sensor"
+        }
+      ]
+    },
+    {
+      "id": "Collect_022",
+      "title": "Controller collector",
+      "title_cn": "控制器收集器",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Relay Controller",
+        "parameters": {
+          "item": "Relay Controller",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Relay Controller"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Relay Controller",
+          "parameters": {
+            "recipe": "Relay Controller"
+          },
+          "description_en": "Unlock recipe: Relay Controller"
+        }
+      ]
+    },
+    {
+      "id": "Collect_023",
+      "title": "Variable Resistor collector",
+      "title_cn": "可变电阻收集器",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Variable Resistor",
+        "parameters": {
+          "item": "Variable Resistor",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Variable Resistor"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Variable Resistor",
+          "parameters": {
+            "recipe": "Variable Resistor"
+          },
+          "description_en": "Unlock recipe: Variable Resistor"
+        }
+      ]
+    },
+    {
+      "id": "Collect_024",
+      "title": "Diode collector",
+      "title_cn": "二极管集电极",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Diode",
+        "parameters": {
+          "item": "Diode",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Diode"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Diode",
+          "parameters": {
+            "recipe": "Diode"
+          },
+          "description_en": "Unlock recipe: Diode"
+        }
+      ]
+    },
+    {
+      "id": "Collect_025",
+      "title": "Lucky Bottle",
+      "title_cn": "幸运瓶",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": true,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Bottle Empty Note",
+        "parameters": {
+          "item": "Bottle Empty Note",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Bottle Empty Note"
+      },
+      "rewards": [
+        {
+          "type": "exp",
+          "description": "经验值 +250",
+          "parameters": {
+            "exp": "250"
+          },
+          "description_en": "Experience +250"
+        }
+      ]
+    },
+    {
+      "id": "Collect_026",
+      "title": "Garbage collector",
+      "title_cn": "垃圾收集器",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": true,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Bottle Poi Note",
+        "parameters": {
+          "item": "Bottle Poi Note",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Bottle Poi Note"
+      },
+      "rewards": [
+        {
+          "type": "exp",
+          "description": "经验值 +250",
+          "parameters": {
+            "exp": "250"
+          },
+          "description_en": "Experience +250"
+        }
+      ]
+    },
+    {
+      "id": "Collect_027",
+      "title": "Glass collector",
+      "title_cn": "玻璃收集器",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": true,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Bottle son Note",
+        "parameters": {
+          "item": "Bottle son Note",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Bottle son Note"
+      },
+      "rewards": [
+        {
+          "type": "exp",
+          "description": "经验值 +250",
+          "parameters": {
+            "exp": "250"
+          },
+          "description_en": "Experience +250"
+        }
+      ]
+    },
+    {
+      "id": "Collect_028",
+      "title": "Detective",
+      "title_cn": "侦探",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": true,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Note With Symbols",
+        "parameters": {
+          "item": "Note With Symbols",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Note With Symbols"
+      },
+      "rewards": [
+        {
+          "type": "exp",
+          "description": "经验值 +500",
+          "parameters": {
+            "exp": "500"
+          },
+          "description_en": "Experience +500"
+        }
+      ]
+    },
+    {
+      "id": "Collect_029",
+      "title": "Real magic",
+      "title_cn": "真正的魔法",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": true,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Magic Scroll",
+        "parameters": {
+          "item": "Magic Scroll",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Magic Scroll"
+      },
+      "rewards": [
+        {
+          "type": "exp",
+          "description": "经验值 +700",
+          "parameters": {
+            "exp": "700"
+          },
+          "description_en": "Experience +700"
+        }
+      ]
+    },
+    {
+      "id": "Collect_030",
+      "title": "Old recipe",
+      "title_cn": "旧食谱",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": true,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Magic Scroll",
+        "parameters": {
+          "item": "Magic Scroll",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Magic Scroll"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Multitool",
+          "parameters": {
+            "recipe": "Multitool"
+          },
+          "description_en": "Unlock recipe: Multitool"
+        }
+      ]
+    },
+    {
+      "id": "Collect_031",
+      "title": "Forged in space",
+      "title_cn": "在空间锻造",
+      "category": "Collect",
+      "category_id": 3,
+      "hidden": true,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "collect",
+        "description": "收集 1 个 Flame of the Cosmic Forge",
+        "parameters": {
+          "item": "Flame of the Cosmic Forge",
+          "count": "1"
+        },
+        "description_en": "Collect 1 Flame of the Cosmic Forge"
+      },
+      "rewards": [
+        {
+          "type": "exp",
+          "description": "经验值 +1000",
+          "parameters": {
+            "exp": "1000"
+          },
+          "description_en": "Experience +1000"
+        }
+      ]
+    }
+  ]
+}
