@@ -55,21 +55,15 @@
         </div>
       </div>
     </div>
-
-    <!-- 加载遮罩 -->
-    <div v-if="store.isLoading" class="loading-overlay">
-      <el-icon class="is-loading" :size="60">
-        <Loading />
-      </el-icon>
-      <p>加载中...</p>
-    </div>
   </div>
 </template>
 
 <script setup>
 import { onMounted } from 'vue';
-import { ElMessage } from 'element-plus';
+import { ElMessage, ElMessageBox } from 'element-plus';
 import { Loading } from '@element-plus/icons-vue';
+import { invoke } from '@tauri-apps/api/core';
+import { open } from '@tauri-apps/plugin-dialog';
 import { useSaveEditorStore } from './stores/saveEditor';
 import SaveList from './components/SaveList/SaveList.vue';
 import DifficultyTabs from './components/DifficultyTabs/DifficultyTabs.vue';
@@ -85,8 +79,86 @@ onMounted(async () => {
 
 // 导入存档
 async function importSave() {
-  ElMessage.info('导入功能尚未实现');
-  // TODO: 实现导入逻辑
+  try {
+    // 获取默认存档路径
+    let defaultPath;
+    try {
+      defaultPath = await invoke('get_default_save_path');
+    } catch (err) {
+      console.log('无法获取默认存档路径:', err);
+      defaultPath = null;
+    }
+
+    // 弹出文件夹选择对话框
+    const folderPath = await open({
+      directory: true,
+      multiple: false,
+      defaultPath: defaultPath,
+      title: '选择存档文件夹'
+    });
+
+    if (!folderPath) {
+      return; // 用户取消
+    }
+
+    // 显示加载状态
+    store.isLoading = true;
+
+    try {
+      // 先尝试不覆盖导入
+      let importedFiles;
+      try {
+        importedFiles = await invoke('import_saves_from_folder', {
+          folderPath: folderPath,
+          overwrite: false
+        });
+      } catch (error) {
+        // 如果有文件冲突,询问用户是否覆盖
+        if (error.toString().includes('已存在')) {
+          try {
+            await ElMessageBox.confirm(
+              '检测到存档文件夹中有与现有存档同名的文件。是否覆盖已存在的存档？',
+              '文件冲突',
+              {
+                confirmButtonText: '覆盖',
+                cancelButtonText: '取消',
+                type: 'warning',
+              }
+            );
+
+            // 用户确认覆盖,重新导入
+            importedFiles = await invoke('import_saves_from_folder', {
+              folderPath: folderPath,
+              overwrite: true
+            });
+          } catch {
+            // 用户取消
+            ElMessage.info('已取消导入');
+            return;
+          }
+        } else {
+          // 其他错误,直接抛出
+          throw error;
+        }
+      }
+
+      if (importedFiles && importedFiles.length > 0) {
+        ElMessage.success(`成功导入 ${importedFiles.length} 个存档文件`);
+
+        // 刷新存档列表
+        await store.loadSaveList();
+      } else {
+        ElMessage.warning('未找到可导入的存档文件');
+      }
+    } catch (error) {
+      ElMessage.error(`导入失败: ${error}`);
+    } finally {
+      store.isLoading = false;
+    }
+  } catch (error) {
+    console.error('导入存档错误:', error);
+    ElMessage.error(`导入存档失败: ${error}`);
+  }
 }
 
 // 重置每日任务

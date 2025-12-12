@@ -18,15 +18,19 @@
         v-for="achievement in achievements"
         :key="achievement.key"
         class="achievement-row"
+        :class="{ 'completed': achievement.is_completed }"
       >
         <!-- 左侧 1/3：成就名称 -->
         <el-tooltip
-          :content="`${achievement.requirement}\n${achievement.description}`"
+          :content="`类型: ${achievement.type_name}\n当前进度: ${achievement.current_value}/${achievement.max_value}`"
           placement="left"
           effect="dark"
         >
           <div class="achievement-name">
             {{ achievement.title }}
+            <el-tag v-if="achievement.is_completed" type="success" size="small" style="margin-left: 8px">
+              已完成
+            </el-tag>
           </div>
         </el-tooltip>
 
@@ -37,6 +41,7 @@
             :min="1"
             :max="achievement.max_value"
             :format-tooltip="formatTooltip"
+            :disabled="achievement.is_completed"
             show-input
             :show-input-controls="true"
             @change="handleProgressChange(achievement)"
@@ -107,6 +112,12 @@ async function loadAchievements() {
 }
 
 function handleProgressChange(achievement) {
+  // 禁止编辑已完成的成就
+  if (achievement.is_completed) {
+    ElMessage.warning('该成就已完成，无法修改进度');
+    return;
+  }
+
   // 验证输入范围
   if (achievement.current_value < 1) {
     achievement.current_value = 1;
@@ -117,6 +128,12 @@ function handleProgressChange(achievement) {
   // 更新存档数据
   if (store.decryptedData) {
     store.decryptedData[achievement.key] = achievement.current_value;
+  }
+
+  // 检查是否达到完成状态
+  if (achievement.current_value >= achievement.max_value) {
+    achievement.is_completed = true;
+    ElMessage.success(`成就"${achievement.title}"已完成！`);
   }
 }
 
@@ -183,6 +200,15 @@ function formatTooltip(val) {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
   border-color: #409eff;
   transform: translateY(-2px);
+}
+
+.achievement-row.completed {
+  opacity: 0.7;
+  background: #f5f7fa;
+}
+
+.achievement-row.completed:hover {
+  opacity: 0.85;
 }
 
 .achievement-name {
