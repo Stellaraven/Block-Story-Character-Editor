@@ -4923,8 +4923,8 @@
       "name_en": "Candle",
       "name_zh": "蜡烛",
       "icon_sprite": "Candle",
-      "icon_atlas": "../split_icons/Candle.png",
-      "icon_path": "../split_icons/Candle.png"
+      "icon_atlas": "../split_blocks_transparent/Candle.png",
+      "icon_path": "../split_blocks_transparent/Candle.png"
     },
     {
       "id": 262234,

@@ -24,10 +24,12 @@ export const useSaveEditorStore = defineStore('saveEditor', {
 
     // 物品数据库
     itemDatabase: [],
+    itemDatabaseLoaded: false,
 
     // UI 状态
     isLoading: false,
     activeRightPanel: 'inventory', // 'inventory' | 'equipment' | 'quickslot' | 'pet'
+    activePet: null, // 当前选中的宠物名称
   }),
 
   getters: {
@@ -61,6 +63,22 @@ export const useSaveEditorStore = defineStore('saveEditor', {
   },
 
   actions: {
+    // 加载物品数据库
+    async loadItemDatabase() {
+      if (this.itemDatabaseLoaded) return;
+
+      try {
+        const response = await fetch('/src/assets/Items/items_database.json');
+        const data = await response.json();
+        this.itemDatabase = data.items || [];
+        this.itemDatabaseLoaded = true;
+        console.log(`物品数据库加载成功: ${this.itemDatabase.length} 个物品`);
+      } catch (error) {
+        console.error('加载物品数据库失败:', error);
+        ElMessage.error('加载物品数据库失败');
+      }
+    },
+
     // 加载存档列表
     async loadSaveList() {
       try {
