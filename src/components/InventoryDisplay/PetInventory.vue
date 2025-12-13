@@ -15,8 +15,11 @@
       <InventorySlot
         v-for="slotId in petSlots"
         :key="`pet_${petName}_${slotId}`"
+        :slot-key="`${petName}_${slotId}`"
         :item-name="getItemName(slotId)"
         :item-count="getItemCount(slotId)"
+        @update-count="handleUpdateCount"
+        @swap-items="handleSwapItems"
       />
     </div>
 
@@ -89,6 +92,48 @@ const usedSlots = computed(() => {
 function handleIconError() {
   iconError.value = true;
 }
+
+// 处理数量更新
+function handleUpdateCount({ slotKey, newCount }) {
+  if (!store.decryptedData) return;
+
+  const suffix = store.currentSuffix;
+  // slotKey 格式: "Drako_4"
+  const parts = slotKey.split('_');
+  const petName = parts[0];
+  const slotId = parts[1];
+  const countKey = `${petName}_count_${slotId}${suffix}`;
+
+  store.decryptedData[countKey] = newCount;
+}
+
+// 处理物品交换
+function handleSwapItems({ sourceSlotKey, targetSlotKey }) {
+  if (!store.decryptedData) return;
+
+  const suffix = store.currentSuffix;
+
+  const sourceParts = sourceSlotKey.split('_');
+  const targetParts = targetSlotKey.split('_');
+
+  const sourcePetName = sourceParts[0];
+  const sourceSlotId = sourceParts[1];
+  const targetPetName = targetParts[0];
+  const targetSlotId = targetParts[1];
+
+  const sourceNameKey = `${sourcePetName}_name_${sourceSlotId}${suffix}`;
+  const sourceCountKey = `${sourcePetName}_count_${sourceSlotId}${suffix}`;
+  const targetNameKey = `${targetPetName}_name_${targetSlotId}${suffix}`;
+  const targetCountKey = `${targetPetName}_count_${targetSlotId}${suffix}`;
+
+  const tempName = store.decryptedData[sourceNameKey];
+  const tempCount = store.decryptedData[sourceCountKey];
+
+  store.decryptedData[sourceNameKey] = store.decryptedData[targetNameKey] || '';
+  store.decryptedData[sourceCountKey] = store.decryptedData[targetCountKey] || 0;
+  store.decryptedData[targetNameKey] = tempName || '';
+  store.decryptedData[targetCountKey] = tempCount || 0;
+}
 </script>
 
 <style scoped>
@@ -109,9 +154,9 @@ function handleIconError() {
   margin: 0;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
   padding: 8px 24px;
-  background: linear-gradient(135deg, rgba(156, 39, 176, 0.3), rgba(123, 31, 162, 0.3));
+  background: url('./src/assets/ui/txtbox.png') center/cover;
   border-radius: 12px;
-  border: 2px solid rgba(156, 39, 176, 0.5);
+  border: 3px solid rgb(69, 0, 82);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -131,7 +176,7 @@ function handleIconError() {
   grid-template-rows: repeat(4, 96px);
   gap: 8px;
   padding: 16px;
-  background: url('@/assets/ui/Background.png') center/cover;
+  background: url('./src/assets/ui/BasicUI.png') center/cover;
   border-radius: 12px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
 }

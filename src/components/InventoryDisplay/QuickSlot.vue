@@ -6,8 +6,11 @@
       <InventorySlot
         v-for="slotId in quickSlots"
         :key="`quickslot_${slotId}`"
+        :slot-key="`QuickSlot_${slotId}`"
         :item-name="getItemName(slotId)"
         :item-count="getItemCount(slotId)"
+        @update-count="handleUpdateCount"
+        @swap-items="handleSwapItems"
       />
     </div>
   </div>
@@ -41,6 +44,40 @@ function getItemCount(slotId) {
 
   return parseInt(store.decryptedData[key]) || 0;
 }
+
+// 处理数量更新
+function handleUpdateCount({ slotKey, newCount }) {
+  if (!store.decryptedData) return;
+
+  const suffix = store.currentSuffix;
+  const slotId = slotKey.split('_')[1];
+  const countKey = `QuickSlot_count_${slotId}${suffix}`;
+
+  store.decryptedData[countKey] = newCount;
+}
+
+// 处理物品交换
+function handleSwapItems({ sourceSlotKey, targetSlotKey }) {
+  if (!store.decryptedData) return;
+
+  const suffix = store.currentSuffix;
+
+  const sourceSlotId = sourceSlotKey.split('_')[1];
+  const targetSlotId = targetSlotKey.split('_')[1];
+
+  const sourceNameKey = `QuickSlot_name_${sourceSlotId}${suffix}`;
+  const sourceCountKey = `QuickSlot_count_${sourceSlotId}${suffix}`;
+  const targetNameKey = `QuickSlot_name_${targetSlotId}${suffix}`;
+  const targetCountKey = `QuickSlot_count_${targetSlotId}${suffix}`;
+
+  const tempName = store.decryptedData[sourceNameKey];
+  const tempCount = store.decryptedData[sourceCountKey];
+
+  store.decryptedData[sourceNameKey] = store.decryptedData[targetNameKey] || '';
+  store.decryptedData[sourceCountKey] = store.decryptedData[targetCountKey] || 0;
+  store.decryptedData[targetNameKey] = tempName || '';
+  store.decryptedData[targetCountKey] = tempCount || 0;
+}
 </script>
 
 <style scoped>
@@ -61,9 +98,9 @@ function getItemCount(slotId) {
   margin: 0;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
   padding: 8px 24px;
-  background: linear-gradient(135deg, rgba(64, 158, 255, 0.3), rgba(33, 150, 243, 0.3));
+  background: url('./src/assets/ui/txtbox.png') center/cover;
   border-radius: 12px;
-  border: 2px solid rgba(64, 158, 255, 0.5);
+  border: 3px solid rgba(76, 82, 2, 0.808);
 }
 
 .slot-grid {
@@ -72,7 +109,7 @@ function getItemCount(slotId) {
   grid-template-rows: repeat(2, 96px);
   gap: 8px;
   padding: 16px;
-  background: url('@/assets/ui/Background.png') center/cover;
+  background: url('./src/assets/ui/BasicUI.png') center/cover;
   border-radius: 12px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
 }

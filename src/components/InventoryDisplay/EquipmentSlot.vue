@@ -8,32 +8,44 @@
         <div class="equipment-item">
           <div class="equipment-label">头盔</div>
           <InventorySlot
+            slot-key="Equipment_0"
             :item-name="getItemName(0)"
             :item-count="getItemCount(0)"
+            @update-count="handleUpdateCount"
+            @swap-items="handleSwapItems"
           />
         </div>
 
         <div class="equipment-item">
           <div class="equipment-label">胸甲</div>
           <InventorySlot
+            slot-key="Equipment_1"
             :item-name="getItemName(1)"
             :item-count="getItemCount(1)"
+            @update-count="handleUpdateCount"
+            @swap-items="handleSwapItems"
           />
         </div>
 
         <div class="equipment-item">
           <div class="equipment-label">护腿</div>
           <InventorySlot
+            slot-key="Equipment_2"
             :item-name="getItemName(2)"
             :item-count="getItemCount(2)"
+            @update-count="handleUpdateCount"
+            @swap-items="handleSwapItems"
           />
         </div>
 
         <div class="equipment-item">
           <div class="equipment-label">靴子</div>
           <InventorySlot
+            slot-key="Equipment_7"
             :item-name="getItemName(7)"
             :item-count="getItemCount(7)"
+            @update-count="handleUpdateCount"
+            @swap-items="handleSwapItems"
           />
         </div>
       </div>
@@ -43,24 +55,33 @@
         <div class="equipment-item">
           <div class="equipment-label">戒指</div>
           <InventorySlot
+            slot-key="Equipment_4"
             :item-name="getItemName(4)"
             :item-count="getItemCount(4)"
+            @update-count="handleUpdateCount"
+            @swap-items="handleSwapItems"
           />
         </div>
 
         <div class="equipment-item">
           <div class="equipment-label">交通工具</div>
           <InventorySlot
+            slot-key="Equipment_5"
             :item-name="getItemName(5)"
             :item-count="getItemCount(5)"
+            @update-count="handleUpdateCount"
+            @swap-items="handleSwapItems"
           />
         </div>
 
         <div class="equipment-item">
           <div class="equipment-label">项链</div>
           <InventorySlot
+            slot-key="Equipment_3"
             :item-name="getItemName(3)"
             :item-count="getItemCount(3)"
+            @update-count="handleUpdateCount"
+            @swap-items="handleSwapItems"
           />
         </div>
       </div>
@@ -101,6 +122,40 @@ function getItemCount(slotId) {
 
   return parseInt(store.decryptedData[key]) || 0;
 }
+
+// 处理数量更新
+function handleUpdateCount({ slotKey, newCount }) {
+  if (!store.decryptedData) return;
+
+  const suffix = store.currentSuffix;
+  const slotId = slotKey.split('_')[1];
+  const countKey = `_count_${slotId}${suffix}`;
+
+  store.decryptedData[countKey] = newCount;
+}
+
+// 处理物品交换
+function handleSwapItems({ sourceSlotKey, targetSlotKey }) {
+  if (!store.decryptedData) return;
+
+  const suffix = store.currentSuffix;
+
+  const sourceSlotId = sourceSlotKey.split('_')[1];
+  const targetSlotId = targetSlotKey.split('_')[1];
+
+  const sourceNameKey = `_name_${sourceSlotId}${suffix}`;
+  const sourceCountKey = `_count_${sourceSlotId}${suffix}`;
+  const targetNameKey = `_name_${targetSlotId}${suffix}`;
+  const targetCountKey = `_count_${targetSlotId}${suffix}`;
+
+  const tempName = store.decryptedData[sourceNameKey];
+  const tempCount = store.decryptedData[sourceCountKey];
+
+  store.decryptedData[sourceNameKey] = store.decryptedData[targetNameKey] || '';
+  store.decryptedData[sourceCountKey] = store.decryptedData[targetCountKey] || 0;
+  store.decryptedData[targetNameKey] = tempName || '';
+  store.decryptedData[targetCountKey] = tempCount || 0;
+}
 </script>
 
 <style scoped>
@@ -121,9 +176,9 @@ function getItemCount(slotId) {
   margin: 0;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
   padding: 8px 24px;
-  background: linear-gradient(135deg, rgba(255, 152, 0, 0.3), rgba(245, 124, 0, 0.3));
+  background: url('./src/assets/ui/txtbox.png') center/cover;
   border-radius: 12px;
-  border: 2px solid rgba(255, 152, 0, 0.5);
+  border: 3px solid rgba(153, 92, 1, 0.788);
 }
 
 .equipment-layout {
@@ -131,9 +186,9 @@ function getItemCount(slotId) {
   flex-direction: column;
   gap: 16px;
   padding: 20px;
-  background: url('@/assets/ui/Background.png') center/cover;
+  background: url('./src/assets/ui/Background.png') center/cover;
   border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 4px 16px rgba(250, 246, 246, 0);
 }
 
 .equipment-row {

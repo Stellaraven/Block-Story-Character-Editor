@@ -6,8 +6,11 @@
       <InventorySlot
         v-for="slotId in inventorySlots"
         :key="`inventory_${slotId}`"
+        :slot-key="`Inventory_${slotId}`"
         :item-name="getItemName(slotId)"
         :item-count="getItemCount(slotId)"
+        @update-count="handleUpdateCount"
+        @swap-items="handleSwapItems"
       />
     </div>
 
@@ -56,6 +59,45 @@ const usedSlots = computed(() => {
     return name && name.trim() !== '';
   }).length;
 });
+
+// 处理数量更新
+function handleUpdateCount({ slotKey, newCount }) {
+  if (!store.decryptedData) return;
+
+  const suffix = store.currentSuffix;
+  // slotKey 格式: "Inventory_4"
+  const slotId = slotKey.split('_')[1];
+  const countKey = `Inventory_count_${slotId}${suffix}`;
+
+  // 更新存档数据
+  store.decryptedData[countKey] = newCount;
+}
+
+// 处理物品交换
+function handleSwapItems({ sourceSlotKey, targetSlotKey }) {
+  if (!store.decryptedData) return;
+
+  const suffix = store.currentSuffix;
+
+  // 解析槽位 ID
+  const sourceSlotId = sourceSlotKey.split('_')[1];
+  const targetSlotId = targetSlotKey.split('_')[1];
+
+  // 构建键名
+  const sourceNameKey = `Inventory_name_${sourceSlotId}${suffix}`;
+  const sourceCountKey = `Inventory_count_${sourceSlotId}${suffix}`;
+  const targetNameKey = `Inventory_name_${targetSlotId}${suffix}`;
+  const targetCountKey = `Inventory_count_${targetSlotId}${suffix}`;
+
+  // 交换数据
+  const tempName = store.decryptedData[sourceNameKey];
+  const tempCount = store.decryptedData[sourceCountKey];
+
+  store.decryptedData[sourceNameKey] = store.decryptedData[targetNameKey] || '';
+  store.decryptedData[sourceCountKey] = store.decryptedData[targetCountKey] || 0;
+  store.decryptedData[targetNameKey] = tempName || '';
+  store.decryptedData[targetCountKey] = tempCount || 0;
+}
 </script>
 
 <style scoped>
@@ -76,9 +118,9 @@ const usedSlots = computed(() => {
   margin: 0;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
   padding: 8px 24px;
-  background: linear-gradient(135deg, rgba(103, 194, 58, 0.3), rgba(67, 160, 71, 0.3));
+  background: url('./src/assets/ui/txtbox.png') center/cover;
   border-radius: 12px;
-  border: 2px solid rgba(103, 194, 58, 0.5);
+  border: 3px solid rgba(43, 35, 3, 0.781);
 }
 
 .inventory-grid {
@@ -87,7 +129,7 @@ const usedSlots = computed(() => {
   grid-template-rows: repeat(12, 96px);
   gap: 8px;
   padding: 16px;
-  background: url('@/assets/ui/Background.png') center/cover;
+  background: url('./src/assets/ui/BasicUI.png') center/cover;
   border-radius: 12px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
 }

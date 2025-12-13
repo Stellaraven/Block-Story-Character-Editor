@@ -8,9 +8,11 @@
       title="人物物品栏"
     >
       <div class="btn-icon">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm11 0h7v7h-7v-7z"/>
-        </svg>
+        <img
+          :src="`/src/assets/ui/PlayerProperties.png`"
+          class="pet-icon"
+          @error="handlePetIconError"
+        />
       </div>
       <span class="btn-label">物品栏</span>
     </button>
@@ -23,10 +25,11 @@
       title="装备栏"
     >
       <div class="btn-icon">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2l2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4z"/>
-          <path d="M7 16h10v6H7z"/>
-        </svg>
+        <img
+          :src="`/src/assets/ui/Equip.png`"
+          class="pet-icon"
+          @error="handlePetIconError"
+        />
       </div>
       <span class="btn-label">装备</span>
     </button>
@@ -39,20 +42,20 @@
       title="快捷栏"
     >
       <div class="btn-icon">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <rect x="2" y="10" width="4" height="4"/>
-          <rect x="7" y="10" width="4" height="4"/>
-          <rect x="12" y="10" width="4" height="4"/>
-          <rect x="17" y="10" width="4" height="4"/>
-        </svg>
+        <img
+          :src="`/src/assets/ui/Quickslot.png`"
+          class="pet-icon"
+          @error="handlePetIconError"
+        />
       </div>
-      <span class="btn-label">快捷</span>
+      <span class="btn-label">快捷栏</span>
     </button>
 
     <div class="divider"></div>
 
     <!-- 宠物按钮标题 -->
-    <div class="pet-section-title">宠物</div>
+    <div class="pet-section-title">宠物
+    </div>
 
     <!-- 宠物按钮列表 -->
     <div class="pet-buttons">
@@ -166,7 +169,7 @@ function handlePetIconError(event) {
   align-items: center;
   gap: 8px;
   padding: 12px 4px;
-  background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+  background: url('./src/assets/ui/txtbox.png') center/cover;
   border-left: 2px solid rgba(255, 255, 255, 0.1);
   overflow-y: auto;
   overflow-x: hidden;
@@ -178,7 +181,7 @@ function handlePetIconError(event) {
   height: 64px;
   border: 2px solid transparent;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.05);
+  background: url('./src/assets/ui/Button.png') center/cover;
   cursor: pointer;
   transition: all 0.3s;
   padding: 6px;
@@ -191,15 +194,15 @@ function handlePetIconError(event) {
 }
 
 .switch-btn:hover:not(.disabled) {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(100, 200, 255, 0.5);
+  background: url('./src/assets/ui/ButtonSelected.png') center/cover;
+  border-color: rgba(100, 103, 255, 0.5);
   transform: translateX(-2px);
 }
 
 .switch-btn.active {
-  border-color: #67c23a;
-  background: rgba(103, 194, 58, 0.2);
-  box-shadow: 0 0 12px rgba(103, 194, 58, 0.4);
+  border-color: #c23a3a;
+  background: url('./src/assets/ui/ButtonClicked.png') center/cover;
+  box-shadow: 0 0 12px rgba(194, 74, 58, 0.4);
   color: #67c23a;
 }
 
@@ -239,7 +242,7 @@ function handlePetIconError(event) {
 
 .pet-section-title {
   font-size: 12px;
-  color: #999;
+  color: #ffffff;
   text-align: center;
   margin: 4px 0;
   font-weight: bold;

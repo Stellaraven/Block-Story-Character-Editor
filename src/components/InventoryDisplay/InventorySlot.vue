@@ -1,9 +1,14 @@
 <template>
   <div
     class="inventory-slot"
-    :class="{ 'has-item': hasItem, 'disabled': disabled }"
+    :class="{ 'has-item': hasItem, 'disabled': disabled, 'dragging': isDragging }"
+    :draggable="hasItem && !disabled"
     @mouseenter="handleMouseEnter"
     @mouseleave="handleMouseLeave"
+    @dragstart="handleDragStart"
+    @dragend="handleDragEnd"
+    @dragover.prevent="handleDragOver"
+    @drop="handleDrop"
   >
     <!-- 物品图标 -->
     <img
@@ -19,23 +24,37 @@
       <div class="placeholder-text">?</div>
     </div>
 
-    <!-- 物品数量 -->
-    <span v-if="itemCount > 1" class="item-count">
-      {{ itemCount }}
-    </span>
+    <!-- 物品数量 - 支持双击编辑 -->
+    <span
+      v-if="itemCount > 0"
+      ref="countInputRef"
+      class="item-count"
+      :contenteditable="isEditingCount"
+      @dblclick="startEditCount"
+      @blur="saveCount"
+      @keydown.enter.prevent="saveCount"
+      @keydown.esc.prevent="cancelEdit"
+      @input="handleCountInput"
+    >{{ itemCount }}</span>
 
-    <!-- Tooltip 提示 -->
-    <div v-if="showTooltip && hasItem" class="tooltip">
-      <div class="tooltip-name">{{ itemDisplayName }}</div>
-      <div class="tooltip-info">ID: {{ itemId }}</div>
-      <div class="tooltip-info" v-if="itemType">类型: {{ itemType }}</div>
-      <div v-if="imageError" class="tooltip-warning">⚠️ 图标缺失</div>
-    </div>
+    <!-- Tooltip 提示 - 使用 Teleport 传送到 body -->
+    <Teleport to="body">
+      <div
+        v-if="showTooltip && hasItem"
+        class="tooltip"
+        :style="tooltipPosition"
+      >
+        <div class="tooltip-name">{{ itemDisplayName }}</div>
+        <div class="tooltip-info">ID: {{ itemId }}</div>
+        <div class="tooltip-info" v-if="itemType">类型: {{ itemType }}</div>
+        <div v-if="imageError" class="tooltip-warning">⚠️ 图标缺失</div>
+      </div>
+    </Teleport>
   </div>
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, reactive } from 'vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
 
 const props = defineProps({
@@ -53,12 +72,32 @@ const props = defineProps({
   disabled: {
     type: Boolean,
     default: false
+  },
+  // 槽位标识符 (用于拖拽交换)
+  slotKey: {
+    type: String,
+    default: ''
   }
 });
+
+const emit = defineEmits(['update-count', 'swap-items']);
 
 const store = useSaveEditorStore();
 const showTooltip = ref(false);
 const imageError = ref(false);
+const tooltipPosition = reactive({
+  position: 'fixed',
+  left: '0px',
+  top: '0px',
+  transform: 'translate(-50%, -100%)'
+});
+
+// 数量编辑相关
+const isEditingCount = ref(false);
+const countInputRef = ref(null);
+
+// 拖拽相关
+const isDragging = ref(false);
 
 // 判断是否有物品
 const hasItem = computed(() => {
@@ -128,8 +167,13 @@ const itemType = computed(() => {
   return typeMap[itemInfo.value.databaseID] || '未知';
 });
 
-function handleMouseEnter() {
+function handleMouseEnter(event) {
   if (hasItem.value) {
+    // 计算 tooltip 的绝对位置
+    const rect = event.currentTarget.getBoundingClientRect();
+    tooltipPosition.left = `${rect.left + rect.width / 2}px`;
+    tooltipPosition.top = `${rect.top - 10}px`;
+
     showTooltip.value = true;
   }
 }
@@ -156,13 +200,135 @@ function handleImageError(event) {
     console.warn(`物品图标缺失: ${props.itemName}`);
   }
 }
+
+// ========== 数量编辑功能 ==========
+
+// 开始编辑数量
+function startEditCount() {
+  if (!hasItem.value || props.disabled) return;
+
+  isEditingCount.value = true;
+  showTooltip.value = false; // 编辑时隐藏 tooltip
+
+  // 等待 DOM 更新后聚焦输入框
+  setTimeout(() => {
+    if (countInputRef.value) {
+      countInputRef.value.focus();
+      countInputRef.value.select(); // 选中全部文本
+    }
+  }, 50);
+}
+
+// 保存数量
+function saveCount(event) {
+  const newValue = parseInt(event.target.textContent);
+
+  // 验证输入
+  if (isNaN(newValue) || newValue < 1) {
+    // 无效输入，恢复原值
+    event.target.textContent = props.itemCount;
+  } else {
+    // 通知父组件更新数量
+    emit('update-count', {
+      slotKey: props.slotKey,
+      newCount: newValue
+    });
+  }
+
+  isEditingCount.value = false;
+}
+
+// 取消编辑
+function cancelEdit(event) {
+  event.target.textContent = props.itemCount;
+  isEditingCount.value = false;
+}
+
+// 限制只能输入数字
+function handleCountInput(event) {
+  const text = event.target.textContent;
+  // 移除所有非数字字符
+  const numbersOnly = text.replace(/\D/g, '');
+
+  if (text !== numbersOnly) {
+    event.target.textContent = numbersOnly;
+    // 将光标移到末尾
+    const range = document.createRange();
+    const sel = window.getSelection();
+    range.selectNodeContents(event.target);
+    range.collapse(false);
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+}
+
+// ========== 拖拽功能 ==========
+
+// 开始拖拽
+function handleDragStart(event) {
+  if (!hasItem.value || props.disabled) {
+    event.preventDefault();
+    return;
+  }
+
+  isDragging.value = true;
+  showTooltip.value = false; // 拖拽时隐藏 tooltip
+
+  // 设置拖拽数据
+  event.dataTransfer.effectAllowed = 'move';
+  event.dataTransfer.setData('slotKey', props.slotKey);
+  event.dataTransfer.setData('itemName', props.itemName);
+  event.dataTransfer.setData('itemCount', props.itemCount.toString());
+
+  // 设置拖拽时的半透明效果
+  if (event.target) {
+    event.target.style.opacity = '0.5';
+  }
+}
+
+// 拖拽结束
+function handleDragEnd(event) {
+  isDragging.value = false;
+
+  // 恢复透明度
+  if (event.target) {
+    event.target.style.opacity = '1';
+  }
+}
+
+// 拖拽经过
+function handleDragOver(event) {
+  if (props.disabled) return;
+
+  event.preventDefault();
+  event.dataTransfer.dropEffect = 'move';
+}
+
+// 放置
+function handleDrop(event) {
+  if (props.disabled) return;
+
+  event.preventDefault();
+
+  const sourceSlotKey = event.dataTransfer.getData('slotKey');
+  const targetSlotKey = props.slotKey;
+
+  // 不能自己拖到自己
+  if (sourceSlotKey === targetSlotKey) return;
+
+  // 通知父组件交换物品
+  emit('swap-items', {
+    sourceSlotKey,
+    targetSlotKey
+  });
+}
 </script>
 
 <style scoped>
 .inventory-slot {
   width: 96px;
   height: 96px;
-  background: url('@/assets/ui/InventorySlot.png') center/contain no-repeat;
+  background: url('./src/assets/ui/InventorySlot.png') center/contain no-repeat;
   position: relative;
   display: flex;
   align-items: center;
@@ -186,6 +352,12 @@ function handleImageError(event) {
   opacity: 0.5;
   cursor: not-allowed;
   pointer-events: none;
+}
+
+/* 拖拽状态 */
+.inventory-slot.dragging {
+  opacity: 0.5;
+  cursor: grabbing;
 }
 
 .item-icon {
@@ -213,23 +385,34 @@ function handleImageError(event) {
     1px -1px 1px black,
     -1px 1px 1px black;
   z-index: 4;
-  pointer-events: none;
+  pointer-events: auto;
   line-height: 1;
+  cursor: text;
+  user-select: none;
+  min-width: 20px;
+  text-align: right;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
 }
 
-/* Tooltip 样式 */
+/* 编辑模式下的样式 */
+.item-count[contenteditable="true"] {
+  background-color: rgba(255, 255, 255, 0.2);
+  outline: 2px solid #ffd700;
+  user-select: text;
+  caret-color: white;
+}
+
+/* Tooltip 样式 - 通过 Teleport 渲染到 body，使用绝对定位 */
 .tooltip {
-  position: absolute;
-  top: -10px;
-  left: 50%;
-  transform: translate(-50%, -100%);
   background: rgba(0, 0, 0, 0.9);
   border: 2px solid #666;
   border-radius: 8px;
   padding: 8px 12px;
   min-width: 150px;
   white-space: nowrap;
-  z-index: 1000;
+  z-index: 9999;
   pointer-events: none;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
