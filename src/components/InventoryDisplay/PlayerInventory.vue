@@ -2,17 +2,23 @@
   <div class="player-inventory">
     <h3 class="inventory-title">人物物品栏</h3>
 
-    <div class="inventory-grid">
-      <InventorySlot
-        v-for="slotId in inventorySlots"
-        :key="`inventory_${slotId}`"
-        :slot-key="`Inventory_${slotId}`"
-        :item-name="getItemName(slotId)"
-        :item-count="getItemCount(slotId)"
-        @update-count="handleUpdateCount"
-        @swap-items="handleSwapItems"
-      />
-    </div>
+    <draggable
+      v-model="inventoryList"
+      class="inventory-grid"
+      group="inventory"
+      item-key="slotId"
+      :animation="200"
+      @change="onChange"
+    >
+      <template #item="{ element }">
+        <InventorySlot
+          :slot-key="`Inventory_${element.slotId}`"
+          :item-name="element.itemName"
+          :item-count="element.itemCount"
+          @update-count="handleUpdateCount"
+        />
+      </template>
+    </draggable>
 
     <div class="inventory-info">
       <span>槽位: {{ inventorySlots.length }}</span>
@@ -26,6 +32,7 @@
 import { computed } from 'vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
 import InventorySlot from './InventorySlot.vue';
+import draggable from 'vuedraggable';
 
 const store = useSaveEditorStore();
 
@@ -52,6 +59,20 @@ function getItemCount(slotId) {
   return parseInt(store.decryptedData[key]) || 0;
 }
 
+// 构建拖拽列表（计算属性，自动响应数据变化）
+const inventoryList = computed({
+  get() {
+    return inventorySlots.map(slotId => ({
+      slotId,
+      itemName: getItemName(slotId),
+      itemCount: getItemCount(slotId)
+    }));
+  },
+  set() {
+    // 不允许直接设置，所有修改通过 onChange 处理
+  }
+});
+
 // 统计已使用的槽位数量
 const usedSlots = computed(() => {
   return inventorySlots.filter(slotId => {
@@ -73,30 +94,35 @@ function handleUpdateCount({ slotKey, newCount }) {
   store.decryptedData[countKey] = newCount;
 }
 
-// 处理物品交换
-function handleSwapItems({ sourceSlotKey, targetSlotKey }) {
+// 拖拽完成事件（执行交换逻辑）
+function onChange(evt) {
   if (!store.decryptedData) return;
 
-  const suffix = store.currentSuffix;
+  // vuedraggable 的 change 事件包含 moved 对象
+  if (evt.moved) {
+    const { oldIndex, newIndex } = evt.moved;
 
-  // 解析槽位 ID
-  const sourceSlotId = sourceSlotKey.split('_')[1];
-  const targetSlotId = targetSlotKey.split('_')[1];
+    // 获取两个槽位的 ID
+    const sourceSlotId = inventorySlots[oldIndex];
+    const targetSlotId = inventorySlots[newIndex];
 
-  // 构建键名
-  const sourceNameKey = `Inventory_name_${sourceSlotId}${suffix}`;
-  const sourceCountKey = `Inventory_count_${sourceSlotId}${suffix}`;
-  const targetNameKey = `Inventory_name_${targetSlotId}${suffix}`;
-  const targetCountKey = `Inventory_count_${targetSlotId}${suffix}`;
+    const suffix = store.currentSuffix;
 
-  // 交换数据
-  const tempName = store.decryptedData[sourceNameKey];
-  const tempCount = store.decryptedData[sourceCountKey];
+    // 构建键名
+    const sourceNameKey = `Inventory_name_${sourceSlotId}${suffix}`;
+    const sourceCountKey = `Inventory_count_${sourceSlotId}${suffix}`;
+    const targetNameKey = `Inventory_name_${targetSlotId}${suffix}`;
+    const targetCountKey = `Inventory_count_${targetSlotId}${suffix}`;
 
-  store.decryptedData[sourceNameKey] = store.decryptedData[targetNameKey] || '';
-  store.decryptedData[sourceCountKey] = store.decryptedData[targetCountKey] || 0;
-  store.decryptedData[targetNameKey] = tempName || '';
-  store.decryptedData[targetCountKey] = tempCount || 0;
+    // 交换数据
+    const tempName = store.decryptedData[sourceNameKey];
+    const tempCount = store.decryptedData[sourceCountKey];
+
+    store.decryptedData[sourceNameKey] = store.decryptedData[targetNameKey] || '';
+    store.decryptedData[sourceCountKey] = store.decryptedData[targetCountKey] || 0;
+    store.decryptedData[targetNameKey] = tempName || '';
+    store.decryptedData[targetCountKey] = tempCount || 0;
+  }
 }
 </script>
 

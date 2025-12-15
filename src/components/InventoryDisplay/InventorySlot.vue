@@ -1,14 +1,9 @@
 <template>
   <div
     class="inventory-slot"
-    :class="{ 'has-item': hasItem, 'disabled': disabled, 'dragging': isDragging }"
-    :draggable="hasItem && !disabled"
+    :class="{ 'has-item': hasItem, 'disabled': disabled }"
     @mouseenter="handleMouseEnter"
     @mouseleave="handleMouseLeave"
-    @dragstart="handleDragStart"
-    @dragend="handleDragEnd"
-    @dragover.prevent="handleDragOver"
-    @drop="handleDrop"
   >
     <!-- 物品图标 -->
     <img
@@ -50,24 +45,6 @@
         <div v-if="imageError" class="tooltip-warning">⚠️ 图标缺失</div>
       </div>
     </Teleport>
-
-    <!-- 拖拽时跟随鼠标的虚化图标 - 使用 Teleport 传送到 body -->
-    <Teleport to="body">
-      <div
-        v-if="isDragging && dragFollowIcon.show"
-        class="drag-follow-icon"
-        :style="dragFollowIcon.position"
-      >
-        <img
-          v-if="itemIcon && !imageError"
-          :src="itemIcon"
-          class="drag-icon-image"
-          alt=""
-        />
-        <div v-else class="drag-icon-placeholder">?</div>
-        <span v-if="itemCount > 0" class="drag-icon-count">{{ itemCount }}</span>
-      </div>
-    </Teleport>
   </div>
 </template>
 
@@ -98,7 +75,7 @@ const props = defineProps({
   }
 });
 
-const emit = defineEmits(['update-count', 'swap-items']);
+const emit = defineEmits(['update-count']);
 
 const store = useSaveEditorStore();
 const showTooltip = ref(false);
@@ -113,20 +90,6 @@ const tooltipPosition = reactive({
 // 数量编辑相关
 const isEditingCount = ref(false);
 const countInputRef = ref(null);
-
-// 拖拽相关
-const isDragging = ref(false);
-const dragFollowIcon = reactive({
-  show: false,
-  position: {
-    position: 'fixed',
-    left: '0px',
-    top: '0px',
-    pointerEvents: 'none',
-    transform: 'translate(-50%, -50%)',
-    zIndex: 10000
-  }
-});
 
 // 判断是否有物品
 const hasItem = computed(() => {
@@ -291,91 +254,6 @@ function handleCountInput(event) {
   }
 }
 
-// ========== 拖拽功能 ==========
-
-// 鼠标移动处理函数
-function handleDragMove(event) {
-  if (isDragging.value && dragFollowIcon.show) {
-    dragFollowIcon.position.left = `${event.clientX}px`;
-    dragFollowIcon.position.top = `${event.clientY}px`;
-  }
-}
-
-// 开始拖拽
-function handleDragStart(event) {
-  if (!hasItem.value || props.disabled) {
-    event.preventDefault();
-    return;
-  }
-
-  isDragging.value = true;
-  showTooltip.value = false; // 拖拽时隐藏 tooltip
-
-  // 设置拖拽数据
-  event.dataTransfer.effectAllowed = 'move';
-  event.dataTransfer.setData('slotKey', props.slotKey);
-  event.dataTransfer.setData('itemName', props.itemName);
-  event.dataTransfer.setData('itemCount', props.itemCount.toString());
-
-  // 隐藏原生拖拽图像（使用透明 1x1 像素图片）
-  const emptyImage = new Image();
-  emptyImage.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-  event.dataTransfer.setDragImage(emptyImage, 0, 0);
-
-  // 显示跟随鼠标的图标
-  dragFollowIcon.show = true;
-  dragFollowIcon.position.left = `${event.clientX}px`;
-  dragFollowIcon.position.top = `${event.clientY}px`;
-
-  // 添加全局鼠标移动监听
-  document.addEventListener('dragover', handleDragMove);
-
-  // 设置拖拽时的半透明效果
-  if (event.target) {
-    event.target.style.opacity = '0.5';
-  }
-}
-
-// 拖拽结束
-function handleDragEnd(event) {
-  isDragging.value = false;
-  dragFollowIcon.show = false;
-
-  // 移除全局鼠标移动监听
-  document.removeEventListener('dragover', handleDragMove);
-
-  // 恢复透明度
-  if (event.target) {
-    event.target.style.opacity = '1';
-  }
-}
-
-// 拖拽经过
-function handleDragOver(event) {
-  if (props.disabled) return;
-
-  event.preventDefault();
-  event.dataTransfer.dropEffect = 'move';
-}
-
-// 放置
-function handleDrop(event) {
-  if (props.disabled) return;
-
-  event.preventDefault();
-
-  const sourceSlotKey = event.dataTransfer.getData('slotKey');
-  const targetSlotKey = props.slotKey;
-
-  // 不能自己拖到自己
-  if (sourceSlotKey === targetSlotKey) return;
-
-  // 通知父组件交换物品
-  emit('swap-items', {
-    sourceSlotKey,
-    targetSlotKey
-  });
-}
 </script>
 
 <style scoped>
@@ -406,12 +284,6 @@ function handleDrop(event) {
   opacity: 0.5;
   cursor: not-allowed;
   pointer-events: none;
-}
-
-/* 拖拽状态 */
-.inventory-slot.dragging {
-  opacity: 0.5;
-  cursor: grabbing;
 }
 
 .item-icon {
@@ -516,59 +388,5 @@ function handleDrop(event) {
   font-weight: bold;
   color: rgba(200, 200, 200, 0.6);
   user-select: none;
-}
-
-/* 拖拽跟随图标 */
-.drag-follow-icon {
-  position: fixed;
-  width: 64px;
-  height: 64px;
-  pointer-events: none;
-  opacity: 0.6;
-  filter: brightness(1.2);
-  z-index: 10000;
-  transition: none;
-}
-
-.drag-icon-image {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5));
-}
-
-.drag-icon-placeholder {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(200, 200, 200, 0.3);
-  border: 2px dashed rgba(200, 200, 200, 0.5);
-  border-radius: 8px;
-  font-size: 32px;
-  font-weight: bold;
-  color: rgba(200, 200, 200, 0.7);
-  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5));
-}
-
-.drag-icon-count {
-  position: absolute;
-  bottom: -4px;
-  right: -4px;
-  color: white;
-  font-weight: bold;
-  font-size: 14px;
-  text-shadow:
-    2px 2px 2px black,
-    -1px -1px 1px black,
-    1px -1px 1px black,
-    -1px 1px 1px black;
-  z-index: 10001;
-  background: rgba(0, 0, 0, 0.4);
-  padding: 2px 6px;
-  border-radius: 4px;
-  min-width: 20px;
-  text-align: center;
 }
 </style>
