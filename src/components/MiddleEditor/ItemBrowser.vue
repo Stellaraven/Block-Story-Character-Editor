@@ -286,7 +286,7 @@ function handleDragChange(event) {
 }
 
 .item-name-en {
-  font-size: 10px;
+  font-size: 12px;
   color: #ffffff;
   line-height: 1.1;
   overflow: hidden;

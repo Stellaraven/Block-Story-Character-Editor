@@ -332,7 +332,7 @@ function handleCountInput(event) {
 
 /* Tooltip 样式 - 通过 Teleport 渲染到 body，使用绝对定位 */
 .tooltip {
-  background: rgba(0, 0, 0, 0.9);
+  background: url('./src/assets/ui/semiop.png') center/cover;
   border: 2px solid #666;
   border-radius: 8px;
   padding: 8px 12px;
@@ -344,7 +344,7 @@ function handleCountInput(event) {
 }
 
 .tooltip-name {
-  color: #ffd700;
+  color: #09ff00;
   font-weight: bold;
   font-size: 16px;
   margin-bottom: 4px;
@@ -352,7 +352,7 @@ function handleCountInput(event) {
 }
 
 .tooltip-info {
-  color: #aaa;
+  color: #ffffff;
   font-size: 13px;
   text-align: center;
   line-height: 1.4;
