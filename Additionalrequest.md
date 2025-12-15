@@ -1,6 +1,9 @@
 # todo
 
-## 刷怪箱编辑器
+修复存档保存导致的数据问题
+src-tauri\src\commands.rs
+
+<!-- ## 刷怪箱编辑器
 
   总要求：让用户可以针对几种特定id的刷怪箱方块，编辑其条目内部的
 
@@ -15,7 +18,7 @@
   "Inventory_count_25_survival":1,
   "Inventory_data_25_survival":45,
   }
-```
+``` -->
 
 # done
 

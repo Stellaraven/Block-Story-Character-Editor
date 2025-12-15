@@ -2,7 +2,7 @@
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "blockstory_savedunper",
   "version": "0.1.0",
-  "identifier": "com.blockstory_savedunper.app",
+  "identifier": "com.blockstory-savedunper.app",
   "build": {
     "beforeDevCommand": "pnpm dev",
     "devUrl": "http://localhost:1420",
