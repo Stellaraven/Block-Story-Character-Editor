@@ -88,7 +88,7 @@
     </div>
 
     <div class="equipment-note">
-      注意:装备栏第6位槽位为空(游戏设计)
+      注意:装备栏不允许随便拖放物品来修改，请往其他栏位（如物品栏，宠物栏等）放入要穿的装备，进入游戏后穿上。
     </div>
   </div>
 </template>
@@ -219,7 +219,7 @@ function handleSwapItems({ sourceSlotKey, targetSlotKey }) {
 
 .equipment-note {
   font-size: 13px;
-  color: #999;
+  color: #ffae00;
   text-align: center;
   font-style: italic;
   padding: 6px 12px;

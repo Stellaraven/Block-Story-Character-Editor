@@ -1,9 +1,97 @@
 # todo
+## 物品查看器
 
-## 物品栏编辑器补充
+    总要求，让用户可以查看所有物品，并将物品拖动到右侧的栏位中进行替换
 
-    数量编辑：用户点击图标后可以通过双击右下方的数字来对物品数量进行编辑
-    物品拖动：用户可以通过长按拖动图标，并将其拖到表格中其他的位置来调整排序或者与其他物品交换位置
+    物品表：数据库为BlockStory_SaveDunper\src-tauri\database\items_database.json,整体为表格，列数为4，行数自动补齐，单元格内物品格式参考src\components\InventoryDisplay\InventorySlot.vue 内部的格式，但是需要做出修改：在每个单元格内物品贴图的下方要显示物品的中英文，且物品表为vue.draggable中的复制表。物品排序按id进行排序
+
+    前端：要求物品查看器的复制表拥有以下样例中的复制表的特性（元素可以被拖拽到目标表，但是不能拖拽到复制表中）,且拖拽到目标表时会替换目标表格中的元素
+
+    ```vue
+    <template>
+  <div class="row">
+    <div class="col-3">
+      <h3>Draggable 1</h3>
+      <draggable
+        class="dragArea list-group"
+        :list="list1"
+        :group="{ name: 'people', pull: 'clone', put: false }"
+        :clone="cloneDog"
+        @change="log"
+        item-key="id"
+      >
+        <template #item="{ element }">
+          <div class="list-group-item">
+            {{ element.name }}
+          </div>
+        </template>
+      </draggable>
+    </div>
+
+    <div class="col-3">
+      <h3>Draggable 2</h3>
+      <draggable
+        class="dragArea list-group"
+        :list="list2"
+        group="people"
+        @change="log"
+        item-key="id"
+      >
+        <template #item="{ element }">
+          <div class="list-group-item">
+            {{ element.name }}
+          </div>
+        </template>
+      </draggable>
+    </div>
+
+    <rawDisplayer class="col-3" :value="list1" title="List 1" />
+
+    <rawDisplayer class="col-3" :value="list2" title="List 2" />
+  </div>
+</template>
+
+<script>
+import draggable from "@/vuedraggable";
+let idGlobal = 8;
+export default {
+  name: "custom-clone",
+  display: "Custom Clone",
+  order: 3,
+  components: {
+    draggable
+  },
+  data() {
+    return {
+      list1: [
+        { name: "dog 1", id: 1 },
+        { name: "dog 2", id: 2 },
+        { name: "dog 3", id: 3 },
+        { name: "dog 4", id: 4 }
+      ],
+      list2: [
+        { name: "cat 5", id: 5 },
+        { name: "cat 6", id: 6 },
+        { name: "cat 7", id: 7 }
+      ]
+    };
+  },
+  methods: {
+    log: function(evt) {
+      window.console.log(evt);
+    },
+    cloneDog({ id }) {
+      return {
+        id: idGlobal++,
+        name: `cat ${id}`
+      };
+    }
+  }
+};
+</script>
+<style scoped></style>
+```
+此外，前端还需要添加搜索栏功能，在搜索栏内搜索物品中文或者英文都能搜索到对应的物品，搜索栏位于物品查看器的顶部，搜索栏内的输入框可以输入中文或者英文，搜索模式为补全匹配，即按照目前输入的内容自动执行搜索并按id顺序列出所有的结果，比如搜索“Sword”时会按照匹配顺序返回所有包含“Sword”的物品，搜索结果以列表形式覆盖物品表，用户可以通过清空搜索栏来恢复物品表的显示
 
 # done
 
@@ -53,3 +141,9 @@
     ui设计：
     按钮同物品查看器与刷怪箱编辑器的按钮设计，按钮位置在刷怪箱编辑器下方。
     中间成就进度表格的背景，文本框等ui元素使用游戏内容关联的资源组，每个表格左侧1/3区域放置一个用于显示成就名称的文本框，距离表格上下边界4px，且距离表格左边界6px，鼠标移到文本框上方时显示数据表内对应成就的"requirement":"description"内容右侧2/3区域放置一个用于编辑进度的滑块与滑动条，滑动条的长度为区域长度的3/4，默认距离表格右边界6px，距离表格上下边界4px；滑块长10px，宽度为表格宽度-4px，成就进度数字显示为当前值/最大值，位于滑动条贴图内右侧，滑动条底色为绿色，字体为白色。
+
+## 物品栏编辑器补充
+
+    数量编辑：用户点击图标后可以通过双击右下方的数字来对物品数量进行编辑
+    物品拖动：用户可以通过长按拖动图标，并将其拖到表格中其他的位置来调整排序或者与其他物品交换位置
+

@@ -36,9 +36,7 @@
     <!-- 中央编辑区域 -->
     <div class="central-edit-area">
       <!-- 物品查看器 -->
-      <div v-if="activeView === 'item-browser'" class="view-content">
-        <el-empty description="物品查看器功能开发中" />
-      </div>
+      <item-browser v-if="activeView === 'item-browser'" />
 
       <!-- 刷怪箱编辑器 -->
       <div v-else-if="activeView === 'spawner-editor'" class="view-content">
@@ -94,9 +92,10 @@ import { Box, Grid, TrophyBase, User } from '@element-plus/icons-vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
 import { difficultyToSuffix } from '../../utils/difficulty';
 import AchievementEditor from '../Achievements/AchievementEditor.vue';
+import ItemBrowser from './ItemBrowser.vue';
 
 const store = useSaveEditorStore();
-const activeView = ref('achievement-editor'); // 默认显示成就编辑器
+const activeView = ref('item-browser'); // 默认显示物品查看器
 const activeTarget = ref(null); // null | 'player' | 宠物名称
 
 // 宠物列表

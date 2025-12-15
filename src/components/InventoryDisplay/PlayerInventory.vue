@@ -5,7 +5,7 @@
     <draggable
       v-model="inventoryList"
       class="inventory-grid"
-      group="inventory"
+      :group="{ name: 'inventory', put: ['inventory', 'items'] }"
       item-key="slotId"
       :animation="200"
       @change="onChange"
@@ -94,19 +94,55 @@ function handleUpdateCount({ slotKey, newCount }) {
   store.decryptedData[countKey] = newCount;
 }
 
-// 拖拽完成事件（执行交换逻辑）
+// 拖拽完成事件（执行交换逻辑或替换逻辑）
 function onChange(evt) {
   if (!store.decryptedData) return;
 
-  // vuedraggable 的 change 事件包含 moved 对象
+  const suffix = store.currentSuffix;
+
+  // 处理从物品查看器添加的物品（added 事件）
+  if (evt.added) {
+    const { element, newIndex } = evt.added;
+
+    // 获取目标槽位 ID
+    const targetSlotId = inventorySlots[newIndex];
+
+    // 构建键名
+    const targetNameKey = `Inventory_name_${targetSlotId}${suffix}`;
+    const targetCountKey = `Inventory_count_${targetSlotId}${suffix}`;
+
+    // 替换目标槽位的物品（使用物品查看器传来的物品）
+    store.decryptedData[targetNameKey] = element.name_en;
+    store.decryptedData[targetCountKey] = 1; // 默认数量为 1
+
+    console.log(`添加物品: ${element.name_zh} (${element.name_en}) 到槽位 ${targetSlotId}`);
+  }
+
+  // 处理拖拽到物品查看器（删除操作）
+  if (evt.removed) {
+    const { oldIndex } = evt.removed;
+
+    // 获取被移除的槽位 ID
+    const removedSlotId = inventorySlots[oldIndex];
+
+    // 构建键名
+    const nameKey = `Inventory_name_${removedSlotId}${suffix}`;
+    const countKey = `Inventory_count_${removedSlotId}${suffix}`;
+
+    // 清空该槽位
+    store.decryptedData[nameKey] = '';
+    store.decryptedData[countKey] = 0;
+
+    console.log(`🗑️ 删除物品（槽位 ${removedSlotId}）`);
+  }
+
+  // 处理内部拖拽交换（moved 事件）
   if (evt.moved) {
     const { oldIndex, newIndex } = evt.moved;
 
     // 获取两个槽位的 ID
     const sourceSlotId = inventorySlots[oldIndex];
     const targetSlotId = inventorySlots[newIndex];
-
-    const suffix = store.currentSuffix;
 
     // 构建键名
     const sourceNameKey = `Inventory_name_${sourceSlotId}${suffix}`;

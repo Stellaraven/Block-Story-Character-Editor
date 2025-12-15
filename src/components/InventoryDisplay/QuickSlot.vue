@@ -2,23 +2,31 @@
   <div class="quick-slot">
     <h3 class="slot-title">快捷栏</h3>
 
-    <div class="slot-grid">
-      <InventorySlot
-        v-for="slotId in quickSlots"
-        :key="`quickslot_${slotId}`"
-        :slot-key="`QuickSlot_${slotId}`"
-        :item-name="getItemName(slotId)"
-        :item-count="getItemCount(slotId)"
-        @update-count="handleUpdateCount"
-        @swap-items="handleSwapItems"
-      />
-    </div>
+    <draggable
+      v-model="quickSlotList"
+      class="slot-grid"
+      :group="{ name: 'inventory', put: ['inventory', 'items'] }"
+      item-key="slotId"
+      :animation="200"
+      @change="onChange"
+    >
+      <template #item="{ element }">
+        <InventorySlot
+          :slot-key="`QuickSlot_${element.slotId}`"
+          :item-name="element.itemName"
+          :item-count="element.itemCount"
+          @update-count="handleUpdateCount"
+        />
+      </template>
+    </draggable>
   </div>
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
 import InventorySlot from './InventorySlot.vue';
+import draggable from 'vuedraggable';
 
 const store = useSaveEditorStore();
 
@@ -45,6 +53,20 @@ function getItemCount(slotId) {
   return parseInt(store.decryptedData[key]) || 0;
 }
 
+// 构建拖拽列表（计算属性，自动响应数据变化）
+const quickSlotList = computed({
+  get() {
+    return quickSlots.map(slotId => ({
+      slotId,
+      itemName: getItemName(slotId),
+      itemCount: getItemCount(slotId)
+    }));
+  },
+  set() {
+    // 不允许直接设置，所有修改通过 onChange 处理
+  }
+});
+
 // 处理数量更新
 function handleUpdateCount({ slotKey, newCount }) {
   if (!store.decryptedData) return;
@@ -56,27 +78,71 @@ function handleUpdateCount({ slotKey, newCount }) {
   store.decryptedData[countKey] = newCount;
 }
 
-// 处理物品交换
-function handleSwapItems({ sourceSlotKey, targetSlotKey }) {
+// 拖拽完成事件（执行交换逻辑或替换逻辑）
+function onChange(evt) {
   if (!store.decryptedData) return;
 
   const suffix = store.currentSuffix;
 
-  const sourceSlotId = sourceSlotKey.split('_')[1];
-  const targetSlotId = targetSlotKey.split('_')[1];
+  // 处理从物品查看器添加的物品（added 事件）
+  if (evt.added) {
+    const { element, newIndex } = evt.added;
 
-  const sourceNameKey = `QuickSlot_name_${sourceSlotId}${suffix}`;
-  const sourceCountKey = `QuickSlot_count_${sourceSlotId}${suffix}`;
-  const targetNameKey = `QuickSlot_name_${targetSlotId}${suffix}`;
-  const targetCountKey = `QuickSlot_count_${targetSlotId}${suffix}`;
+    // 获取目标槽位 ID
+    const targetSlotId = quickSlots[newIndex];
 
-  const tempName = store.decryptedData[sourceNameKey];
-  const tempCount = store.decryptedData[sourceCountKey];
+    // 构建键名
+    const targetNameKey = `QuickSlot_name_${targetSlotId}${suffix}`;
+    const targetCountKey = `QuickSlot_count_${targetSlotId}${suffix}`;
 
-  store.decryptedData[sourceNameKey] = store.decryptedData[targetNameKey] || '';
-  store.decryptedData[sourceCountKey] = store.decryptedData[targetCountKey] || 0;
-  store.decryptedData[targetNameKey] = tempName || '';
-  store.decryptedData[targetCountKey] = tempCount || 0;
+    // 替换目标槽位的物品
+    store.decryptedData[targetNameKey] = element.name_en;
+    store.decryptedData[targetCountKey] = 1; // 默认数量为 1
+
+    console.log(`添加物品: ${element.name_zh} (${element.name_en}) 到快捷栏槽位 ${targetSlotId}`);
+  }
+
+  // 处理拖拽到物品查看器（删除操作）
+  if (evt.removed) {
+    const { oldIndex } = evt.removed;
+
+    // 获取被移除的槽位 ID
+    const removedSlotId = quickSlots[oldIndex];
+
+    // 构建键名
+    const nameKey = `QuickSlot_name_${removedSlotId}${suffix}`;
+    const countKey = `QuickSlot_count_${removedSlotId}${suffix}`;
+
+    // 清空该槽位
+    store.decryptedData[nameKey] = '';
+    store.decryptedData[countKey] = 0;
+
+    console.log(`🗑️ 删除快捷栏物品（槽位 ${removedSlotId}）`);
+  }
+
+  // 处理内部拖拽交换（moved 事件）
+  if (evt.moved) {
+    const { oldIndex, newIndex } = evt.moved;
+
+    // 获取两个槽位的 ID
+    const sourceSlotId = quickSlots[oldIndex];
+    const targetSlotId = quickSlots[newIndex];
+
+    // 构建键名
+    const sourceNameKey = `QuickSlot_name_${sourceSlotId}${suffix}`;
+    const sourceCountKey = `QuickSlot_count_${sourceSlotId}${suffix}`;
+    const targetNameKey = `QuickSlot_name_${targetSlotId}${suffix}`;
+    const targetCountKey = `QuickSlot_count_${targetSlotId}${suffix}`;
+
+    // 交换数据
+    const tempName = store.decryptedData[sourceNameKey];
+    const tempCount = store.decryptedData[sourceCountKey];
+
+    store.decryptedData[sourceNameKey] = store.decryptedData[targetNameKey] || '';
+    store.decryptedData[sourceCountKey] = store.decryptedData[targetCountKey] || 0;
+    store.decryptedData[targetNameKey] = tempName || '';
+    store.decryptedData[targetCountKey] = tempCount || 0;
+  }
 }
 </script>
 

@@ -11,17 +11,23 @@
       {{ petDisplayName }} 物品栏
     </h3>
 
-    <div class="inventory-grid">
-      <InventorySlot
-        v-for="slotId in petSlots"
-        :key="`pet_${petName}_${slotId}`"
-        :slot-key="`${petName}_${slotId}`"
-        :item-name="getItemName(slotId)"
-        :item-count="getItemCount(slotId)"
-        @update-count="handleUpdateCount"
-        @swap-items="handleSwapItems"
-      />
-    </div>
+    <draggable
+      v-model="petInventoryList"
+      class="inventory-grid"
+      :group="{ name: 'inventory', put: ['inventory', 'items'] }"
+      item-key="slotId"
+      :animation="200"
+      @change="onChange"
+    >
+      <template #item="{ element }">
+        <InventorySlot
+          :slot-key="`${petName}_${element.slotId}`"
+          :item-name="element.itemName"
+          :item-count="element.itemCount"
+          @update-count="handleUpdateCount"
+        />
+      </template>
+    </draggable>
 
     <div class="inventory-info">
       <span>槽位: {{ petSlots.length }}</span>
@@ -35,6 +41,7 @@
 import { computed, ref } from 'vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
 import InventorySlot from './InventorySlot.vue';
+import draggable from 'vuedraggable';
 
 const props = defineProps({
   // 宠物名称(英文)
@@ -81,6 +88,20 @@ function getItemCount(slotId) {
   return parseInt(store.decryptedData[key]) || 0;
 }
 
+// 构建拖拽列表（计算属性，自动响应数据变化）
+const petInventoryList = computed({
+  get() {
+    return petSlots.map(slotId => ({
+      slotId,
+      itemName: getItemName(slotId),
+      itemCount: getItemCount(slotId)
+    }));
+  },
+  set() {
+    // 不允许直接设置，所有修改通过 onChange 处理
+  }
+});
+
 // 统计已使用的槽位数量
 const usedSlots = computed(() => {
   return petSlots.filter(slotId => {
@@ -107,32 +128,71 @@ function handleUpdateCount({ slotKey, newCount }) {
   store.decryptedData[countKey] = newCount;
 }
 
-// 处理物品交换
-function handleSwapItems({ sourceSlotKey, targetSlotKey }) {
+// 拖拽完成事件（执行交换逻辑或替换逻辑）
+function onChange(evt) {
   if (!store.decryptedData) return;
 
   const suffix = store.currentSuffix;
 
-  const sourceParts = sourceSlotKey.split('_');
-  const targetParts = targetSlotKey.split('_');
+  // 处理从物品查看器添加的物品（added 事件）
+  if (evt.added) {
+    const { element, newIndex } = evt.added;
 
-  const sourcePetName = sourceParts[0];
-  const sourceSlotId = sourceParts[1];
-  const targetPetName = targetParts[0];
-  const targetSlotId = targetParts[1];
+    // 获取目标槽位 ID
+    const targetSlotId = petSlots[newIndex];
 
-  const sourceNameKey = `${sourcePetName}_name_${sourceSlotId}${suffix}`;
-  const sourceCountKey = `${sourcePetName}_count_${sourceSlotId}${suffix}`;
-  const targetNameKey = `${targetPetName}_name_${targetSlotId}${suffix}`;
-  const targetCountKey = `${targetPetName}_count_${targetSlotId}${suffix}`;
+    // 构建键名
+    const targetNameKey = `${props.petName}_name_${targetSlotId}${suffix}`;
+    const targetCountKey = `${props.petName}_count_${targetSlotId}${suffix}`;
 
-  const tempName = store.decryptedData[sourceNameKey];
-  const tempCount = store.decryptedData[sourceCountKey];
+    // 替换目标槽位的物品
+    store.decryptedData[targetNameKey] = element.name_en;
+    store.decryptedData[targetCountKey] = 1; // 默认数量为 1
 
-  store.decryptedData[sourceNameKey] = store.decryptedData[targetNameKey] || '';
-  store.decryptedData[sourceCountKey] = store.decryptedData[targetCountKey] || 0;
-  store.decryptedData[targetNameKey] = tempName || '';
-  store.decryptedData[targetCountKey] = tempCount || 0;
+    console.log(`添加物品: ${element.name_zh} (${element.name_en}) 到宠物 ${props.petName} 槽位 ${targetSlotId}`);
+  }
+
+  // 处理拖拽到物品查看器（删除操作）
+  if (evt.removed) {
+    const { oldIndex } = evt.removed;
+
+    // 获取被移除的槽位 ID
+    const removedSlotId = petSlots[oldIndex];
+
+    // 构建键名
+    const nameKey = `${props.petName}_name_${removedSlotId}${suffix}`;
+    const countKey = `${props.petName}_count_${removedSlotId}${suffix}`;
+
+    // 清空该槽位
+    store.decryptedData[nameKey] = '';
+    store.decryptedData[countKey] = 0;
+
+    console.log(`🗑️ 删除宠物 ${props.petName} 物品（槽位 ${removedSlotId}）`);
+  }
+
+  // 处理内部拖拽交换（moved 事件）
+  if (evt.moved) {
+    const { oldIndex, newIndex } = evt.moved;
+
+    // 获取两个槽位的 ID
+    const sourceSlotId = petSlots[oldIndex];
+    const targetSlotId = petSlots[newIndex];
+
+    // 构建键名
+    const sourceNameKey = `${props.petName}_name_${sourceSlotId}${suffix}`;
+    const sourceCountKey = `${props.petName}_count_${sourceSlotId}${suffix}`;
+    const targetNameKey = `${props.petName}_name_${targetSlotId}${suffix}`;
+    const targetCountKey = `${props.petName}_count_${targetSlotId}${suffix}`;
+
+    // 交换数据
+    const tempName = store.decryptedData[sourceNameKey];
+    const tempCount = store.decryptedData[sourceCountKey];
+
+    store.decryptedData[sourceNameKey] = store.decryptedData[targetNameKey] || '';
+    store.decryptedData[sourceCountKey] = store.decryptedData[targetCountKey] || 0;
+    store.decryptedData[targetNameKey] = tempName || '';
+    store.decryptedData[targetCountKey] = tempCount || 0;
+  }
 }
 </script>
 
