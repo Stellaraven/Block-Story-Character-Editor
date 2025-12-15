@@ -62,7 +62,7 @@
 <script setup>
 import { ref } from 'vue';
 import { Document, Upload } from '@element-plus/icons-vue';
-import { ElMessage, ElMessageBox } from 'element-plus';
+import { ElMessage } from 'element-plus';
 import { invoke } from '@tauri-apps/api/core';
 import { useSaveEditorStore } from '../../stores/saveEditor';
 
@@ -128,57 +128,26 @@ async function handleDrop(event) {
   store.isLoading = true;
   let successCount = 0;
   let failCount = 0;
-  let conflictFiles = [];
 
-  // 第一轮：尝试不覆盖导入，收集冲突文件
+  // 直接导入所有文件（覆盖同名文件）
   for (const file of chrFiles) {
     try {
-      await invoke('import_save_file', {
-        sourcePath: file.path,
-        overwrite: false
+      console.log(`准备导入文件: ${file.name}`);
+
+      // 读取文件内容
+      const content = await file.text();
+
+      // 调用新命令，传递文件名和内容
+      await invoke('import_save_file_content', {
+        filename: file.name,
+        content: content
       });
+
       successCount++;
     } catch (error) {
-      if (error.toString().includes('已存在')) {
-        conflictFiles.push(file);
-      } else {
-        console.error(`导入文件 ${file.name} 失败:`, error);
-        ElMessage.error(`导入 ${file.name} 失败: ${error}`);
-        failCount++;
-      }
-    }
-  }
-
-  // 如果有冲突文件，询问用户是否覆盖
-  if (conflictFiles.length > 0) {
-    try {
-      await ElMessageBox.confirm(
-        `检测到 ${conflictFiles.length} 个同名存档文件：\n${conflictFiles.map(f => f.name).join('\n')}\n\n是否覆盖已存在的存档？`,
-        '文件冲突',
-        {
-          confirmButtonText: '覆盖',
-          cancelButtonText: '跳过',
-          type: 'warning',
-        }
-      );
-
-      // 用户确认覆盖，导入冲突文件
-      for (const file of conflictFiles) {
-        try {
-          await invoke('import_save_file', {
-            sourcePath: file.path,
-            overwrite: true
-          });
-          successCount++;
-        } catch (error) {
-          console.error(`覆盖文件 ${file.name} 失败:`, error);
-          ElMessage.error(`覆盖 ${file.name} 失败: ${error}`);
-          failCount++;
-        }
-      }
-    } catch {
-      // 用户取消，跳过冲突文件
-      ElMessage.info(`已跳过 ${conflictFiles.length} 个冲突文件`);
+      console.error(`导入文件 ${file.name} 失败:`, error);
+      ElMessage.error(`导入 ${file.name} 失败: ${error}`);
+      failCount++;
     }
   }
 

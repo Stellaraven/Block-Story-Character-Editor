@@ -10,6 +10,7 @@ use commands::{
     get_default_save_path,
     load_editable_achievements,
     import_save_file,
+    import_save_file_content,
     import_saves_from_folder,
 };
 
@@ -27,6 +28,7 @@ pub fn run() {
             get_default_save_path,
             load_editable_achievements,
             import_save_file,
+            import_save_file_content,
             import_saves_from_folder,
         ])
         .run(tauri::generate_context!())

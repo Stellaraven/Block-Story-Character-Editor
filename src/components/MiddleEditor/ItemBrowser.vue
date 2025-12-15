@@ -182,7 +182,7 @@ function handleDragChange(event) {
 /* 搜索栏 */
 .search-bar {
   padding: 20px;
-  background: rgba(255, 255, 255, 0.95);
+  background: url('./src/assets/ui/txtbox.png') center/cover;
   border-bottom: 2px solid rgba(102, 126, 234, 0.2);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }

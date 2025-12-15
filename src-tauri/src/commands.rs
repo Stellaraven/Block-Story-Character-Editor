@@ -236,6 +236,37 @@ pub async fn import_save_file(source_path: String, overwrite: bool) -> Result<St
     Ok(filename.to_string())
 }
 
+/// 导入存档文件（接收文件内容，直接覆盖）
+#[tauri::command]
+pub async fn import_save_file_content(
+    filename: String,
+    content: String,
+) -> Result<String, String> {
+    println!("import_save_file_content 调用: filename={}", filename);
+
+    // 验证文件扩展名为 .chr
+    if !filename.ends_with(".chr") {
+        return Err(format!("文件格式错误: 只支持 .chr 文件"));
+    }
+
+    // 目标路径
+    let target_folder = PathBuf::from("EncryptedFile");
+
+    // 确保目标文件夹存在
+    if !target_folder.exists() {
+        fs::create_dir_all(&target_folder)
+            .map_err(|e| format!("创建目标文件夹失败: {}", e))?;
+    }
+
+    let target_path = target_folder.join(&filename);
+
+    // 写入文件内容（直接覆盖）
+    fs::write(&target_path, content.as_bytes())
+        .map_err(|e| format!("写入文件失败: {}", e))?;
+
+    Ok(filename)
+}
+
 /// 批量导入存档文件（从文件夹）
 #[tauri::command]
 pub async fn import_saves_from_folder(folder_path: String, overwrite: bool) -> Result<Vec<String>, String> {

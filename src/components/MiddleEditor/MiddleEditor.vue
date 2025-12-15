@@ -54,41 +54,57 @@
 
     <!-- 右侧切换按钮 -->
     <div class="right-switch-buttons">
-      <el-tooltip content="玩家属性" placement="left">
-        <button
-          class="switch-btn"
-          :class="{ active: activeTarget === 'player' }"
-          @click="switchToPlayer"
-        >
-          <el-icon :size="24"><User /></el-icon>
-        </button>
-      </el-tooltip>
+      <!-- 玩家属性按钮 -->
+      <button
+        class="switch-btn"
+        :class="{ active: activeTarget === 'player' }"
+        @click="switchToPlayer"
+        title="玩家属性"
+      >
+        <div class="btn-icon">
+          <img
+            src="/src/assets/ui/PlayerProperties.png"
+            class="icon-img"
+            @error="handleIconError"
+          />
+        </div>
+        <span class="btn-label">玩家</span>
+      </button>
 
-      <el-divider style="margin: 8px 0" />
+      <div class="divider"></div>
+
+      <!-- 宠物按钮标题 -->
+      <div class="pet-section-title">宠物</div>
 
       <!-- 宠物按钮列表 -->
-      <el-tooltip
-        v-for="pet in petList"
-        :key="pet.name"
-        :content="pet.unlocked ? pet.displayName : `${pet.displayName} (未解锁)`"
-        placement="left"
-      >
+      <div class="pet-buttons">
         <button
-          class="switch-btn"
-          :class="{ active: activeTarget === pet.name, disabled: !pet.unlocked }"
+          v-for="pet in petList"
+          :key="pet.name"
+          class="switch-btn pet-btn"
+          :class="{
+            active: activeTarget === pet.name,
+            disabled: !pet.unlocked
+          }"
           :disabled="!pet.unlocked"
           @click="switchToPet(pet.name)"
+          :title="pet.unlocked ? `${pet.displayName} 数据` : `${pet.displayName} (未解锁)`"
         >
-          {{ pet.name.charAt(0) }}
+          <img
+            :src="`/src/assets/ui/${pet.name}.png`"
+            :alt="pet.displayName"
+            class="pet-icon"
+            @error="handleIconError"
+          />
         </button>
-      </el-tooltip>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup>
 import { ref, computed } from 'vue';
-import { Box, Grid, TrophyBase, User } from '@element-plus/icons-vue';
+import { Box, Grid, TrophyBase } from '@element-plus/icons-vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
 import { difficultyToSuffix } from '../../utils/difficulty';
 import AchievementEditor from '../Achievements/AchievementEditor.vue';
@@ -105,18 +121,37 @@ const PET_NAMES = [
   'Mati', 'Onyx', 'Daithir', 'Vairmut', 'Xordaraxus', 'Eldriar'
 ];
 
+// 宠物显示名称映射
+const PET_DISPLAY_NAMES = {
+  'Drako': '德拉科',
+  'Arachy': '阿拉奇',
+  'Gontar': '贡塔',
+  'Slinki': '斯林基',
+  'Perseus': '珀尔修斯',
+  'Mech': '机械',
+  'Snowman': '雪人',
+  'BabyAshkore': '小灰龙',
+  'RainbowBasilisk': '彩虹蛇怪',
+  'Mati': '马蒂',
+  'Onyx': '玛瑙',
+  'Daithir': '戴西尔',
+  'Vairmut': '瓦尔穆特',
+  'Xordaraxus': '佐达拉克斯',
+  'Eldriar': '艾德里亚'
+};
+
 const petList = computed(() => {
   if (!store.decryptedData) {
     return PET_NAMES.map(name => ({
       name,
-      displayName: name,
+      displayName: PET_DISPLAY_NAMES[name] || name,
       unlocked: false
     }));
   }
 
   return PET_NAMES.map(name => ({
     name,
-    displayName: name,
+    displayName: PET_DISPLAY_NAMES[name] || name,
     unlocked: isPetUnlocked(name)
   }));
 });
@@ -143,6 +178,10 @@ function switchToPlayer() {
 function switchToPet(petName) {
   activeView.value = 'attribute-editor';
   activeTarget.value = petName;
+}
+
+function handleIconError(event) {
+  console.warn('无法加载图标:', event.target.src);
 }
 </script>
 
@@ -210,44 +249,129 @@ function switchToPet(petName) {
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  padding: 20px 0;
-  background: white;
-  border-left: 1px solid #e4e7ed;
+  padding: 12px 4px;
+  background: url('./src/assets/ui/txtbox.png') center/cover;
+  border-left: 2px solid rgba(255, 255, 255, 0.1);
   overflow-y: auto;
+  overflow-x: hidden;
+  box-shadow: inset 2px 0 8px rgba(0, 0, 0, 0.3);
 }
 
 .switch-btn {
-  width: 48px;
-  height: 48px;
-  border: 2px solid #e4e7ed;
-  border-radius: 50%;
-  background: white;
+  width: 64px;
+  height: 64px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: url('./src/assets/ui/Button.png') center/cover;
   cursor: pointer;
   transition: all 0.3s;
+  padding: 6px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #606266;
-  font-weight: bold;
-  font-size: 14px;
+  gap: 2px;
+  color: #bbb;
 }
 
 .switch-btn:hover:not(.disabled) {
-  border-color: #67c23a;
-  color: #67c23a;
-  transform: scale(1.1);
+  background: url('./src/assets/ui/ButtonSelected.png') center/cover;
+  border-color: rgba(100, 103, 255, 0.5);
+  transform: translateX(-2px);
 }
 
 .switch-btn.active {
-  border-color: #67c23a;
-  background: linear-gradient(135deg, #67c23a 0%, #85ce61 100%);
-  color: white;
-  box-shadow: 0 4px 12px rgba(103, 194, 58, 0.4);
+  border-color: #c23a3a;
+  background: url('./src/assets/ui/ButtonClicked.png') center/cover;
+  box-shadow: 0 0 12px rgba(194, 74, 58, 0.4);
+  color: #67c23a;
 }
 
 .switch-btn.disabled {
   opacity: 0.3;
   cursor: not-allowed;
   pointer-events: none;
+}
+
+.btn-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.btn-label {
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.divider {
+  width: 80%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  margin: 4px 0;
+}
+
+.pet-section-title {
+  font-size: 12px;
+  color: #ffffff;
+  text-align: center;
+  margin: 4px 0;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.pet-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.pet-btn {
+  padding: 4px;
+  height: 56px;
+}
+
+.pet-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.pet-btn.disabled .pet-icon {
+  filter: grayscale(100%) brightness(0.5);
+}
+
+/* 滚动条样式 */
+.right-switch-buttons::-webkit-scrollbar {
+  width: 6px;
+}
+
+.right-switch-buttons::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.right-switch-buttons::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+.right-switch-buttons::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
 }
 </style>
