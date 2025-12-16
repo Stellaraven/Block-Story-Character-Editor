@@ -239,6 +239,30 @@ export const useSaveEditorStore = defineStore('saveEditor', {
         ElMessage.error(`重置失败: ${error}`);
         console.error(error);
       }
+    },
+
+    // 导出解密后的JSON到DecryptedFile目录
+    async exportDecryptedJson() {
+      if (!this.decryptedData || !this.currentSaveFile) {
+        ElMessage.warning('请先加载存档');
+        return;
+      }
+
+      this.isLoading = true;
+      try {
+        const exportPath = await invoke('export_decrypted_json', {
+          data: this.decryptedData,
+          filename: this.currentSaveFile
+        });
+
+        ElMessage.success(`成功导出到: ${exportPath}`);
+        console.log('导出路径:', exportPath);
+      } catch (error) {
+        ElMessage.error(`导出失败: ${error}`);
+        console.error(error);
+      } finally {
+        this.isLoading = false;
+      }
     }
   }
 });

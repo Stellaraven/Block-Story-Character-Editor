@@ -7,6 +7,14 @@
       </el-button>
 
       <el-button
+        type="info"
+        :disabled="!store.currentSaveFile"
+        @click="handleExportJson"
+      >
+        导出JSON
+      </el-button>
+
+      <el-button
         type="warning"
         :disabled="!store.currentSaveFile"
         @click="handleResetDaily"
@@ -159,6 +167,11 @@ async function importSave() {
     console.error('导入存档错误:', error);
     ElMessage.error(`导入存档失败: ${error}`);
   }
+}
+
+// 导出JSON
+async function handleExportJson() {
+  await store.exportDecryptedJson();
 }
 
 // 重置每日任务

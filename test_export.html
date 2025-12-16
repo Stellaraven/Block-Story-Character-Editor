@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>测试导出功能</title>
+</head>
+<body>
+    <h1>测试 export_decrypted_json 命令</h1>
+    <button onclick="testExport()">测试导出</button>
+    <pre id="output"></pre>
+
+    <script type="module">
+        import { invoke } from '@tauri-apps/api/core';
+
+        window.testExport = async function() {
+            const output = document.getElementById('output');
+            try {
+                output.textContent = '正在解密存档...';
+
+                // 1. 解密存档
+                const data = await invoke('decrypt_save_file', {
+                    filename: 'test_for_item.chr'
+                });
+
+                output.textContent = '解密成功！正在导出...';
+
+                // 2. 导出到 DecryptedFile
+                const exportPath = await invoke('export_decrypted_json', {
+                    data: data,
+                    filename: 'test_for_item.chr'
+                });
+
+                output.textContent = `✅ 导出成功！\n路径: ${exportPath}`;
+            } catch (error) {
+                output.textContent = `❌ 错误: ${error}`;
+            }
+        };
+    </script>
+</body>
+</html>

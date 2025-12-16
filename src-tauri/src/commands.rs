@@ -330,6 +330,67 @@ pub struct Achievement {
     pub is_completed: bool,    // 是否已完成（禁止编辑）
 }
 
+/// 导出解密后的JSON到DecryptedFile目录
+/// 保持原始顺序，每个条目一行，冒号后无空格，行首无缩进
+#[tauri::command]
+pub async fn export_decrypted_json(
+    data: serde_json::Value,
+    filename: String,
+) -> Result<String, String> {
+    println!("export_decrypted_json 调用: filename={}", filename);
+
+    // 获取JSON对象
+    let obj = data.as_object()
+        .ok_or("无效的存档数据格式：不是JSON对象")?;
+
+    // 目标路径（替换扩展名为.json）
+    let output_filename = if filename.ends_with(".chr") {
+        filename.replace(".chr", ".json")
+    } else {
+        format!("{}.json", filename)
+    };
+
+    let target_folder = PathBuf::from("DecryptedFile");
+
+    // 确保目标文件夹存在
+    if !target_folder.exists() {
+        fs::create_dir_all(&target_folder)
+            .map_err(|e| format!("创建 DecryptedFile 文件夹失败: {}", e))?;
+    }
+
+    let target_path = target_folder.join(&output_filename);
+
+    // 手动构建JSON字符串以保持键的顺序
+    let mut lines = Vec::new();
+    lines.push("{".to_string());
+
+    let total_keys = obj.len();
+    for (index, (key, value)) in obj.iter().enumerate() {
+        // 序列化值（使用紧凑格式）
+        let value_str = serde_json::to_string(value)
+            .map_err(|e| format!("序列化值失败: {}", e))?;
+
+        // 构建行：`"key":value,` 或 `"key":value`（最后一行无逗号）
+        let line = if index < total_keys - 1 {
+            format!("\"{}\":{},", key, value_str)
+        } else {
+            format!("\"{}\":{}", key, value_str)
+        };
+
+        lines.push(line);
+    }
+
+    lines.push("}".to_string());
+
+    // 写入文件（每行用换行符连接）
+    let content = lines.join("\n");
+    fs::write(&target_path, content)
+        .map_err(|e| format!("写入文件失败: {}", e))?;
+
+    println!("成功导出到: {:?}", target_path);
+    Ok(target_path.to_string_lossy().to_string())
+}
+
 /// 加载可编辑的成就
 #[tauri::command]
 pub async fn load_editable_achievements(

@@ -12,6 +12,7 @@ use commands::{
     import_save_file,
     import_save_file_content,
     import_saves_from_folder,
+    export_decrypted_json,
 };
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -30,6 +31,7 @@ pub fn run() {
             import_save_file,
             import_save_file_content,
             import_saves_from_folder,
+            export_decrypted_json,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
