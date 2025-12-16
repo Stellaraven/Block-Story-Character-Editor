@@ -79,8 +79,10 @@ export const useSaveEditorStore = defineStore('saveEditor', {
       if (this.itemDatabaseLoaded) return;
 
       try {
-        const response = await fetch('/src/assets/Items/items_database.json');
-        const data = await response.json();
+        // 使用 Vite 的 import 动态导入 JSON 文件
+        // 这样 Vite 会在构建时正确处理资源路径
+        const databaseModule = await import('../assets/Items/items_database.json');
+        const data = databaseModule.default || databaseModule;
         this.itemDatabase = data.items || [];
         this.itemDatabaseLoaded = true;
         console.log(`物品数据库加载成功: ${this.itemDatabase.length} 个物品`);

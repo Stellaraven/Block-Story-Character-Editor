@@ -176,7 +176,7 @@ function handleSwapItems({ sourceSlotKey, targetSlotKey }) {
   margin: 0;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
   padding: 8px 24px;
-  background: url('./src/assets/ui/txtbox.png') center/cover;
+  background: url('../../assets/ui/txtbox.png') center/cover;
   border-radius: 12px;
   border: 3px solid rgba(153, 92, 1, 0.788);
 }
@@ -186,7 +186,7 @@ function handleSwapItems({ sourceSlotKey, targetSlotKey }) {
   flex-direction: column;
   gap: 16px;
   padding: 20px;
-  background: url('./src/assets/ui/Background.png') center/cover;
+  background: url('../../assets/ui/Background.png') center/cover;
   border-radius: 12px;
   box-shadow: 0 4px 16px rgba(250, 246, 246, 0);
 }

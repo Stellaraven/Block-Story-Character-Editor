@@ -9,7 +9,7 @@
     >
       <div class="btn-icon">
         <img
-          :src="`/src/assets/ui/PlayerProperties.png`"
+          :src="getUIAssetPath('PlayerProperties.png')"
           class="pet-icon"
           @error="handlePetIconError"
         />
@@ -26,7 +26,7 @@
     >
       <div class="btn-icon">
         <img
-          :src="`/src/assets/ui/Equip.png`"
+          :src="getUIAssetPath('Equip.png')"
           class="pet-icon"
           @error="handlePetIconError"
         />
@@ -43,7 +43,7 @@
     >
       <div class="btn-icon">
         <img
-          :src="`/src/assets/ui/Quickslot.png`"
+          :src="getUIAssetPath('Quickslot.png')"
           class="pet-icon"
           @error="handlePetIconError"
         />
@@ -72,7 +72,7 @@
         :title="pet.unlocked ? `${pet.displayName} 物品栏` : `${pet.displayName} (未解锁)`"
       >
         <img
-          :src="`/src/assets/ui/${pet.name}.png`"
+          :src="getUIAssetPath(`${pet.name}.png`)"
           :alt="pet.displayName"
           class="pet-icon"
           @error="handlePetIconError"
@@ -85,6 +85,7 @@
 <script setup>
 import { computed } from 'vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
+import { getUIAssetPath } from '../../utils/assetPath';
 
 const store = useSaveEditorStore();
 
@@ -169,7 +170,7 @@ function handlePetIconError(event) {
   align-items: center;
   gap: 8px;
   padding: 12px 4px;
-  background: url('./src/assets/ui/txtbox.png') center/cover;
+  background: url('../../assets/ui/txtbox.png') center/cover;
   border-left: 2px solid rgba(255, 255, 255, 0.1);
   overflow-y: auto;
   overflow-x: hidden;
@@ -181,7 +182,7 @@ function handlePetIconError(event) {
   height: 64px;
   border: 2px solid transparent;
   border-radius: 8px;
-  background: url('./src/assets/ui/Button.png') center/cover;
+  background: url('../../assets/ui/Button.png') center/cover;
   cursor: pointer;
   transition: all 0.3s;
   padding: 6px;
@@ -194,14 +195,14 @@ function handlePetIconError(event) {
 }
 
 .switch-btn:hover:not(.disabled) {
-  background: url('./src/assets/ui/ButtonSelected.png') center/cover;
+  background: url('../../assets/ui/ButtonSelected.png') center/cover;
   border-color: rgba(100, 103, 255, 0.5);
   transform: translateX(-2px);
 }
 
 .switch-btn.active {
   border-color: #c23a3a;
-  background: url('./src/assets/ui/ButtonClicked.png') center/cover;
+  background: url('../../assets/ui/ButtonClicked.png') center/cover;
   box-shadow: 0 0 12px rgba(194, 74, 58, 0.4);
   color: #67c23a;
 }

@@ -63,7 +63,7 @@
       >
         <div class="btn-icon">
           <img
-            src="/src/assets/ui/PlayerProperties.png"
+            :src="getUIAssetPath('PlayerProperties.png')"
             class="icon-img"
             @error="handleIconError"
           />
@@ -91,7 +91,7 @@
           :title="pet.unlocked ? `${pet.displayName} 数据` : `${pet.displayName} (未解锁)`"
         >
           <img
-            :src="`/src/assets/ui/${pet.name}.png`"
+            :src="getUIAssetPath(`${pet.name}.png`)"
             :alt="pet.displayName"
             class="pet-icon"
             @error="handleIconError"
@@ -107,6 +107,7 @@ import { ref, computed } from 'vue';
 import { Box, Grid, TrophyBase } from '@element-plus/icons-vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
 import { difficultyToSuffix } from '../../utils/difficulty';
+import { getUIAssetPath } from '../../utils/assetPath';
 import AchievementEditor from '../Achievements/AchievementEditor.vue';
 import ItemBrowser from './ItemBrowser.vue';
 
@@ -250,7 +251,7 @@ function handleIconError(event) {
   align-items: center;
   gap: 8px;
   padding: 12px 4px;
-  background: url('./src/assets/ui/txtbox.png') center/cover;
+  background: url('../../assets/ui/txtbox.png') center/cover;
   border-left: 2px solid rgba(255, 255, 255, 0.1);
   overflow-y: auto;
   overflow-x: hidden;
@@ -262,7 +263,7 @@ function handleIconError(event) {
   height: 64px;
   border: 2px solid transparent;
   border-radius: 8px;
-  background: url('./src/assets/ui/Button.png') center/cover;
+  background: url('../../assets/ui/Button.png') center/cover;
   cursor: pointer;
   transition: all 0.3s;
   padding: 6px;
@@ -275,14 +276,14 @@ function handleIconError(event) {
 }
 
 .switch-btn:hover:not(.disabled) {
-  background: url('./src/assets/ui/ButtonSelected.png') center/cover;
+  background: url('../../assets/ui/ButtonSelected.png') center/cover;
   border-color: rgba(100, 103, 255, 0.5);
   transform: translateX(-2px);
 }
 
 .switch-btn.active {
   border-color: #c23a3a;
-  background: url('./src/assets/ui/ButtonClicked.png') center/cover;
+  background: url('../../assets/ui/ButtonClicked.png') center/cover;
   box-shadow: 0 0 12px rgba(194, 74, 58, 0.4);
   color: #67c23a;
 }

@@ -86,7 +86,7 @@ onMounted(async () => {
   display: flex;
   height: 100%;
   width: 100%;
-  background: url('./src/assets/ui/Background.png') center/cover;
+  background: url('../../assets/ui/Background.png') center/cover;
   overflow: hidden;
 }
 

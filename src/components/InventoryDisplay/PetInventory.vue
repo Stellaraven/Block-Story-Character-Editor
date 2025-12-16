@@ -40,6 +40,7 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
+import { getUIAssetPath } from '../../utils/assetPath';
 import InventorySlot from './InventorySlot.vue';
 import draggable from 'vuedraggable';
 
@@ -65,7 +66,7 @@ const petSlots = Array.from({ length: 16 }, (_, i) => i);
 // 宠物图标路径
 const petIcon = computed(() => {
   if (iconError.value) return null;
-  return `/src/assets/ui/${props.petName}.png`;
+  return getUIAssetPath(`${props.petName}.png`);
 });
 
 // 获取物品名称
@@ -214,7 +215,7 @@ function onChange(evt) {
   margin: 0;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
   padding: 8px 24px;
-  background: url('./src/assets/ui/txtbox.png') center/cover;
+  background: url('../../assets/ui/txtbox.png') center/cover;
   border-radius: 12px;
   border: 3px solid rgb(69, 0, 82);
   display: flex;
@@ -236,7 +237,7 @@ function onChange(evt) {
   grid-template-rows: repeat(4, 96px);
   gap: 8px;
   padding: 16px;
-  background: url('./src/assets/ui/BasicUI.png') center/cover;
+  background: url('../../assets/ui/BasicUI.png') center/cover;
   border-radius: 12px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
 }

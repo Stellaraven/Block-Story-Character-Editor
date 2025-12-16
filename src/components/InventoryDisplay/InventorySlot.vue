@@ -51,6 +51,7 @@
 <script setup>
 import { ref, computed, reactive } from 'vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
+import { convertIconPath, getItemIconPath } from '../../utils/assetPath';
 
 const props = defineProps({
   // 物品名称(存档中的英文名)
@@ -108,31 +109,18 @@ const itemInfo = computed(() => {
   );
 });
 
-// 物品贴图路径
+// 物品贴图路径 - 使用统一的资源路径工具函数
 const itemIcon = computed(() => {
   if (!itemInfo.value || imageError.value) return null;
 
   // 优先使用数据库中的 icon_path
   if (itemInfo.value.icon_path) {
-    // 处理相对路径,转换为实际资源路径
-    const iconPath = itemInfo.value.icon_path
-      .replace('../split_blocks/', '/src/assets/Items/split_blocks/')
-      .replace('../split_blocks_transparent/', '/src/assets/Items/split_blocks_transparent/')
-      .replace('../split_icons/', '/src/assets/Items/split_icons/');
-
-    return iconPath;
+    return convertIconPath(itemInfo.value.icon_path);
   }
 
-  // 回退方案:根据 databaseID 和物品名称构建路径
+  // 回退方案：根据 databaseID 和物品名称构建路径
   const databaseId = itemInfo.value.databaseID;
-
-  if (databaseId === 0) {
-    // 方块: 优先使用透明背景
-    return `/src/assets/Items/split_blocks_transparent/${props.itemName}.png`;
-  } else {
-    // 工具/武器/消耗品: 使用 split_icons
-    return `/src/assets/Items/split_icons/${props.itemName}.png`;
-  }
+  return getItemIconPath(props.itemName, databaseId);
 });
 
 // 物品显示名称(中文)
@@ -260,7 +248,7 @@ function handleCountInput(event) {
 .inventory-slot {
   width: 96px;
   height: 96px;
-  background: url('./src/assets/ui/InventorySlot.png') center/contain no-repeat;
+  background: url('../../assets/ui/InventorySlot.png') center/contain no-repeat;
   position: relative;
   display: flex;
   align-items: center;
@@ -332,7 +320,7 @@ function handleCountInput(event) {
 
 /* Tooltip 样式 - 通过 Teleport 渲染到 body，使用绝对定位 */
 .tooltip {
-  background: url('./src/assets/ui/semiop.png') center/cover;
+  background: url('../../assets/ui/semiop.png') center/cover;
   border: 2px solid #666;
   border-radius: 8px;
   padding: 8px 12px;

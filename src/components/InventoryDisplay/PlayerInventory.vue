@@ -180,7 +180,7 @@ function onChange(evt) {
   margin: 0;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
   padding: 8px 24px;
-  background: url('./src/assets/ui/txtbox.png') center/cover;
+  background: url('../../assets/ui/txtbox.png') center/cover;
   border-radius: 12px;
   border: 3px solid rgba(43, 35, 3, 0.781);
 }
@@ -191,7 +191,7 @@ function onChange(evt) {
   grid-template-rows: repeat(12, 96px);
   gap: 8px;
   padding: 16px;
-  background: url('./src/assets/ui/BasicUI.png') center/cover;
+  background: url('../../assets/ui/BasicUI.png') center/cover;
   border-radius: 12px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
 }

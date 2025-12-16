@@ -65,6 +65,7 @@ import { ref, computed, onMounted, reactive } from 'vue';
 import { Search } from '@element-plus/icons-vue';
 import draggable from 'vuedraggable';
 import itemsDatabase from '../../assets/Items/items_database.json';
+import { convertIconPath } from '../../utils/assetPath';
 
 // 搜索关键词
 const searchQuery = ref('');
@@ -121,17 +122,10 @@ function loadItemsDatabase() {
   }
 }
 
-// 获取物品图标路径
+// 获取物品图标路径 - 使用统一的资源路径工具函数
 function getItemIcon(item) {
   if (!item.icon_path) return '';
-
-  // 转换相对路径为实际资源路径
-  const iconPath = item.icon_path
-    .replace('../split_blocks/', '/src/assets/Items/split_blocks/')
-    .replace('../split_blocks_transparent/', '/src/assets/Items/split_blocks_transparent/')
-    .replace('../split_icons/', '/src/assets/Items/split_icons/');
-
-  return iconPath;
+  return convertIconPath(item.icon_path);
 }
 
 // 处理图片加载错误
@@ -175,14 +169,14 @@ function handleDragChange(event) {
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: url('./src/assets/ui/Background.png') center/cover;
+  background: url('../../assets/ui/Background.png') center/cover;
   overflow: hidden;
 }
 
 /* 搜索栏 */
 .search-bar {
   padding: 20px;
-  background: url('./src/assets/ui/txtbox.png') center/cover;
+  background: url('../../assets/ui/txtbox.png') center/cover;
   border-bottom: 2px solid rgba(102, 126, 234, 0.2);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
@@ -211,7 +205,7 @@ function handleDragChange(event) {
 
 /* 单个物品单元格 */
 .item-cell {
-  background: url('./src/assets/ui/txtbox.png') center/cover;
+  background: url('../../assets/ui/txtbox.png') center/cover;
   border: 2px solid rgba(102, 126, 234, 0.2);
   border-radius: 12px;
   display: flex;
@@ -240,7 +234,7 @@ function handleDragChange(event) {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: url('./src/assets/ui/InventorySlot.png') center/contain no-repeat;
+  background: url('../../assets/ui/InventorySlot.png') center/contain no-repeat;
   overflow: hidden;
 }
 

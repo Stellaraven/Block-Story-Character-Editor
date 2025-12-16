@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>静态资源加载测试</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #1a1a1a;
+      color: #fff;
+    }
+    .test-section {
+      margin: 20px 0;
+      padding: 20px;
+      background: #2a2a2a;
+      border-radius: 8px;
+    }
+    .test-item {
+      margin: 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .test-item img {
+      width: 64px;
+      height: 64px;
+      border: 2px solid #444;
+      border-radius: 4px;
+      background: #333;
+    }
+    .success { color: #4CAF50; }
+    .error { color: #f44336; }
+    .info { color: #2196F3; }
+  </style>
+</head>
+<body>
+  <h1>🐉 静态资源加载测试</h1>
+
+  <div class="test-section">
+    <h2>测试说明</h2>
+    <p class="info">此页面用于测试 dist 目录中的资源是否能正确加载</p>
+    <p class="info">请在构建后（pnpm build）打开此文件进行测试</p>
+  </div>
+
+  <div class="test-section">
+    <h2>1. UI 资源测试</h2>
+    <div id="ui-test"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>2. 物品图标测试</h2>
+    <div id="items-test"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>3. 方块图标测试</h2>
+    <div id="blocks-test"></div>
+  </div>
+
+  <script type="module">
+    import { getUIAssetPath, getItemIconPath, convertIconPath } from './dist/assets/index-*.js';
+
+    // 测试 UI 资源
+    const uiTestContainer = document.getElementById('ui-test');
+    const uiFiles = ['Background.png', 'Button.png', 'Drako.png', 'PlayerProperties.png'];
+
+    uiFiles.forEach(file => {
+      const url = getUIAssetPath(file);
+      const div = document.createElement('div');
+      div.className = 'test-item';
+      div.innerHTML = `
+        <img src="${url}" onerror="this.style.border='2px solid red'" onload="this.style.border='2px solid green'">
+        <span>${file}: <code>${url ? '✅ ' + url.substring(0, 50) + '...' : '❌ 未找到'}</code></span>
+      `;
+      uiTestContainer.appendChild(div);
+    });
+
+    // 测试物品图标
+    const itemsTestContainer = document.getElementById('items-test');
+    const testItems = [
+      { name: 'Sword', databaseId: 1 },
+      { name: 'Arrow', databaseId: 1 },
+      { name: 'Bow', databaseId: 1 },
+    ];
+
+    testItems.forEach(item => {
+      const url = getItemIconPath(item.name, item.databaseId);
+      const div = document.createElement('div');
+      div.className = 'test-item';
+      div.innerHTML = `
+        <img src="${url}" onerror="this.style.border='2px solid red'" onload="this.style.border='2px solid green'">
+        <span>${item.name}: <code>${url ? '✅ ' + url.substring(0, 50) + '...' : '❌ 未找到'}</code></span>
+      `;
+      itemsTestContainer.appendChild(div);
+    });
+
+    // 测试方块图标
+    const blocksTestContainer = document.getElementById('blocks-test');
+    const testBlocks = [
+      { name: 'Stone', databaseId: 0 },
+      { name: 'Grass', databaseId: 0 },
+      { name: 'Wood', databaseId: 0 },
+    ];
+
+    testBlocks.forEach(block => {
+      const url = getItemIconPath(block.name, block.databaseId);
+      const div = document.createElement('div');
+      div.className = 'test-item';
+      div.innerHTML = `
+        <img src="${url}" onerror="this.style.border='2px solid red'" onload="this.style.border='2px solid green'">
+        <span>${block.name}: <code>${url ? '✅ ' + url.substring(0, 50) + '...' : '❌ 未找到'}</code></span>
+      `;
+      blocksTestContainer.appendChild(div);
+    });
+  </script>
+</body>
+</html>
