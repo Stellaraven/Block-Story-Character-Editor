@@ -42,6 +42,10 @@
         <div class="tooltip-name">{{ itemDisplayName }}</div>
         <div class="tooltip-info">ID: {{ itemId }}</div>
         <div class="tooltip-info" v-if="itemType">类型: {{ itemType }}</div>
+        <div class="tooltip-info" v-if="itemData !== null && itemData !== undefined">
+          数据: {{ itemData }}
+          <span v-if="mobInfo" class="tooltip-mob-info">({{ mobInfo.display_name_zh }} / {{ mobInfo.display_name_en }})</span>
+        </div>
         <div v-if="imageError" class="tooltip-warning">⚠️ 图标缺失</div>
       </div>
     </Teleport>
@@ -52,6 +56,7 @@
 import { ref, computed, reactive } from 'vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
 import { convertIconPath, getItemIconPath } from '../../utils/assetPath';
+import mobMapping from '../../assets/Items/antique_spawner_mob_mapping.json';
 
 const props = defineProps({
   // 物品名称(存档中的英文名)
@@ -63,6 +68,11 @@ const props = defineProps({
   itemCount: {
     type: Number,
     default: 0
+  },
+  // 物品数据（如刷怪箱的怪物 ID）
+  itemData: {
+    type: Number,
+    default: null
   },
   // 是否禁用
   disabled: {
@@ -145,6 +155,15 @@ const itemType = computed(() => {
   };
 
   return typeMap[itemInfo.value.databaseID] || '未知';
+});
+
+// 怪物信息（如果物品是刷怪箱且有 data 字段）
+const mobInfo = computed(() => {
+  if (props.itemData === null || props.itemData === undefined) return null;
+
+  // 从怪物映射表中查找
+  const mob = mobMapping.mappings?.find(m => m.mob_id === props.itemData);
+  return mob || null;
 });
 
 function handleMouseEnter(event) {
@@ -344,6 +363,12 @@ function handleCountInput(event) {
   font-size: 13px;
   text-align: center;
   line-height: 1.4;
+}
+
+.tooltip-mob-info {
+  color: #ffd700;
+  font-weight: bold;
+  margin-left: 4px;
 }
 
 .tooltip-warning {

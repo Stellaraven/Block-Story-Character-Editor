@@ -24,6 +24,7 @@
           :slot-key="`${petName}_${element.slotId}`"
           :item-name="element.itemName"
           :item-count="element.itemCount"
+          :item-data="element.itemData"
           @update-count="handleUpdateCount"
         />
       </template>
@@ -89,13 +90,25 @@ function getItemCount(slotId) {
   return parseInt(store.decryptedData[key]) || 0;
 }
 
+// 获取物品数据（如刷怪箱的怪物 ID）
+function getItemData(slotId) {
+  if (!store.decryptedData) return null;
+
+  const suffix = store.currentSuffix;
+  const key = `${props.petName}_data_${slotId}${suffix}`;
+
+  const data = store.decryptedData[key];
+  return data !== undefined && data !== null ? parseInt(data) : null;
+}
+
 // 构建拖拽列表（计算属性，自动响应数据变化）
 const petInventoryList = computed({
   get() {
     return petSlots.map(slotId => ({
       slotId,
       itemName: getItemName(slotId),
-      itemCount: getItemCount(slotId)
+      itemCount: getItemCount(slotId),
+      itemData: getItemData(slotId)
     }));
   },
   set() {
@@ -145,12 +158,21 @@ function onChange(evt) {
     // 构建键名
     const targetNameKey = `${props.petName}_name_${targetSlotId}${suffix}`;
     const targetCountKey = `${props.petName}_count_${targetSlotId}${suffix}`;
+    const targetDataKey = `${props.petName}_data_${targetSlotId}${suffix}`;
 
     // 替换目标槽位的物品
     store.decryptedData[targetNameKey] = element.name_en;
     store.decryptedData[targetCountKey] = 1; // 默认数量为 1
 
-    console.log(`添加物品: ${element.name_zh} (${element.name_en}) 到宠物 ${props.petName} 槽位 ${targetSlotId}`);
+    // 如果物品携带 data 字段（如刷怪箱的怪物 ID），也一并保存
+    if (element.data !== undefined && element.data !== null) {
+      store.decryptedData[targetDataKey] = element.data;
+      console.log(`添加物品: ${element.name_zh} (${element.name_en}) 到宠物 ${props.petName} 槽位 ${targetSlotId}, data=${element.data}`);
+    } else {
+      // 清除旧的 data 字段（如果存在）
+      delete store.decryptedData[targetDataKey];
+      console.log(`添加物品: ${element.name_zh} (${element.name_en}) 到宠物 ${props.petName} 槽位 ${targetSlotId}`);
+    }
   }
 
   // 处理拖拽到物品查看器（删除操作）

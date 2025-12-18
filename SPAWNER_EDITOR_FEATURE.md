@@ -2,7 +2,103 @@
 
 ## 概述
 
-刷怪箱编辑器允许用户编辑游戏中特定刷怪箱方块的怪物类型，并将编辑好的刷怪箱拖拽到物品栏中。
+刷怪箱编辑器是 Block Story 存档编辑器的核心功能之一，允许用户通过**拖拽方式**将刷怪箱添加到物品栏中，并自定义刷怪箱生成的怪物类型。采用 `vuedraggable` 实现类似物品浏览器的克隆拖拽模式。
+
+## v1.1 更新内容（2025-01-14）
+
+### 架构重构
+
+✅ **拖拽系统统一化**
+- 刷怪箱编辑器现在使用 `group: { name: 'items', pull: 'clone', put: false }` 配置
+- 与物品浏览器（ItemBrowser）共享相同的拖拽组名 `'items'`
+- 物品栏的 `put: ['inventory', 'items']` 自动接收刷怪箱拖拽
+
+✅ **UI 优化**
+- 增加顶部标题说明区（可选，已注释）
+- 增加预览区标题："刷怪箱列表 (拖动到物品栏)"
+- Tooltip 增加操作提示："💡 拖动到物品栏添加刷怪箱"
+- 优化样式间距和布局比例
+
+✅ **代码清理**
+- 移除未使用的 `reactive` 导入
+- 统一注释风格（中文）
+
+### Bug 修复：刷怪箱 data 字段未保存
+
+**问题描述：**
+拖拽刷怪箱到物品栏后，虽然物品名称正确显示，但是 `data` 字段（怪物 ID）没有保存到存档 JSON 中，导致游戏加载时无法生成对应怪物。
+
+**修复内容：**
+
+1. **物品栏组件增加 data 字段支持**（3 个组件）：
+   - `PlayerInventory.vue`：人物物品栏
+   - `QuickSlot.vue`：快捷栏
+   - `PetInventory.vue`：宠物背包
+
+2. **修改 `onChange` 函数处理 `evt.added` 事件**：
+   ```javascript
+   // 之前（只保存名称和数量）
+   store.decryptedData[targetNameKey] = element.name_en;
+   store.decryptedData[targetCountKey] = 1;
+
+   // 现在（增加 data 字段处理）
+   store.decryptedData[targetNameKey] = element.name_en;
+   store.decryptedData[targetCountKey] = 1;
+
+   if (element.data !== undefined && element.data !== null) {
+     store.decryptedData[targetDataKey] = element.data;  // ✅ 保存怪物 ID
+   } else {
+     delete store.decryptedData[targetDataKey];  // 清除旧数据
+   }
+   ```
+
+3. **InventorySlot.vue 增强**：
+   - 新增 `itemData` prop（接收 data 字段）
+   - 导入 `antique_spawner_mob_mapping.json` 怪物映射表
+   - 增加 `mobInfo` 计算属性（根据 mob_id 查找怪物信息）
+   - Tooltip 显示增强：
+     ```
+     数据: 123 (僵尸 / Zombie)
+            ↑    ↑       ↑
+          怪物ID 中文名  英文名
+     ```
+
+4. **物品栏组件增加数据获取函数**：
+   ```javascript
+   // 新增函数
+   function getItemData(slotId) {
+     if (!store.decryptedData) return null;
+     const suffix = store.currentSuffix;
+     const key = `Inventory_data_${slotId}${suffix}`;  // 或 QuickSlot_data_ / PetName_data_
+     const data = store.decryptedData[key];
+     return data !== undefined && data !== null ? parseInt(data) : null;
+   }
+
+   // 传递给 InventorySlot
+   <InventorySlot :item-data="element.itemData" />
+   ```
+
+**数据流验证：**
+```
+刷怪箱编辑器
+  ↓ cloneSpawner() 克隆
+{ name_en: "Antique Spawner", data: 123 }
+  ↓ 拖拽到物品栏
+物品栏 onChange(evt.added)
+  ↓ 保存到存档
+store.decryptedData["Inventory_name_4_survival"] = "Antique Spawner"
+store.decryptedData["Inventory_data_4_survival"] = 123  ✅
+  ↓ 传递到 InventorySlot
+<InventorySlot :item-data="123" />
+  ↓ Tooltip 显示
+"数据: 123 (僵尸 / Zombie)"  ✅
+```
+
+**影响范围：**
+- ✅ 人物物品栏（60 槽位）
+- ✅ 快捷栏（10 槽位）
+- ✅ 宠物背包（16 槽位 × 15 宠物）
+- ⚠️ 装备栏（暂不支持刷怪箱）
 
 ## 功能特性
 

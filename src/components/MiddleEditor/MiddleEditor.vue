@@ -39,9 +39,7 @@
       <item-browser v-if="activeView === 'item-browser'" />
 
       <!-- 刷怪箱编辑器 -->
-      <div v-else-if="activeView === 'spawner-editor'" class="view-content">
-        <el-empty description="刷怪箱编辑器功能开发中" />
-      </div>
+      <spawner-editor v-else-if="activeView === 'spawner-editor'" />
 
       <!-- 成就编辑器 -->
       <achievement-editor v-else-if="activeView === 'achievement-editor'" />
@@ -110,6 +108,7 @@ import { difficultyToSuffix } from '../../utils/difficulty';
 import { getUIAssetPath } from '../../utils/assetPath';
 import AchievementEditor from '../Achievements/AchievementEditor.vue';
 import ItemBrowser from './ItemBrowser.vue';
+import SpawnerEditor from './SpawnerEditor.vue';
 
 const store = useSaveEditorStore();
 const activeView = ref('item-browser'); // 默认显示物品查看器
