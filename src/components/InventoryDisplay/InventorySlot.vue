@@ -42,7 +42,7 @@
         <div class="tooltip-name">{{ itemDisplayName }}</div>
         <div class="tooltip-info">ID: {{ itemId }}</div>
         <div class="tooltip-info" v-if="itemType">类型: {{ itemType }}</div>
-        <div class="tooltip-info" v-if="itemData !== null && itemData !== undefined">
+        <div class="tooltip-info" v-if="shouldShowData">
           数据: {{ itemData }}
           <span v-if="mobInfo" class="tooltip-mob-info">({{ mobInfo.display_name_zh }} / {{ mobInfo.display_name_en }})</span>
         </div>
@@ -164,6 +164,25 @@ const mobInfo = computed(() => {
   // 从怪物映射表中查找
   const mob = mobMapping.mappings?.find(m => m.mob_id === props.itemData);
   return mob || null;
+});
+
+// 可编辑 data 的刷怪箱物品列表
+const spawnerNames = [
+  'Yellow Flower',
+  'Spider Web',
+  'DuckSpawner',
+  'Nest',
+  'Antique Spawner',
+  'Desert Bird Spawner'
+];
+
+// 判断是否应该显示 data 字段（只有刷怪箱物品才显示）
+const shouldShowData = computed(() => {
+  if (props.itemData === null || props.itemData === undefined) return false;
+  if (!props.itemName) return false;
+
+  // 检查物品名称是否在刷怪箱列表中
+  return spawnerNames.includes(props.itemName);
 });
 
 function handleMouseEnter(event) {

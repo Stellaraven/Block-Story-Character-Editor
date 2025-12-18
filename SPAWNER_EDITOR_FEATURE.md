@@ -56,12 +56,21 @@
    - 新增 `itemData` prop（接收 data 字段）
    - 导入 `antique_spawner_mob_mapping.json` 怪物映射表
    - 增加 `mobInfo` 计算属性（根据 mob_id 查找怪物信息）
+   - 增加 `shouldShowData` 计算属性（只有刷怪箱物品才显示 data）
    - Tooltip 显示增强：
      ```
-     数据: 123 (僵尸 / Zombie)
+     数据: 123 (僵尸 / Zombie)  ← 仅刷怪箱显示
             ↑    ↑       ↑
           怪物ID 中文名  英文名
      ```
+   - **白名单过滤**：只有以下 6 种刷怪箱物品显示 data 字段：
+     - `Yellow Flower`
+     - `Spider Web`
+     - `DuckSpawner`
+     - `Nest`
+     - `Antique Spawner`
+     - `Desert Bird Spawner`
+   - 其他物品即使有 data 值也不显示（因为 data=0 无意义）
 
 4. **物品栏组件增加数据获取函数**：
    ```javascript
