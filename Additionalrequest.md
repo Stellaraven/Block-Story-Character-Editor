@@ -1,82 +1,6 @@
 # todo
 
-## 刷怪箱编辑器
-
-### 总要求：
-  让用户可以针对几种特定id的刷怪箱方块，编辑其条目内部的
-
-  ```json
-  {"Inventory_data_25_survival":45,}
-  ```
-  内部的值属性，该值与刷怪箱所指向的怪物相关，值与怪物的映射关系表在src\assets\Items\antique_spawner_mob_mapping.json
-  中。
-
-  注意：能修改data的物品只能是以下物品：
-  ```
-  Yellow Flower
-  Spider Web
-  DuckSpawner
-  Nest
-  Antique Spawner
-  Desert Bird Spawner
-  ```
-
-  src\assets\Items\antique_spawner_mob_mapping.json
-  映射表中需要用到如下数据：
-  ```json
-      {
-      "data": 116,
-      "mob_type": "PeasantMale",
-      "mob_id": 116,
-      "display_name_en": "Countryman",
-      "display_name_zh": "Countryman"
-    },
-  ```
-  其中data为怪物的id，mob_type为怪物的类型，mob_id为怪物的id，该表中包含了所有刷怪箱方块所关联的怪物信息。
-
-### UI设计：
-
-  将中间编辑页面分成两块，上方部分为刷怪箱预览，下方为怪物选择栏位，刷怪箱预览区与怪物选择区的宽之比为2:5
   
-#### 刷怪箱预览区：
-
-  预览区域为一张表，两行三列，将下列物品名字与src\assets\Items\items_database.json中的数据进行匹配
-
-  ```
-  Yellow Flower
-  Spider Web
-  DuckSpawner
-  Nest
-  Antique Spawner
-  Desert Bird Spawner
-  ```
-
-  匹配完后将所有种类的刷怪箱依次放入表格内，每个单元格的格式参考：src\components\InventoryDisplay\InventorySlot.vue 中物品栏的样式设计。
-  
-  当鼠标移动到物品图标上时，显示tooltip，内容为：第一行标注：{disaplay_name_zh}+{name_zh}，参考："泰德 仿古产卵"；第二行标注："怪物类型："+{display_name_en}；第三行标注："怪物id："+{data}。
-
-  编辑完后用户需要将其从刷怪箱编辑器中拖到物品栏来实现添加功能，表格特性参考src\components\MiddleEditor\ItemBrowser.vue 中的复制表。
-
-#### 刷怪箱编辑区
-
-  怪物id表：格式为一行多列，id表元数据位于src\assets\Items\antique_spawner_mob_mapping.json
-  ，每个单元格的内容包括
-
-  ```json
-  {
-  "mob_type":"",
-  "display_name_en":"",
-  "display_name_zh":"",
-  "mob_id":""
-  }
-  ```
-  其中mob_type为怪物的类型，display_name_en为怪物的英文名，display_name_zh为怪物的中文名，mob_id为怪物的id。这四个条目在单元格中依次排列，中间用";"隔开。
-  
-  单元格设计成按钮的形式，在按下按钮后会变为激活态，并将刷怪箱预览区中的所有刷怪箱的id改成单元格中"mob_id"的值，按下其他的按钮后会将上方所有的刷怪箱id切换成对应的id。
-
-
-  搜索栏：可以根据怪物的中文名，英文名与id进行搜索，搜索结果显示在表格中，搜索结果的排序规则为：匹配度越高的物品排在前面，匹配度相同的物品按照id排序。
-
   
 # done
 
@@ -284,3 +208,81 @@ src-tauri\src\commands.rs
 }
 ```
 上述条目的值均要保证为浮点数，否则游戏会在解析存档时出错并将上述值返回为默认值，导致进度重置或者存档损坏
+
+## 刷怪箱编辑器
+
+### 总要求：
+  让用户可以针对几种特定id的刷怪箱方块，编辑其条目内部的
+
+  ```json
+  {"Inventory_data_25_survival":45,}
+  ```
+  内部的值属性，该值与刷怪箱所指向的怪物相关，值与怪物的映射关系表在src\assets\Items\antique_spawner_mob_mapping.json
+  中。
+
+  注意：能修改data的物品只能是以下物品：
+  ```
+  Yellow Flower
+  Spider Web
+  DuckSpawner
+  Nest
+  Antique Spawner
+  Desert Bird Spawner
+  ```
+
+  src\assets\Items\antique_spawner_mob_mapping.json
+  映射表中需要用到如下数据：
+  ```json
+      {
+      "data": 116,
+      "mob_type": "PeasantMale",
+      "mob_id": 116,
+      "display_name_en": "Countryman",
+      "display_name_zh": "Countryman"
+    },
+  ```
+  其中data为怪物的id，mob_type为怪物的类型，mob_id为怪物的id，该表中包含了所有刷怪箱方块所关联的怪物信息。
+
+### UI设计：
+
+  将中间编辑页面分成两块，上方部分为刷怪箱预览，下方为怪物选择栏位，刷怪箱预览区与怪物选择区的宽之比为2:5
+  
+#### 刷怪箱预览区：
+
+  预览区域为一张表，两行三列，将下列物品名字与src\assets\Items\items_database.json中的数据进行匹配
+
+  ```
+  Yellow Flower
+  Spider Web
+  DuckSpawner
+  Nest
+  Antique Spawner
+  Desert Bird Spawner
+  ```
+
+  匹配完后将所有种类的刷怪箱依次放入表格内，每个单元格的格式参考：src\components\InventoryDisplay\InventorySlot.vue 中物品栏的样式设计。
+  
+  当鼠标移动到物品图标上时，显示tooltip，内容为：第一行标注：{disaplay_name_zh}+{name_zh}，参考："泰德 仿古产卵"；第二行标注："怪物类型："+{display_name_en}；第三行标注："怪物id："+{data}。
+
+  编辑完后用户需要将其从刷怪箱编辑器中拖到物品栏来实现添加功能，表格特性参考src\components\MiddleEditor\ItemBrowser.vue 中的复制表。
+
+#### 刷怪箱编辑区
+
+  怪物id表：格式为一行多列，id表元数据位于src\assets\Items\antique_spawner_mob_mapping.json
+  ，每个单元格的内容包括
+
+  ```json
+  {
+  "mob_type":"",
+  "display_name_en":"",
+  "display_name_zh":"",
+  "mob_id":""
+  }
+  ```
+  其中mob_type为怪物的类型，display_name_en为怪物的英文名，display_name_zh为怪物的中文名，mob_id为怪物的id。这四个条目在单元格中依次排列，中间用";"隔开。
+  
+  单元格设计成按钮的形式，在按下按钮后会变为激活态，并将刷怪箱预览区中的所有刷怪箱的id改成单元格中"mob_id"的值，按下其他的按钮后会将上方所有的刷怪箱id切换成对应的id。
+
+
+  搜索栏：可以根据怪物的中文名，英文名与id进行搜索，搜索结果显示在表格中，搜索结果的排序规则为：匹配度越高的物品排在前面，匹配度相同的物品按照id排序。
+

@@ -705,10 +705,24 @@ pub async fn load_editable_achievements(
         // 匹配当前难度的成就
         let is_match = if suffix.is_empty() {
             // 故事模式：只匹配不包含任何难度后缀的成就
+            // 但必须包含类型关键词（daily/break/kill/collector/breakblock 等）
+            // 排除纯标题的条目（如 "Achieve: Title"，这只是成就名不是数据）
             key.starts_with("Achieve: ")
                 && !key.contains("_survival")
                 && !key.contains("_hardcore")
                 && !key.contains("_creative")
+                && (
+                    // 包含类型关键词
+                    key.contains(" daily")
+                    || key.contains(" break ")
+                    || key.contains(" kill ")
+                    || key.contains(" collector")
+                    || key.contains(" breakblock")
+                    || key.contains(" craft")
+                    || key.contains(" collect")
+                    // 或者是完成标记（简单格式，只有标题+值1）
+                    || (value.as_i64() == Some(1) && !key[8..].contains(' '))  // "Achieve: " 后面没有空格
+                )
         } else {
             // 其他难度：匹配包含对应后缀的成就
             key.starts_with("Achieve: ") && key.contains(&suffix)
