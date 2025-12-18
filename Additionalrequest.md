@@ -1,25 +1,83 @@
 # todo
 
-修复存档保存导致的数据问题
-src-tauri\src\commands.rs
+## 刷怪箱编辑器
 
-<!-- ## 刷怪箱编辑器
-
-  总要求：让用户可以针对几种特定id的刷怪箱方块，编辑其条目内部的
+### 总要求：
+  让用户可以针对几种特定id的刷怪箱方块，编辑其条目内部的
 
   ```json
   {"Inventory_data_25_survival":45,}
   ```
   内部的值属性，该值与刷怪箱所指向的怪物相关，值与怪物的映射关系表在src\assets\Items\antique_spawner_mob_mapping.json
-  中，
+  中。
+
+  注意：能修改data的物品只能是以下物品：
+  ```
+  Yellow Flower
+  Spider Web
+  DuckSpawner
+  Nest
+  Antique Spawner
+  Desert Bird Spawner
+  ```
+
+  src\assets\Items\antique_spawner_mob_mapping.json
+  映射表中需要用到如下数据：
+  ```json
+      {
+      "data": 116,
+      "mob_type": "PeasantMale",
+      "mob_id": 116,
+      "display_name_en": "Countryman",
+      "display_name_zh": "Countryman"
+    },
+  ```
+  其中data为怪物的id，mob_type为怪物的类型，mob_id为怪物的id，该表中包含了所有刷怪箱方块所关联的怪物信息。
+
+### UI设计：
+
+  将中间编辑页面分成两块，上方部分为刷怪箱预览，下方为怪物选择栏位，刷怪箱预览区与怪物选择区的宽之比为2:5
+  
+#### 刷怪箱预览区：
+
+  预览区域为一张表，两行三列，将下列物品名字与src\assets\Items\items_database.json中的数据进行匹配
+
+  ```
+  Yellow Flower
+  Spider Web
+  DuckSpawner
+  Nest
+  Antique Spawner
+  Desert Bird Spawner
+  ```
+
+  匹配完后将所有种类的刷怪箱依次放入表格内，每个单元格的格式参考：src\components\InventoryDisplay\InventorySlot.vue 中物品栏的样式设计。
+  
+  当鼠标移动到物品图标上时，显示tooltip，内容为：第一行标注：{disaplay_name_zh}+{name_zh}，参考："泰德 仿古产卵"；第二行标注："怪物类型："+{display_name_en}；第三行标注："怪物id："+{data}。
+
+  编辑完后用户需要将其从刷怪箱编辑器中拖到物品栏来实现添加功能，表格特性参考src\components\MiddleEditor\ItemBrowser.vue 中的复制表。
+
+#### 刷怪箱编辑区
+
+  怪物id表：格式为一行多列，id表元数据位于src\assets\Items\antique_spawner_mob_mapping.json
+  ，每个单元格的内容包括
+
   ```json
   {
-  "Inventory_name_25_survival":"Antique Spawner",
-  "Inventory_count_25_survival":1,
-  "Inventory_data_25_survival":45,
+  "mob_type":"",
+  "display_name_en":"",
+  "display_name_zh":"",
+  "mob_id":""
   }
-``` -->
+  ```
+  其中mob_type为怪物的类型，display_name_en为怪物的英文名，display_name_zh为怪物的中文名，mob_id为怪物的id。这四个条目在单元格中依次排列，中间用";"隔开。
+  
+  单元格设计成按钮的形式，在按下按钮后会变为激活态，并将刷怪箱预览区中的所有刷怪箱的id改成单元格中"mob_id"的值，按下其他的按钮后会将上方所有的刷怪箱id切换成对应的id。
 
+
+  搜索栏：可以根据怪物的中文名，英文名与id进行搜索，搜索结果显示在表格中，搜索结果的排序规则为：匹配度越高的物品排在前面，匹配度相同的物品按照id排序。
+
+  
 # done
 
 ## 每日任务状态一键重置
@@ -167,3 +225,62 @@ export default {
 <style scoped></style>
 ```
 此外，前端还需要添加搜索栏功能，在搜索栏内搜索物品中文或者英文都能搜索到对应的物品，搜索栏位于物品查看器的顶部，搜索栏内的输入框可以输入中文或者英文，搜索模式为补全匹配，即按照目前输入的内容自动执行搜索并按id顺序列出所有的结果，比如搜索“Sword”时会按照匹配顺序返回所有包含“Sword”的物品，搜索结果以列表形式覆盖物品表，用户可以通过清空搜索栏来恢复物品表的显示
+
+## 值类型修复（2025-01-14 完成）
+
+修复存档保存导致的数据问题
+src-tauri\src\commands.rs
+
+问题原因：部分值的类型不是浮点数导致游戏无法解析，进而使得存档损坏
+解决方案：当指定条目的值为整数时，修改指定条目的值为浮点数，在后方加.0以将数值类型改为浮点数
+
+**修复内容：**
+1. 添加 `should_force_float()` 函数识别需要修复的键名
+2. 添加 `ensure_float_value()` 函数执行类型转换
+3. 在 `encrypt_and_save()` 中集成修复逻辑（保存存档时）
+4. 在 `export_decrypted_json()` 中集成修复逻辑（导出 JSON 时）
+5. 添加单元测试验证功能
+
+**支持的属性：**
+- 玩家属性（22 个）：Current Health, Max Health, Max Mana, 等
+  - 支持所有难度：_survival, _hardcore, _creative, 无后缀（故事模式）
+- 宠物属性（5 个）：Attack, Fireball, MaxHealth, CurHealth, Hunger
+  - 支持格式：`PetName(Clone) AttributeName` 和 `PetName(Clone) AttributeName_difficulty`
+
+详见：[FLOAT_FIX_REPORT.md](FLOAT_FIX_REPORT.md)
+
+需要修复的条目参考如下：
+```json
+{
+"Current Health_survival":12352.0,
+"Max Health_survival":8430.0,
+"Max Health Regen_survival":.3,
+"Current Mana_survival":11010.0,
+"Max Mana_survival":7650.0,
+"Max Mana Regen_survival":1.0,
+"Current Breath_survival":140.0,
+"Max Breath_survival":100.0,
+"Max Breath Regen_survival":.0,
+"Max Armor_survival":.0,
+"Max Loot Distance_survival":5.999996,
+"Max Walk Speed_survival":.5,
+"Max Fly Speed_survival":1.0,
+"Max Dig Speed_survival":.2000007,
+"Max Sword Damage_survival":845.0,
+"Max Magic Damage_survival":845.0,
+"Max Bow Force_survival":170.0,
+"Max Bow Damage_survival":845.0,
+"Max Gun Damage_survival":1020.0,
+"Current Hunger_survival":73.46275,
+"Max Hunger_survival":200.0,
+"Max Hunger Regen_survival":-.08,
+
+"Pet_name(Clone) Attack":265.0,
+"Pet_name(Clone) Fireball":345.0,
+"Pet_name(Clone) MaxHealth":1080.0,
+"Pet_name(Clone) CurHealth":940.764,
+"Pet_name(Clone) Hunger":1302.559,
+
+}
+```
+上述条目的值均要保证为浮点数，否则游戏会在解析存档时出错并将上述值返回为默认值，导致进度重置或者存档损坏

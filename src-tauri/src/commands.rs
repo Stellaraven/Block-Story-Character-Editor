@@ -4,6 +4,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 use regex::Regex;
+use indexmap::IndexMap;
 
 use crate::crypto;
 
@@ -86,7 +87,7 @@ fn fix_json_float_format(json_str: &str) -> String {
 
 /// 解密存档文件
 #[tauri::command]
-pub async fn decrypt_save_file(filename: String) -> Result<serde_json::Value, String> {
+pub async fn decrypt_save_file(filename: String) -> Result<IndexMap<String, serde_json::Value>, String> {
     let file_path = PathBuf::from("EncryptedFile").join(&filename);
 
     println!("正在解密文件: {:?}", file_path);
@@ -108,36 +109,222 @@ pub async fn decrypt_save_file(filename: String) -> Result<serde_json::Value, St
 
     println!("修复后的 JSON 前200字符: {}", &fixed_json.chars().take(200).collect::<String>());
 
-    // 解析 JSON
-    let data: serde_json::Value = serde_json::from_str(&fixed_json)
+    // 解析 JSON 到 IndexMap 以保持顺序
+    let data: IndexMap<String, serde_json::Value> = serde_json::from_str(&fixed_json)
         .map_err(|e| {
             eprintln!("JSON 解析失败: {}", e);
             eprintln!("完整内容: {}", fixed_json);
             format!("JSON 解析失败: {}. 请检查文件格式是否正确", e)
         })?;
 
-    println!("成功解析 JSON，键数量: {}", data.as_object().map(|o| o.len()).unwrap_or(0));
+    println!("成功解析 JSON，键数量: {}", data.len());
 
     Ok(data)
+}
+
+/// 检查键名是否需要强制转换为浮点数
+/// 包括玩家属性和宠物属性
+fn should_force_float(key: &str) -> bool {
+    // 玩家属性列表（需要匹配任意难度后缀）
+    const PLAYER_ATTRIBUTES: &[&str] = &[
+        "Current Health",
+        "Max Health",
+        "Max Health Regen",
+        "Current Mana",
+        "Max Mana",
+        "Max Mana Regen",
+        "Current Breath",
+        "Max Breath",
+        "Max Breath Regen",
+        "Max Armor",
+        "Max Loot Distance",
+        "Max Walk Speed",
+        "Max Fly Speed",
+        "Max Dig Speed",
+        "Max Sword Damage",
+        "Max Magic Damage",
+        "Max Bow Force",
+        "Max Bow Damage",
+        "Max Gun Damage",
+        "Current Hunger",
+        "Max Hunger",
+        "Max Hunger Regen",
+    ];
+
+    // 宠物属性模式（格式：Pet_name(Clone) 属性名）
+    const PET_ATTRIBUTES: &[&str] = &[
+        " Attack",
+        " Fireball",
+        " MaxHealth",
+        " CurHealth",
+        " Hunger",
+    ];
+
+    // 检查是否为玩家属性（带难度后缀）
+    for attr in PLAYER_ATTRIBUTES {
+        if key.starts_with(attr) && (
+            key.ends_with("_survival") ||
+            key.ends_with("_hardcore") ||
+            key.ends_with("_creative") ||
+            key == *attr  // 故事模式无后缀
+        ) {
+            return true;
+        }
+    }
+
+    // 检查是否为宠物属性
+    // 格式：{PetName}(Clone) {AttributeName} 或 {PetName}(Clone) {AttributeName}_{difficulty}
+    if key.contains("(Clone)") {
+        for attr in PET_ATTRIBUTES {
+            // 检查是否包含属性名（后面可能有难度后缀）
+            if key.contains(attr) {
+                // 进一步验证：属性名后面应该是结束、_survival、_hardcore 或 _creative
+                let attr_pos = key.find(attr).unwrap();
+                let after_attr = &key[attr_pos + attr.len()..];
+
+                if after_attr.is_empty()
+                    || after_attr == "_survival"
+                    || after_attr == "_hardcore"
+                    || after_attr == "_creative" {
+                    return true;
+                }
+            }
+        }
+    }
+
+    false
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_should_force_float_player_attributes() {
+        // 测试玩家属性（各难度）
+        assert!(should_force_float("Current Health_survival"));
+        assert!(should_force_float("Max Health_hardcore"));
+        assert!(should_force_float("Max Mana_creative"));
+        assert!(should_force_float("Current Hunger_survival"));
+
+        // 测试故事模式（无后缀）
+        assert!(should_force_float("Current Health"));
+        assert!(should_force_float("Max Health"));
+
+        // 测试不匹配的属性
+        assert!(!should_force_float("Current Level_survival"));
+        assert!(!should_force_float("Experience_survival"));
+    }
+
+    #[test]
+    fn test_should_force_float_pet_attributes() {
+        // 测试宠物属性（无后缀）
+        assert!(should_force_float("Drako(Clone) Attack"));
+        assert!(should_force_float("Mech(Clone) MaxHealth"));
+        assert!(should_force_float("Snowman(Clone) CurHealth"));
+        assert!(should_force_float("Perseus(Clone) Hunger"));
+
+        // 测试宠物属性（带难度后缀）
+        assert!(should_force_float("Drako(Clone) Attack_survival"));
+        assert!(should_force_float("Mech(Clone) MaxHealth_hardcore"));
+        assert!(should_force_float("Perseus(Clone) Fireball_creative"));
+        assert!(should_force_float("Arachy(Clone) CurHealth_survival"));
+
+        // 测试不匹配的属性
+        assert!(!should_force_float("Drako(Clone) Name"));
+        assert!(!should_force_float("Some Random Key"));
+    }
+
+    #[test]
+    fn test_ensure_float_value() {
+        // 测试整数转浮点数
+        let int_val = serde_json::json!(100);
+        let result = ensure_float_value(int_val);
+        assert_eq!(result, serde_json::json!(100.0));
+
+        // 测试浮点数保持不变
+        let float_val = serde_json::json!(100.5);
+        let result = ensure_float_value(float_val);
+        assert_eq!(result, serde_json::json!(100.5));
+
+        // 测试非数字类型保持不变
+        let string_val = serde_json::json!("test");
+        let result = ensure_float_value(string_val);
+        assert_eq!(result, serde_json::json!("test"));
+    }
+}
+
+/// 将值转换为浮点数（如果需要）
+fn ensure_float_value(value: serde_json::Value) -> serde_json::Value {
+    match value {
+        serde_json::Value::Number(n) => {
+            // 如果已经是浮点数，保持不变
+            if n.is_f64() {
+                serde_json::Value::Number(n)
+            } else if let Some(i) = n.as_i64() {
+                // 整数转为浮点数
+                serde_json::json!(i as f64)
+            } else if let Some(u) = n.as_u64() {
+                // 无符号整数转为浮点数
+                serde_json::json!(u as f64)
+            } else {
+                // 其他情况保持不变
+                serde_json::Value::Number(n)
+            }
+        }
+        // 非数字类型保持不变
+        _ => value,
+    }
 }
 
 /// 加密并保存存档文件
 #[tauri::command]
 pub async fn encrypt_and_save(
-    data: serde_json::Value,
+    data: IndexMap<String, serde_json::Value>,
     filename: String,
 ) -> Result<(), String> {
+    println!("\n╔════════════════════════════════════════════════════════╗");
+    println!("║         存档保存 - 数据类型修复                        ║");
+    println!("╚════════════════════════════════════════════════════════╝");
+
+    // 修复特定条目的值类型（整数 → 浮点数）
+    let mut fixed_data = data.clone();
+    let mut fixed_count = 0;
+
+    for (key, value) in fixed_data.iter_mut() {
+        if should_force_float(key) {
+            let original_value = value.clone();
+            *value = ensure_float_value(value.clone());
+
+            // 记录转换日志
+            if original_value != *value {
+                println!("  [类型转换] {} : {:?} → {:?}", key, original_value, value);
+                fixed_count += 1;
+            }
+        }
+    }
+
+    println!("✓ 修复了 {} 个条目的值类型", fixed_count);
+
     // 序列化为 JSON 字符串（紧凑格式，无空格）
-    let json_str = serde_json::to_string(&data)
+    // IndexMap 会自动保持插入顺序
+    let json_str = serde_json::to_string(&fixed_data)
         .map_err(|e| format!("JSON 序列化失败: {}", e))?;
+
+    println!("✓ JSON 序列化完成，长度: {} bytes", json_str.len());
 
     // 加密
     let encrypted = crypto::encrypt_save(&json_str)?;
+
+    println!("✓ 加密完成，密文长度: {} bytes", encrypted.len());
 
     // 写入文件
     let file_path = PathBuf::from("EncryptedFile").join(&filename);
     fs::write(&file_path, encrypted)
         .map_err(|e| format!("写入文件失败: {}", e))?;
+
+    println!("✓ 成功保存到: {:?}", file_path);
+    println!("════════════════════════════════════════════════════════\n");
 
     Ok(())
 }
@@ -145,15 +332,13 @@ pub async fn encrypt_and_save(
 /// 检查每日任务完成数量
 #[tauri::command]
 pub async fn check_daily_quest_count(
-    data: serde_json::Value,
+    data: IndexMap<String, serde_json::Value>,
     suffix: String,
 ) -> Result<i32, String> {
-    let obj = data.as_object().ok_or("无效的存档数据格式")?;
-
     let mut total_completed = 0;
 
     // 统计所有 "Quest Complete: **_{suffix}" 的值
-    for (key, value) in obj.iter() {
+    for (key, value) in data.iter() {
         if key.starts_with("Quest Complete: ") && key.ends_with(&suffix) {
             if let Some(count) = value.as_i64() {
                 total_completed += count as i32;
@@ -334,14 +519,13 @@ pub struct Achievement {
 /// 保持原始顺序，每个条目一行，冒号后无空格，行首无缩进
 #[tauri::command]
 pub async fn export_decrypted_json(
-    data: serde_json::Value,
+    data: IndexMap<String, serde_json::Value>,
     filename: String,
 ) -> Result<String, String> {
-    println!("export_decrypted_json 调用: filename={}", filename);
-
-    // 获取JSON对象
-    let obj = data.as_object()
-        .ok_or("无效的存档数据格式：不是JSON对象")?;
+    println!("\n╔════════════════════════════════════════════════════════╗");
+    println!("║         导出解密 JSON - 数据类型修复                   ║");
+    println!("╚════════════════════════════════════════════════════════╝");
+    println!("导出文件: {}", filename);
 
     // 目标路径（替换扩展名为.json）
     let output_filename = if filename.ends_with(".chr") {
@@ -360,15 +544,44 @@ pub async fn export_decrypted_json(
 
     let target_path = target_folder.join(&output_filename);
 
-    // 手动构建JSON字符串以保持键的顺序
+    // 修复特定条目的值类型（整数 → 浮点数）
+    let mut fixed_data = data.clone();
+    let mut fixed_count = 0;
+
+    for (key, value) in fixed_data.iter_mut() {
+        if should_force_float(key) {
+            let original_value = value.clone();
+            *value = ensure_float_value(value.clone());
+
+            // 记录转换日志
+            if original_value != *value {
+                println!("  [类型转换] {} : {:?} → {:?}", key, original_value, value);
+                fixed_count += 1;
+            }
+        }
+    }
+
+    println!("✓ 修复了 {} 个条目的值类型", fixed_count);
+
+    // 手动构建JSON字符串以保持键的顺序（IndexMap已经保持了顺序）
     let mut lines = Vec::new();
     lines.push("{".to_string());
 
-    let total_keys = obj.len();
-    for (index, (key, value)) in obj.iter().enumerate() {
+    let total_keys = fixed_data.len();
+    for (index, (key, value)) in fixed_data.iter().enumerate() {
         // 序列化值（使用紧凑格式）
-        let value_str = serde_json::to_string(value)
+        let mut value_str = serde_json::to_string(value)
             .map_err(|e| format!("序列化值失败: {}", e))?;
+
+        // 额外检查：如果是数字类型且需要强制浮点数，确保格式正确
+        // 这是双重保险，防止序列化后仍然是整数格式
+        if should_force_float(key) && value.is_number() {
+            // 如果值是整数（不包含小数点），强制添加 .0
+            if !value_str.contains('.') && !value_str.contains('e') && !value_str.contains('E') {
+                value_str = format!("{}.0", value_str);
+                println!("  [字符串修复] {} : 添加 .0 后缀", key);
+            }
+        }
 
         // 构建行：`"key":value,` 或 `"key":value`（最后一行无逗号）
         let line = if index < total_keys - 1 {
@@ -382,19 +595,23 @@ pub async fn export_decrypted_json(
 
     lines.push("}".to_string());
 
-    // 写入文件（每行用换行符连接）
-    let content = lines.join("\n");
-    fs::write(&target_path, content)
+    // 写入文件（使用 Windows 风格换行符 \r\n，与 Python 版本一致）
+    let content = lines.join("\r\n");
+
+    // 使用二进制模式写入，避免平台相关的换行符转换
+    fs::write(&target_path, content.as_bytes())
         .map_err(|e| format!("写入文件失败: {}", e))?;
 
-    println!("成功导出到: {:?}", target_path);
+    println!("✓ 成功导出到: {:?}", target_path);
+    println!("════════════════════════════════════════════════════════\n");
+
     Ok(target_path.to_string_lossy().to_string())
 }
 
 /// 加载可编辑的成就
 #[tauri::command]
 pub async fn load_editable_achievements(
-    data: serde_json::Value,
+    data: IndexMap<String, serde_json::Value>,
     suffix: String,
 ) -> Result<Vec<Achievement>, String> {
     println!("\n╔════════════════════════════════════════════════════════╗");
@@ -402,11 +619,10 @@ pub async fn load_editable_achievements(
     println!("╚════════════════════════════════════════════════════════╝");
     println!("当前难度后缀: '{}'", suffix);
 
-    let obj = data.as_object().ok_or("无效的存档数据格式")?;
-    println!("存档数据包含 {} 个键", obj.len());
+    println!("存档数据包含 {} 个键", data.len());
 
     // 预扫描：列出所有成就条目
-    let achievement_keys: Vec<&String> = obj.keys()
+    let achievement_keys: Vec<&String> = data.keys()
         .filter(|k| k.starts_with("Achieve: "))
         .collect();
 
@@ -485,7 +701,7 @@ pub async fn load_editable_achievements(
     // 5. Achieve: {title} break {id}{suffix}
     // 6. Achieve: {title}{suffix} (完成标记)
     // 注意：suffix 已包含下划线，如 "_survival"；故事模式的 suffix 为空字符串
-    for (key, value) in obj.iter() {
+    for (key, value) in data.iter() {
         // 匹配当前难度的成就
         let is_match = if suffix.is_empty() {
             // 故事模式：只匹配不包含任何难度后缀的成就

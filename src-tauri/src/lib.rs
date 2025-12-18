@@ -1,5 +1,5 @@
 // 模块声明
-mod crypto;
+pub mod crypto;
 mod commands;
 
 use commands::{
