@@ -855,5 +855,95 @@ pub async fn load_editable_achievements(
     println!("  - 总计返回: {} 个", achievements.len());
     println!("========================================");
 
+    // 处理特殊距离成就（通过特定条目值来满足成就条件）
+    println!("\n╔════════════════════════════════════════════════════════╗");
+    println!("║         检测特殊距离成就                               ║");
+    println!("╚════════════════════════════════════════════════════════╝");
+
+    // 距离成就定义（ID映射）
+    let travel_achievements = [
+        ("Distance Travelled In Vehicle", vec!["Player_007", "Player_008"]),  // 驾驶载具
+        ("Distance Travelled Mounted", vec!["Player_006"]),                   // 骑乘生物
+    ];
+
+    for (distance_key_base, achievement_ids) in travel_achievements.iter() {
+        // 构建完整的键名（带难度后缀）
+        let distance_key = if suffix.is_empty() {
+            distance_key_base.to_string()
+        } else {
+            format!("{}{}", distance_key_base, suffix)
+        };
+
+        println!("\n检索距离条目: '{}'", distance_key);
+
+        // 检查存档中是否存在该距离条目
+        if let Some(distance_value) = data.get(&distance_key) {
+            if let Some(current_distance) = distance_value.as_i64() {
+                println!("  ✓ 找到距离值: {} 米", current_distance);
+
+                // 为每个关联的成就创建条目
+                for achievement_id in achievement_ids {
+                    // 在数据库中查找对应的成就定义
+                    let achievement_def = achievements_array.iter().find(|def| {
+                        def["id"].as_str() == Some(*achievement_id)
+                    });
+
+                    if let Some(def) = achievement_def {
+                        let title_cn = def["title_cn"].as_str()
+                            .or_else(|| def["title"].as_str())
+                            .unwrap_or("")
+                            .to_string();
+
+                        let title_en = def["title"].as_str()
+                            .unwrap_or("")
+                            .to_string();
+
+                        let type_name = def["requirement"]["type"].as_str()
+                            .unwrap_or("travel")
+                            .to_string();
+
+                        // 从 requirement.parameters.distance 获取目标距离
+                        let max_distance = def["requirement"]["parameters"]["distance"]
+                            .as_str()
+                            .and_then(|s| s.parse::<i64>().ok())
+                            .unwrap_or(1);
+
+                        let is_completed = current_distance >= max_distance;
+
+                        println!("  └─ 成就: {} ({})", title_cn, title_en);
+                        println!("     进度: {}/{} 米 ({})",
+                            current_distance,
+                            max_distance,
+                            if is_completed { "已完成" } else { "未完成" }
+                        );
+
+                        // 添加到成就列表
+                        achievements.push(Achievement {
+                            key: distance_key.clone(),  // 使用距离条目的键名
+                            title: title_cn,
+                            type_name,
+                            current_value: current_distance,
+                            max_value: max_distance,
+                            is_completed,
+                        });
+
+                        matched_count += 1;
+                    } else {
+                        println!("  ✗ 在数据库中未找到成就 ID: {}", achievement_id);
+                    }
+                }
+            } else {
+                println!("  ✗ 距离值类型错误");
+            }
+        } else {
+            println!("  - 存档中未找到该距离条目（可能未解锁）");
+        }
+    }
+
+    println!("\n========================================");
+    println!("最终成就统计:");
+    println!("  - 总计返回: {} 个（含距离成就）", achievements.len());
+    println!("========================================\n");
+
     Ok(achievements)
 }

@@ -39,7 +39,7 @@
           <el-slider
             v-model="achievement.current_value"
             :min="1"
-            :max="achievement.max_value"
+            :max="achievement.type_name === 'travel' ? 1000000 : achievement.max_value"
             :format-tooltip="formatTooltip"
             :disabled="achievement.is_completed"
             show-input
@@ -122,7 +122,11 @@ function handleProgressChange(achievement) {
   if (achievement.current_value < 1) {
     achievement.current_value = 1;
   } else if (achievement.current_value > achievement.max_value) {
-    achievement.current_value = achievement.max_value;
+    // 对于距离类型的成就（travel），允许输入超过目标值的距离
+    // 其他类型的成就限制在最大值以内
+    if (achievement.type_name !== 'travel') {
+      achievement.current_value = achievement.max_value;
+    }
   }
 
   // 更新存档数据
