@@ -156,7 +156,7 @@ function formatTooltip(val) {
   height: 100%;
   padding: 20px;
   overflow-y: auto;
-  background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+  background: url('../../assets/ui/BasicUI.png') center/cover;
 }
 
 .editor-header {
@@ -185,6 +185,7 @@ function formatTooltip(val) {
 .achievement-list {
   display: flex;
   flex-direction: column;
+  background: url('../../assets/ui/BasicUI.png') center/cover;
   gap: 16px;
 }
 
@@ -193,7 +194,7 @@ function formatTooltip(val) {
   align-items: center;
   gap: 20px;
   padding: 20px;
-  background: white;
+  background: url('../../assets/ui/txtbox.png') center/cover;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   transition: all 0.3s;
@@ -207,8 +208,7 @@ function formatTooltip(val) {
 }
 
 .achievement-row.completed {
-  opacity: 0.7;
-  background: #f5f7fa;
+  background: url('../../assets/ui/txtboxactive.png') center/cover;
 }
 
 .achievement-row.completed:hover {
@@ -222,7 +222,7 @@ function formatTooltip(val) {
   color: #303133;
   cursor: help;
   padding: 12px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: url('../../assets/ui/Button.png') center/cover;
   color: white;
   border-radius: 8px;
   text-align: center;
@@ -242,11 +242,11 @@ function formatTooltip(val) {
 }
 
 .progress-text {
-  min-width: 120px;
-  text-align: right;
-  font-size: 16px;
+  min-width: 80px;
+  text-align: left;
+  font-size: 14px;
   font-weight: bold;
-  color: #67c23a;
+  color: #55ff00;
 }
 
 /* 自定义滑块样式 */
@@ -268,7 +268,7 @@ function formatTooltip(val) {
   width: 20px;
   height: 20px;
   border: 3px solid #67c23a;
-  background: white;
+  background: rgb(255, 255, 255);
 }
 
 :deep(.el-slider__button:hover) {
@@ -276,7 +276,7 @@ function formatTooltip(val) {
 }
 
 :deep(.el-input-number) {
-  width: 140px;
+  width: 130px;
 }
 
 :deep(.el-input-number__increase),

@@ -8,7 +8,13 @@
           :class="{ active: activeView === 'item-browser' }"
           @click="switchView('item-browser')"
         >
-          <el-icon :size="24"><Box /></el-icon>
+          <div class="btn-icon">
+            <img
+              src="../../assets/ui/Creative.png"
+              class="icon-img"
+              @error="handleIconError"
+            />
+          </div>
         </button>
       </el-tooltip>
 
@@ -18,7 +24,13 @@
           :class="{ active: activeView === 'spawner-editor' }"
           @click="switchView('spawner-editor')"
         >
-          <el-icon :size="24"><Grid /></el-icon>
+          <div class="btn-icon">
+            <img
+              src="../../assets/Items/split_blocks/AntiqueSpawner.png"
+              class="icon-img"
+              @error="handleIconError"
+            />
+          </div>
         </button>
       </el-tooltip>
 
@@ -28,7 +40,13 @@
           :class="{ active: activeView === 'achievement-editor' }"
           @click="switchView('achievement-editor')"
         >
-          <el-icon :size="24"><TrophyBase /></el-icon>
+          <div class="btn-icon">
+            <img
+              src="../../assets/ui/Achievements.png"
+              class="icon-img"
+              @error="handleIconError"
+            />
+          </div>
         </button>
       </el-tooltip>
     </div>
@@ -102,7 +120,6 @@
 
 <script setup>
 import { ref, computed } from 'vue';
-import { Box, Grid, TrophyBase } from '@element-plus/icons-vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
 import { difficultyToSuffix } from '../../utils/difficulty';
 import { getUIAssetPath } from '../../utils/assetPath';
@@ -193,28 +210,25 @@ function handleIconError(event) {
 }
 
 .left-function-buttons {
-  width: 80px;
+  width: 70px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 16px;
   padding: 20px 0;
-  background: white;
-  border-right: 1px solid #e4e7ed;
+  background: url('../../assets/ui/BasicUI.png') center/cover;
 }
 
 .function-btn {
-  width: 48px;
-  height: 48px;
+  width: 64px;
+  height: 56px;
   border: 2px solid #e4e7ed;
-  border-radius: 12px;
-  background: white;
+  background: url('../../assets/ui/Button.png') center/cover;
   cursor: pointer;
   transition: all 0.3s;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #606266;
 }
 
 .function-btn:hover {
@@ -225,7 +239,7 @@ function handleIconError(event) {
 
 .function-btn.active {
   border-color: #409eff;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: url('../../assets/ui/ButtonClicked.png') center/cover;
   color: white;
   box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
 }
@@ -261,7 +275,6 @@ function handleIconError(event) {
   width: 64px;
   height: 64px;
   border: 2px solid transparent;
-  border-radius: 8px;
   background: url('../../assets/ui/Button.png') center/cover;
   cursor: pointer;
   transition: all 0.3s;

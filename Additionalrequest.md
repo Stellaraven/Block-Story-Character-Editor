@@ -1,110 +1,42 @@
 # todo
 
-## 三个特殊条件满足的成就
+## 玩家&宠物属性编辑器
+
+  玩家数据：
+  ```json
+  {
+  "Skill Points":0,
+  "Current Experience_survival":278751,
+  "Max Health":1000.0,
+  "Max Mana":100.0,
+  "Max Breath":30.0,
+  "Max Hunger":100.0,
+  "Max Health Regen":0.3,
+  "Max Mana Regen":1.0,
+  "Max Hunger Regen":-0.05,
+  "Max Walk Speed":1.999999,
+  "Max Dig Speed":0.2000007,
+  "Max Loot Distance":0.0,
+  "Max Fly Speed":0.0,
+  "Max Bow Damage":0.0,
+  "Max Sword Damage":305.0,
+  "Max Gun Damage":0.0,
+  "Max Magic Damage":145.0,
+  }
+  ```
+
+  宠物数据：
+  ```json
+  {
+  "Eldriar(Clone) Current Experience_survival":16305,
+  "Eldriar(Clone) Attack_survival":417.0,
+  "Eldriar(Clone) Fireball_survival":422.0,
+  "Eldriar(Clone) MaxHealth_survival":1770.0,
+  }
+  ```
+  用户需要修改这些数据来实现对玩家和宠物的属性编辑。
+  前端已经给玩家与宠物设计了单独的页面，参考BACKEND_IMPLEMENTATION.md
   
-src-tauri\src\commands.rs 在成就检索上添加几个由特殊条目的值来满足成就条件的成就，条目如下：
-
-"Distance Travelled In Vehicle":0,
-"Distance Travelled In Vehicle_survival":24900,
-"Distance Travelled Mounted":57776,
-"Distance Travelled Mounted_survival":120872,
-这两个条目所对应的成就在数据库src-tauri\database\achievements_database.json 中所对应的成就为：
-"Distance Travelled In Vehicle" 对应了两个成就，其结构体分别为：
-```json
-    {
-      "id": "Player_007",
-      "title": "Stunt Tester",
-      "title_cn": "特技测试员",
-      "category": "Player",
-      "category_id": 0,
-      "hidden": false,
-      "complete_quest": null,
-      "npc": null,
-      "requirement": {
-        "type": "travel",
-        "description": "驾驶载具行驶 25000 米 (25.0公里)",
-        "parameters": {
-          "type": "Vehicle",
-          "distance": "25000"
-        },
-        "description_en": "Drive 25000 meters in vehicle"
-      },
-      "rewards": [
-        {
-          "type": "recipe",
-          "description": "解锁配方: Locomotive",
-          "parameters": {
-            "recipe": "Locomotive"
-          },
-          "description_en": "Unlock recipe: Locomotive"
-        }
-      ]
-    },
-    {
-      "id": "Player_008",
-      "title": "Heroic Explorer",
-      "title_cn": "英雄方块",
-      "category": "Player",
-      "category_id": 0,
-      "hidden": true,
-      "complete_quest": null,
-      "npc": null,
-      "requirement": {
-        "type": "travel",
-        "description": "驾驶载具行驶 75000 米 (75.0公里)",
-        "parameters": {
-          "type": "Vehicle",
-          "distance": "75000"
-        },
-        "description_en": "Drive 75000 meters in vehicle"
-      },
-      "rewards": [
-        {
-          "type": "recipe",
-          "description": "解锁配方: Airplane",
-          "parameters": {
-            "recipe": "Airplane"
-          },
-          "description_en": "Unlock recipe: Airplane"
-        }
-      ]
-    },
-```
-成就条目"Distance Travelled Mounted"对应的成就结构体为：
-```json
-    {
-      "id": "Player_006",
-      "title": "Legendary Discoverer",
-      "title_cn": "传奇矿工",
-      "category": "Player",
-      "category_id": 0,
-      "hidden": false,
-      "complete_quest": null,
-      "npc": null,
-      "requirement": {
-        "type": "travel",
-        "description": "骑乘生物行驶 50000 米 (50.0公里)",
-        "parameters": {
-          "type": "Mount",
-          "distance": "50000"
-        },
-        "description_en": "Travel 50000 meters while mounted"
-      },
-      "rewards": [
-        {
-          "type": "recipe",
-          "description": "解锁配方: Snowman",
-          "parameters": {
-            "recipe": "Snowman"
-          },
-          "description_en": "Unlock recipe: Snowman"
-        }
-      ]
-    },
-
-```
-后端需要让前端通过编辑上面提到的条目的数值来修改这三个成就的进度。
-
 # done
 
 ## 每日任务状态一键重置
@@ -388,4 +320,109 @@ src-tauri\src\commands.rs
 
 
   搜索栏：可以根据怪物的中文名，英文名与id进行搜索，搜索结果显示在表格中，搜索结果的排序规则为：匹配度越高的物品排在前面，匹配度相同的物品按照id排序。
+
+## 三个特殊条件满足的成就
+  
+src-tauri\src\commands.rs 在成就检索上添加几个由特殊条目的值来满足成就条件的成就，条目如下：
+
+"Distance Travelled In Vehicle":0,
+"Distance Travelled In Vehicle_survival":24900,
+"Distance Travelled Mounted":57776,
+"Distance Travelled Mounted_survival":120872,
+这两个条目所对应的成就在数据库src-tauri\database\achievements_database.json 中所对应的成就为：
+"Distance Travelled In Vehicle" 对应了两个成就，其结构体分别为：
+```json
+    {
+      "id": "Player_007",
+      "title": "Stunt Tester",
+      "title_cn": "特技测试员",
+      "category": "Player",
+      "category_id": 0,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "travel",
+        "description": "驾驶载具行驶 25000 米 (25.0公里)",
+        "parameters": {
+          "type": "Vehicle",
+          "distance": "25000"
+        },
+        "description_en": "Drive 25000 meters in vehicle"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Locomotive",
+          "parameters": {
+            "recipe": "Locomotive"
+          },
+          "description_en": "Unlock recipe: Locomotive"
+        }
+      ]
+    },
+    {
+      "id": "Player_008",
+      "title": "Heroic Explorer",
+      "title_cn": "英雄方块",
+      "category": "Player",
+      "category_id": 0,
+      "hidden": true,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "travel",
+        "description": "驾驶载具行驶 75000 米 (75.0公里)",
+        "parameters": {
+          "type": "Vehicle",
+          "distance": "75000"
+        },
+        "description_en": "Drive 75000 meters in vehicle"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Airplane",
+          "parameters": {
+            "recipe": "Airplane"
+          },
+          "description_en": "Unlock recipe: Airplane"
+        }
+      ]
+    },
+```
+成就条目"Distance Travelled Mounted"对应的成就结构体为：
+```json
+    {
+      "id": "Player_006",
+      "title": "Legendary Discoverer",
+      "title_cn": "传奇矿工",
+      "category": "Player",
+      "category_id": 0,
+      "hidden": false,
+      "complete_quest": null,
+      "npc": null,
+      "requirement": {
+        "type": "travel",
+        "description": "骑乘生物行驶 50000 米 (50.0公里)",
+        "parameters": {
+          "type": "Mount",
+          "distance": "50000"
+        },
+        "description_en": "Travel 50000 meters while mounted"
+      },
+      "rewards": [
+        {
+          "type": "recipe",
+          "description": "解锁配方: Snowman",
+          "parameters": {
+            "recipe": "Snowman"
+          },
+          "description_en": "Unlock recipe: Snowman"
+        }
+      ]
+    },
+
+```
+后端需要让前端通过编辑上面提到的条目的数值来修改这三个成就的进度。
 

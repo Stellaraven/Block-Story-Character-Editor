@@ -22,9 +22,7 @@
     </draggable>
 
     <div class="inventory-info">
-      <span>槽位: {{ inventorySlots.length }}</span>
-      <span>|</span>
-      <span>已使用: {{ usedSlots }}</span>
+      <span>如果要删除物品，将物品栏中的物品拖入到物品查看器中即可删除。</span>
     </div>
   </div>
 </template>
