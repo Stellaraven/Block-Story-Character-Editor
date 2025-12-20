@@ -95,12 +95,6 @@ src-tauri/        # Rust 后端
 └── EncryptedFile/   # 存档目录（将 .chr 文件放这里）
 ```
 
-## 📚 文档
-
-- [EDITOR_ARCHITECTURE.md](./EDITOR_ARCHITECTURE.md) - 架构设计
-- [FRONTEND_PROGRESS.md](./FRONTEND_PROGRESS.md) - 前端进度
-- [BACKEND_IMPLEMENTATION.md](./BACKEND_IMPLEMENTATION.md) - 后端实现
-
 ## 💡 技术栈
 
 - **前端**: Vue 3 + Pinia + Element Plus
@@ -108,4 +102,4 @@ src-tauri/        # Rust 后端
 
 ---
 
-**开发者**: Stellaraven, **辅助**：Claude Code| **版本**: 0.1.0 (Alpha)
+**开发者**: Stellaraven, **辅助**：Claude Code| **版本**: 1.0 (Alpha)
