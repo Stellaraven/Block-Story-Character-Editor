@@ -1,5 +1,5 @@
 // 测试导出 JSON 功能是否保持顺序
-use blockstory_savedunper_lib::crypto;
+use blockstory_character_editor_lib::crypto;
 use indexmap::IndexMap;
 use std::fs;
 use serde_json;

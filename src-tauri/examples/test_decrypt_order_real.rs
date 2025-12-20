@@ -1,5 +1,5 @@
 // 直接测试解密函数的键顺序
-use blockstory_savedunper_lib::crypto;
+use blockstory_character_editor_lib::crypto;
 use indexmap::IndexMap;
 use std::fs;
 use serde_json;

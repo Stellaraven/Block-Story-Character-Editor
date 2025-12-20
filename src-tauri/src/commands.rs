@@ -611,6 +611,7 @@ pub async fn export_decrypted_json(
 /// 加载可编辑的成就
 #[tauri::command]
 pub async fn load_editable_achievements(
+    app_handle: tauri::AppHandle,
     data: IndexMap<String, serde_json::Value>,
     suffix: String,
 ) -> Result<Vec<Achievement>, String> {
@@ -668,7 +669,13 @@ pub async fn load_editable_achievements(
     }
 
     // 从成就数据库加载元数据
-    let database_path = PathBuf::from("database").join("achievements_database.json");
+    // 使用 Tauri 资源路径解析器（开发和生产环境统一）
+    use tauri::Manager;
+    let database_path = app_handle
+        .path()
+        .resolve("database/achievements_database.json", tauri::path::BaseDirectory::Resource)
+        .map_err(|e| format!("解析资源路径失败: {}", e))?;
+
     println!("尝试读取成就数据库: {:?}", database_path);
 
     let database_content = fs::read_to_string(&database_path)

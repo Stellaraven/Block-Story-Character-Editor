@@ -1,5 +1,5 @@
 // 测试导出 test_for_item.json
-use blockstory_savedunper_lib::crypto;
+use blockstory_character_editor_lib::crypto;
 use indexmap::IndexMap;
 use std::fs;
 use serde_json;

@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    blockstory_savedunper_lib::run()
+    blockstory_character_editor_lib::run()
 }

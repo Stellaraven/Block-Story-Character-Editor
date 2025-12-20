@@ -322,7 +322,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "blockstory_savedunper"
+name = "blockstory_character_editor"
 version = "0.1.0"
 dependencies = [
  "aes",

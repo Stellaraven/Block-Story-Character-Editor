@@ -52,7 +52,7 @@ pnpm tauri build
 
 将你的 `.chr` 存档文件放到以下位置：
 ```
-BlockStory_SaveDunper/src-tauri/EncryptedFile/
+EncryptedFile
 ```
 
 游戏存档默认位置（Windows）：
@@ -108,4 +108,4 @@ src-tauri/        # Rust 后端
 
 ---
 
-**开发者**: 本龙 🐉 | **版本**: 0.1.0 (Alpha)
+**开发者**: Stellaraven, **辅助**：Claude Code| **版本**: 0.1.0 (Alpha)
