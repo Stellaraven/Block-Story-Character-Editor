@@ -1,8 +1,10 @@
 .internal_docs/
 node_modules
 
-.md
+*.md
 !README.md
-src-tauri\DecryptedFile
-src-tauri\EncryptedFile
-src-tauri\target
+src-tauri/DecryptedFile
+src-tauri/EncryptedFile
+src-tauri/target
+/.claude/
+/md/
