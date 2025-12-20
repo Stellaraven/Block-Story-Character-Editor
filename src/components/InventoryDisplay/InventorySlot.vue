@@ -170,7 +170,7 @@ const mobInfo = computed(() => {
 const spawnerNames = [
   'Yellow Flower',
   'Spider Web',
-  'DuckSpawner',
+  'Duck Spawner',
   'Nest',
   'Antique Spawner',
   'Desert Bird Spawner'

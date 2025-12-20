@@ -62,10 +62,15 @@
       <!-- 成就编辑器 -->
       <achievement-editor v-else-if="activeView === 'achievement-editor'" />
 
-      <!-- 属性编辑器 -->
-      <div v-else-if="activeTarget" class="view-content">
-        <el-empty :description="`${activeTarget} 属性编辑器开发中`" />
-      </div>
+      <!-- 玩家属性编辑器 -->
+      <player-attribute-editor v-else-if="activeView === 'attribute-editor' && activeTarget === 'player'" />
+
+      <!-- 宠物属性编辑器 -->
+      <pet-attribute-editor
+        v-else-if="activeView === 'attribute-editor' && activeTarget && activeTarget !== 'player'"
+        :pet-name="activeTarget"
+        :pet-display-name="getPetDisplayName(activeTarget)"
+      />
     </div>
 
     <!-- 右侧切换按钮 -->
@@ -104,7 +109,7 @@
           }"
           :disabled="!pet.unlocked"
           @click="switchToPet(pet.name)"
-          :title="pet.unlocked ? `${pet.displayName} 数据` : `${pet.displayName} (未解锁)`"
+          :title="pet.unlocked ? `${pet.displayName} 属性` : `${pet.displayName} (未解锁)`"
         >
           <img
             :src="getUIAssetPath(`${pet.name}.png`)"
@@ -126,6 +131,8 @@ import { getUIAssetPath } from '../../utils/assetPath';
 import AchievementEditor from '../Achievements/AchievementEditor.vue';
 import ItemBrowser from './ItemBrowser.vue';
 import SpawnerEditor from './SpawnerEditor.vue';
+import PlayerAttributeEditor from '../Attributes/PlayerAttributeEditor.vue';
+import PetAttributeEditor from '../Attributes/PetAttributeEditor.vue';
 
 const store = useSaveEditorStore();
 const activeView = ref('item-browser'); // 默认显示物品查看器
@@ -140,21 +147,21 @@ const PET_NAMES = [
 
 // 宠物显示名称映射
 const PET_DISPLAY_NAMES = {
-  'Drako': '德拉科',
-  'Arachy': '阿拉奇',
-  'Gontar': '贡塔',
-  'Slinki': '斯林基',
-  'Perseus': '珀尔修斯',
-  'Mech': '机械',
+  'Drako': '小黑龙',
+  'Arachy': '蜘蛛',
+  'Gontar': '外星狗',
+  'Slinki': '狗',
+  'Perseus': '猫',
+  'Mech': '机甲',
   'Snowman': '雪人',
-  'BabyAshkore': '小灰龙',
+  'BabyAshkore': '电龙',
   'RainbowBasilisk': '彩虹蛇怪',
   'Mati': '马蒂',
-  'Onyx': '玛瑙',
-  'Daithir': '戴西尔',
-  'Vairmut': '瓦尔穆特',
-  'Xordaraxus': '佐达拉克斯',
-  'Eldriar': '艾德里亚'
+  'Onyx': '不死鸟',
+  'Daithir': '冰龙',
+  'Vairmut': '火龙',
+  'Xordaraxus': '龙主的座龙',
+  'Eldriar': '陨石龙'
 };
 
 const petList = computed(() => {
@@ -195,6 +202,10 @@ function switchToPlayer() {
 function switchToPet(petName) {
   activeView.value = 'attribute-editor';
   activeTarget.value = petName;
+}
+
+function getPetDisplayName(petName) {
+  return PET_DISPLAY_NAMES[petName] || petName;
 }
 
 function handleIconError(event) {

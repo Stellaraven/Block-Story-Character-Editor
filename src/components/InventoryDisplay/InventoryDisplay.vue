@@ -53,21 +53,21 @@ const store = useSaveEditorStore();
 
 // 宠物显示名称映射
 const PET_DISPLAY_NAMES = {
-  'Drako': '德拉科',
-  'Arachy': '阿拉奇',
-  'Gontar': '贡塔',
-  'Slinki': '斯林基',
-  'Perseus': '珀尔修斯',
-  'Mech': '机械',
+  'Drako': '小黑龙',
+  'Arachy': '蜘蛛',
+  'Gontar': '外星狗',
+  'Slinki': '狗',
+  'Perseus': '猫',
+  'Mech': '机甲',
   'Snowman': '雪人',
-  'BabyAshkore': '小灰龙',
+  'BabyAshkore': '电龙',
   'RainbowBasilisk': '彩虹蛇怪',
   'Mati': '马蒂',
-  'Onyx': '玛瑙',
-  'Daithir': '戴西尔',
-  'Vairmut': '瓦尔穆特',
-  'Xordaraxus': '佐达拉克斯',
-  'Eldriar': '艾德里亚'
+  'Onyx': '不死鸟',
+  'Daithir': '冰龙',
+  'Vairmut': '火龙',
+  'Xordaraxus': '龙主的座龙',
+  'Eldriar': '陨石龙'
 };
 
 // 获取宠物显示名称
