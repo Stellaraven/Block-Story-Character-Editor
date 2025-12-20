@@ -74,15 +74,9 @@ pub async fn scan_encrypted_folder() -> Result<Vec<SaveFileInfo>, String> {
 /// 修复 JSON 中省略前导零的浮点数
 /// 例如：将 :.3 转换为 :0.3，将 :-.05 转换为 :-0.05
 fn fix_json_float_format(json_str: &str) -> String {
-    // 匹配 :. 后跟数字的情况（如 :.3）
-    let re_positive = Regex::new(r":\.(\d)").unwrap();
-    let fixed_positive = re_positive.replace_all(json_str, ":0.$1");
-
-    // 匹配 :-. 后跟数字的情况（如 :-.05）
-    let re_negative = Regex::new(r":-\.(\d)").unwrap();
-    let fixed_negative = re_negative.replace_all(&fixed_positive, ":-0.$1");
-
-    fixed_negative.to_string()
+    // 匹配 : 后跟可选的负号和小数点的情况（如 :.3 或 :-.05）
+    let re = Regex::new(r":(-?)\.").unwrap();
+    re.replace_all(json_str, ":${1}0.").to_string()
 }
 
 /// 解密存档文件
