@@ -7,6 +7,6 @@ CLAUDE.md
 /src-tauri/DecryptedFile/
 /src-tauri/EncryptedFile/
 /src-tauri/target
-/.claude
+/.claude/
 /md/
 git-filter-repo
