@@ -15,6 +15,18 @@ pub struct SaveFileInfo {
     pub path: String,
     pub last_modified: u64,
     pub file_size: u64,
+    /// 是否为加密存档（false = 明文 JSON 存档）
+    pub encrypted: bool,
+}
+
+/// 读取（并按需解密）后的存档
+#[derive(Debug, Serialize)]
+pub struct LoadedSave {
+    pub filename: String,
+    /// true = AES 加密存档，false = 明文 JSON 存档
+    pub encrypted: bool,
+    /// 保序的存档数据
+    pub data: IndexMap<String, serde_json::Value>,
 }
 
 /// 扫描 EncryptedFile 文件夹中的所有 .chr 文件
@@ -52,6 +64,11 @@ pub async fn scan_encrypted_folder() -> Result<Vec<SaveFileInfo>, String> {
                 .unwrap_or_default()
                 .as_secs();
 
+            // 通过内容判断格式（读取失败时按加密处理，保持旧行为）
+            let encrypted = fs::read_to_string(&path)
+                .map(|content| !looks_like_plain_save(&content))
+                .unwrap_or(true);
+
             save_files.push(SaveFileInfo {
                 filename: path
                     .file_name()
@@ -61,6 +78,7 @@ pub async fn scan_encrypted_folder() -> Result<Vec<SaveFileInfo>, String> {
                 path: path.to_string_lossy().to_string(),
                 last_modified,
                 file_size: metadata.len(),
+                encrypted,
             });
         }
     }
@@ -79,41 +97,81 @@ fn fix_json_float_format(json_str: &str) -> String {
     re.replace_all(json_str, ":${1}0.").to_string()
 }
 
-/// 解密存档文件
+/// 去掉 UTF-8 BOM 与首尾空白，得到存档正文
+fn save_text_body(raw: &str) -> &str {
+    raw.trim_start_matches('\u{feff}').trim()
+}
+
+/// 快速判断是否为明文 JSON 存档
+/// 加密存档是 Base64 文本，字符集里没有 '{'，因此首字符即可区分
+pub(crate) fn looks_like_plain_save(raw: &str) -> bool {
+    save_text_body(raw).starts_with('{')
+}
+
+/// 解析存档正文为保序 JSON
+/// 游戏写档时会省略浮点前导 0（如 :.5），必须先修复才能被严格解析器接受
+pub(crate) fn parse_save_json(
+    text: &str,
+) -> Result<IndexMap<String, serde_json::Value>, String> {
+    let fixed_json = fix_json_float_format(text);
+    serde_json::from_str(&fixed_json).map_err(|e| {
+        eprintln!("JSON 解析失败: {}", e);
+        format!("JSON 解析失败: {}. 请检查文件格式是否正确", e)
+    })
+}
+
+/// 自动识别存档格式并解析
+///
+/// 返回 `(数据, 是否加密)`：
+/// - 正文以 `{` 开头 → 明文 JSON 存档，直接解析
+/// - 否则按 Base64 + AES-256-CBC 解密，解密成功且能解析才认为是加密存档
+pub(crate) fn decode_save_text(
+    raw: &str,
+) -> Result<(IndexMap<String, serde_json::Value>, bool), String> {
+    let body = save_text_body(raw);
+
+    if body.is_empty() {
+        return Err("存档内容为空".to_string());
+    }
+
+    // 明文存档
+    if body.starts_with('{') {
+        let data = parse_save_json(body)?;
+        return Ok((data, false));
+    }
+
+    // 加密存档
+    let plaintext = crypto::decrypt_save(body)
+        .map_err(|e| format!("既不是明文 JSON，也无法按加密存档解密: {}", e))?;
+    let data = parse_save_json(&plaintext)?;
+    Ok((data, true))
+}
+
+/// 读取存档文件：自动识别明文 / 加密格式，并解析为保序 JSON
 #[tauri::command]
-pub async fn decrypt_save_file(filename: String) -> Result<IndexMap<String, serde_json::Value>, String> {
+pub async fn decrypt_save_file(filename: String) -> Result<LoadedSave, String> {
     let file_path = PathBuf::from("EncryptedFile").join(&filename);
 
-    println!("正在解密文件: {:?}", file_path);
+    println!("正在读取存档文件: {:?}", file_path);
 
-    // 读取加密文件
-    let encrypted_content = fs::read_to_string(&file_path)
+    let raw = fs::read_to_string(&file_path)
         .map_err(|e| format!("读取文件失败: {}", e))?;
 
-    println!("文件内容长度: {} bytes", encrypted_content.len());
+    println!("文件内容长度: {} bytes", raw.len());
 
-    // 解密
-    let decrypted_json = crypto::decrypt_save(&encrypted_content)?;
+    let (data, encrypted) = decode_save_text(&raw)?;
 
-    println!("解密后内容长度: {} bytes", decrypted_json.len());
-    println!("解密后内容前200字符: {}", &decrypted_json.chars().take(200).collect::<String>());
+    println!(
+        "存档格式: {}，键数量: {}",
+        if encrypted { "加密（AES-256-CBC）" } else { "明文 JSON" },
+        data.len()
+    );
 
-    // 修复 JSON 中省略前导零的浮点数格式
-    let fixed_json = fix_json_float_format(&decrypted_json);
-
-    println!("修复后的 JSON 前200字符: {}", &fixed_json.chars().take(200).collect::<String>());
-
-    // 解析 JSON 到 IndexMap 以保持顺序
-    let data: IndexMap<String, serde_json::Value> = serde_json::from_str(&fixed_json)
-        .map_err(|e| {
-            eprintln!("JSON 解析失败: {}", e);
-            eprintln!("完整内容: {}", fixed_json);
-            format!("JSON 解析失败: {}. 请检查文件格式是否正确", e)
-        })?;
-
-    println!("成功解析 JSON，键数量: {}", data.len());
-
-    Ok(data)
+    Ok(LoadedSave {
+        filename,
+        encrypted,
+        data,
+    })
 }
 
 /// 检查键名是否需要强制转换为浮点数
@@ -246,6 +304,197 @@ mod tests {
         let result = ensure_float_value(string_val);
         assert_eq!(result, serde_json::json!("test"));
     }
+
+    #[test]
+    fn test_looks_like_plain_save() {
+        assert!(looks_like_plain_save(r#"{"a":1}"#));
+        assert!(looks_like_plain_save("  \r\n{\"a\":1}"));
+        assert!(looks_like_plain_save("\u{feff}{\"a\":1}"));
+
+        // Base64 字符集里没有 '{'，加密存档不会被误判
+        assert!(!looks_like_plain_save("wzzMDoA35KLorAVqDRH9pu33HSgxXUu+Ex2Xb45l"));
+        assert!(!looks_like_plain_save(""));
+    }
+
+    #[test]
+    fn test_decode_plain_save_with_omitted_leading_zero() {
+        let raw = "\u{feff}{\n\"Current Health_survival\":.0,\n\"Inventory_count_4_survival\":128\n}";
+        let (data, encrypted) = decode_save_text(raw).unwrap();
+
+        assert!(!encrypted, "明文存档不应被判定为加密");
+        assert_eq!(data.len(), 2);
+        assert_eq!(data["Current Health_survival"].as_f64(), Some(0.0));
+        assert_eq!(data["Inventory_count_4_survival"].as_i64(), Some(128));
+    }
+
+    #[test]
+    fn test_decode_encrypted_save_roundtrip() {
+        let json = r#"{"Current Level":120,"Inventory_name_4_survival":"Iron Ore"}"#;
+        let ciphertext = crypto::encrypt_save(json).unwrap();
+
+        assert!(!looks_like_plain_save(&ciphertext));
+
+        let (data, encrypted) = decode_save_text(&ciphertext).unwrap();
+        assert!(encrypted, "加密存档应被识别为加密");
+        assert_eq!(data["Current Level"].as_i64(), Some(120));
+        assert_eq!(data["Inventory_name_4_survival"].as_str(), Some("Iron Ore"));
+    }
+
+    #[test]
+    fn test_prepare_save_json_forces_float_for_attributes() {
+        let mut data = IndexMap::new();
+        data.insert("Current Health_survival".to_string(), serde_json::json!(100));
+        data.insert(
+            "Inventory_count_4_survival".to_string(),
+            serde_json::json!(128),
+        );
+
+        let (json, changed) = prepare_save_json(&data).unwrap();
+
+        assert!(
+            json.contains(r#""Current Health_survival":100.0"#),
+            "属性必须写成浮点，实际输出: {}",
+            json
+        );
+        assert!(
+            json.contains(r#""Inventory_count_4_survival":128"#),
+            "数量必须保持整数，实际输出: {}",
+            json
+        );
+        assert!(changed >= 1);
+    }
+
+    #[test]
+    fn test_plain_save_text_is_loadable() {
+        // 明文导出的文本必须能被自动识别并原样读回
+        let mut data = IndexMap::new();
+        data.insert("Max Armor_creative".to_string(), serde_json::json!(0));
+        data.insert("Current Level".to_string(), serde_json::json!(120));
+
+        let (json, _) = prepare_save_json(&data).unwrap();
+        let (loaded, encrypted) = decode_save_text(&json).unwrap();
+
+        assert!(!encrypted);
+        assert_eq!(loaded["Max Armor_creative"].as_f64(), Some(0.0));
+        assert_eq!(loaded["Current Level"].as_i64(), Some(120));
+    }
+
+    #[test]
+    fn test_ensure_chr_extension() {
+        assert_eq!(ensure_chr_extension("save.chr"), "save.chr");
+        assert_eq!(ensure_chr_extension("SAVE.CHR"), "SAVE.CHR");
+        assert_eq!(ensure_chr_extension("backup.json"), "backup.chr");
+        assert_eq!(ensure_chr_extension(" 新存档 "), "新存档.chr");
+    }
+
+    #[test]
+    fn test_decode_rejects_garbage() {
+        assert!(decode_save_text("not a save").is_err());
+        assert!(decode_save_text("   ").is_err());
+    }
+
+    #[test]
+    fn test_real_encrypted_sample_is_detected() {
+        // 用仓库里的真实加密存档做只读校验（目录/文件不存在时跳过）
+        let mut sample = None;
+        if let Ok(entries) = fs::read_dir("EncryptedFile") {
+            for entry in entries.flatten() {
+                let path = entry.path();
+                if path.extension().and_then(|s| s.to_str()) == Some("chr") {
+                    sample = Some(path);
+                    break;
+                }
+            }
+        }
+
+        let Some(path) = sample else { return };
+
+        let raw = fs::read_to_string(&path).unwrap();
+        let (data, encrypted) = decode_save_text(&raw).unwrap();
+
+        assert!(encrypted, "真实加密存档 {:?} 应被识别为加密", path);
+        assert!(!data.is_empty(), "解密结果不应为空");
+    }
+
+    #[test]
+    fn test_end_to_end_plain_and_encrypted_save_files() {
+        // 走真实的文件读写路径：明文 / 加密各存一次，再读回来
+        let dir = PathBuf::from("EncryptedFile");
+        if fs::create_dir_all(&dir).is_err() {
+            return;
+        }
+
+        let plain_name = "__e2e_plain_test.chr";
+        let enc_name = "__e2e_enc_test.chr";
+        let plain_path = dir.join(plain_name);
+        let enc_path = dir.join(enc_name);
+
+        let mut data = IndexMap::new();
+        data.insert("Current Health_survival".to_string(), serde_json::json!(100));
+        data.insert(
+            "Inventory_name_4_survival".to_string(),
+            serde_json::json!("Iron Ore"),
+        );
+        data.insert(
+            "Inventory_count_4_survival".to_string(),
+            serde_json::json!(64),
+        );
+
+        // --- 明文保存 ---
+        tauri::async_runtime::block_on(encrypt_and_save(
+            data.clone(),
+            plain_name.to_string(),
+            Some(false),
+        ))
+        .unwrap();
+
+        let plain_raw = fs::read_to_string(&plain_path).unwrap();
+        assert!(
+            plain_raw.starts_with('{'),
+            "明文存档应直接是 JSON，实际: {}",
+            &plain_raw[..plain_raw.len().min(40)]
+        );
+
+        let plain_loaded =
+            tauri::async_runtime::block_on(decrypt_save_file(plain_name.to_string())).unwrap();
+        assert!(!plain_loaded.encrypted);
+        assert_eq!(
+            plain_loaded.data["Inventory_count_4_survival"].as_i64(),
+            Some(64)
+        );
+
+        // --- 加密保存 ---
+        tauri::async_runtime::block_on(encrypt_and_save(
+            data.clone(),
+            enc_name.to_string(),
+            Some(true),
+        ))
+        .unwrap();
+
+        let enc_raw = fs::read_to_string(&enc_path).unwrap();
+        assert!(
+            !enc_raw.starts_with('{'),
+            "加密存档不应是明文 JSON"
+        );
+        assert!(
+            enc_raw
+                .chars()
+                .all(|c| c.is_ascii_alphanumeric() || "+/=\r\n".contains(c)),
+            "加密存档应为 Base64 文本"
+        );
+
+        let enc_loaded =
+            tauri::async_runtime::block_on(decrypt_save_file(enc_name.to_string())).unwrap();
+        assert!(enc_loaded.encrypted);
+        assert_eq!(
+            enc_loaded.data["Inventory_name_4_survival"].as_str(),
+            Some("Iron Ore")
+        );
+
+        // 清理临时存档
+        fs::remove_file(&plain_path).ok();
+        fs::remove_file(&enc_path).ok();
+    }
 }
 
 /// 将值转换为浮点数（如果需要）
@@ -271,26 +520,22 @@ fn ensure_float_value(value: serde_json::Value) -> serde_json::Value {
     }
 }
 
-/// 加密并保存存档文件
-#[tauri::command]
-pub async fn encrypt_and_save(
-    data: IndexMap<String, serde_json::Value>,
-    filename: String,
-) -> Result<(), String> {
-    println!("\n╔════════════════════════════════════════════════════════╗");
-    println!("║         存档保存 - 数据类型修复                        ║");
-    println!("╚════════════════════════════════════════════════════════╝");
-
-    // 修复特定条目的值类型（整数 → 浮点数）
+/// 规范化存档数据（属性强制浮点）并序列化为紧凑 JSON
+///
+/// 返回 `(json, 被转换的条目数)`。加密与明文两种导出方式共用同一份文本，
+/// 保证两种格式内容一致。
+fn prepare_save_json(
+    data: &IndexMap<String, serde_json::Value>,
+) -> Result<(String, usize), String> {
     let mut fixed_data = data.clone();
     let mut fixed_count = 0;
 
+    // 修复特定条目的值类型（整数 → 浮点数）
     for (key, value) in fixed_data.iter_mut() {
         if should_force_float(key) {
             let original_value = value.clone();
             *value = ensure_float_value(value.clone());
 
-            // 记录转换日志
             if original_value != *value {
                 println!("  [类型转换] {} : {:?} → {:?}", key, original_value, value);
                 fixed_count += 1;
@@ -298,26 +543,67 @@ pub async fn encrypt_and_save(
         }
     }
 
-    println!("✓ 修复了 {} 个条目的值类型", fixed_count);
-
     // 序列化为 JSON 字符串（紧凑格式，无空格）
     // IndexMap 会自动保持插入顺序
-    let json_str = serde_json::to_string(&fixed_data)
-        .map_err(|e| format!("JSON 序列化失败: {}", e))?;
+    let json_str =
+        serde_json::to_string(&fixed_data).map_err(|e| format!("JSON 序列化失败: {}", e))?;
 
+    Ok((json_str, fixed_count))
+}
+
+/// 确保文件名以 .chr 结尾（导出的存档必须是 .chr）
+fn ensure_chr_extension(filename: &str) -> String {
+    let name = filename.trim();
+
+    if name.to_ascii_lowercase().ends_with(".chr") {
+        name.to_string()
+    } else if name.to_ascii_lowercase().ends_with(".json") {
+        format!("{}.chr", &name[..name.len() - ".json".len()])
+    } else {
+        format!("{}.chr", name)
+    }
+}
+
+/// 保存存档文件
+///
+/// `encrypt` 为 `true`（缺省）时写入 Base64 密文；为 `false` 时写入明文 JSON。
+/// 两种格式的文件后缀都是 `.chr`。
+#[tauri::command]
+pub async fn encrypt_and_save(
+    data: IndexMap<String, serde_json::Value>,
+    filename: String,
+    encrypt: Option<bool>,
+) -> Result<(), String> {
+    let encrypt = encrypt.unwrap_or(true);
+
+    println!("\n╔════════════════════════════════════════════════════════╗");
+    println!("║         存档保存 - 数据类型修复                        ║");
+    println!("╚════════════════════════════════════════════════════════╝");
+
+    let (json_str, fixed_count) = prepare_save_json(&data)?;
+    println!("✓ 修复了 {} 个条目的值类型", fixed_count);
     println!("✓ JSON 序列化完成，长度: {} bytes", json_str.len());
 
-    // 加密
-    let encrypted = crypto::encrypt_save(&json_str)?;
+    let content = if encrypt {
+        let ciphertext = crypto::encrypt_save(&json_str)?;
+        println!("✓ 加密完成，密文长度: {} bytes", ciphertext.len());
+        ciphertext
+    } else {
+        println!("✓ 未加密，按明文 JSON 保存");
+        json_str
+    };
 
-    println!("✓ 加密完成，密文长度: {} bytes", encrypted.len());
+    // 导出的文件后缀必须是 .chr
+    let filename = ensure_chr_extension(&filename);
 
-    // 写入文件
     let file_path = PathBuf::from("EncryptedFile").join(&filename);
-    fs::write(&file_path, encrypted)
-        .map_err(|e| format!("写入文件失败: {}", e))?;
+    fs::write(&file_path, content).map_err(|e| format!("写入文件失败: {}", e))?;
 
-    println!("✓ 成功保存到: {:?}", file_path);
+    println!(
+        "✓ 成功保存到: {:?}（{}）",
+        file_path,
+        if encrypt { "加密" } else { "明文" }
+    );
     println!("════════════════════════════════════════════════════════\n");
 
     Ok(())

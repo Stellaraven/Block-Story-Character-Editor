@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "restore": {
+    "e:\\item_dev\\bs_save_dumper\\BlockStory_Character-Editor\\Scripttools\\ItemDumper\\BlockStoryItemDumper.csproj": {}
+  },
+  "projects": {
+    "e:\\item_dev\\bs_save_dumper\\BlockStory_Character-Editor\\Scripttools\\ItemDumper\\BlockStoryItemDumper.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "e:\\item_dev\\bs_save_dumper\\BlockStory_Character-Editor\\Scripttools\\ItemDumper\\BlockStoryItemDumper.csproj",
+        "projectName": "BlockStoryItemDumper",
+        "projectPath": "e:\\item_dev\\bs_save_dumper\\BlockStory_Character-Editor\\Scripttools\\ItemDumper\\BlockStoryItemDumper.csproj",
+        "packagesPath": "C:\\Users\\86180\\.nuget\\packages\\",
+        "outputPath": "e:\\item_dev\\bs_save_dumper\\BlockStory_Character-Editor\\Scripttools\\ItemDumper\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "e:\\item_dev\\bs_save_dumper\\BlockStory_Character-Editor\\Scripttools\\ItemDumper\\NuGet.Config",
+          "C:\\Users\\86180\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "netstandard2.1"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {},
+          "https://nuget.bepinex.dev/v3/index.json": {}
+        },
+        "frameworks": {
+          "netstandard2.1": {
+            "targetAlias": "netstandard2.1",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.100"
+      },
+      "frameworks": {
+        "netstandard2.1": {
+          "targetAlias": "netstandard2.1",
+          "dependencies": {
+            "BepInEx.Core": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[5.4.21, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "NETStandard.Library": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.100\\RuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

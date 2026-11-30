@@ -8,6 +8,8 @@ export const useSaveEditorStore = defineStore('saveEditor', {
     // 存档列表
     saveList: [],
     currentSaveFile: null,
+    // 当前存档是否为加密存档（null = 尚未加载）
+    currentSaveEncrypted: null,
 
     // 解密后的存档数据
     decryptedData: null,
@@ -102,16 +104,21 @@ export const useSaveEditorStore = defineStore('saveEditor', {
       }
     },
 
-    // 解密存档
+    // 解密存档（自动识别加密 / 明文）
     async decryptSave(filename) {
       this.isLoading = true;
       try {
-        const data = await invoke('decrypt_save_file', { filename });
-        this.decryptedData = data;
-        this.currentSaveFile = filename;
-        this.parseGameModes(data);
+        // 后端返回 { filename, encrypted, data }
+        const result = await invoke('decrypt_save_file', { filename });
 
-        ElMessage.success(`存档 "${filename}" 加载成功`);
+        this.decryptedData = result.data;
+        this.currentSaveEncrypted = result.encrypted;
+        this.currentSaveFile = filename;
+        this.parseGameModes(result.data);
+
+        ElMessage.success(
+          `存档 "${filename}" 加载成功（${result.encrypted ? '加密存档' : '明文存档'}）`
+        );
       } catch (error) {
         ElMessage.error(`解密失败: ${error}`);
         console.error(error);
@@ -121,19 +128,31 @@ export const useSaveEditorStore = defineStore('saveEditor', {
     },
 
     // 保存修改
-    async saveSave() {
+    // encrypt = true 时写加密存档，false 时写明文 JSON；两种都是 .chr 文件
+    // 不传时沿用当前存档的格式
+    async saveSave({ encrypt = null } = {}) {
       if (!this.currentSaveFile) {
         ElMessage.warning('没有加载的存档');
         return;
       }
 
+      const shouldEncrypt = encrypt === null
+        ? (this.currentSaveEncrypted ?? true)
+        : encrypt;
+
       this.isLoading = true;
       try {
         await invoke('encrypt_and_save', {
           data: this.decryptedData,
-          filename: this.currentSaveFile
+          filename: this.currentSaveFile,
+          encrypt: shouldEncrypt
         });
-        ElMessage.success('保存成功');
+
+        this.currentSaveEncrypted = shouldEncrypt;
+        ElMessage.success(shouldEncrypt ? '保存成功（已加密）' : '保存成功（明文）');
+
+        // 刷新列表：更新修改时间与「加密 / 明文」标记
+        this.loadSaveList().catch(() => {});
       } catch (error) {
         ElMessage.error(`保存失败: ${error}`);
         console.error(error);

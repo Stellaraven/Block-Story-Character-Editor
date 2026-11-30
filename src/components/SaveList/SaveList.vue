@@ -44,7 +44,16 @@
           </div>
 
           <div class="save-info">
-            <div class="save-name">{{ save.filename }}</div>
+            <div class="save-name">
+              <span class="save-filename">{{ save.filename }}</span>
+              <el-tag
+                size="small"
+                effect="plain"
+                :type="save.encrypted ? 'success' : 'info'"
+              >
+                {{ save.encrypted ? '加密' : '明文' }}
+              </el-tag>
+            </div>
             <div class="save-time">{{ formatTime(save.last_modified) }}</div>
             <div class="save-size">{{ formatSize(save.file_size) }}</div>
           </div>
@@ -254,9 +263,16 @@ async function handleDrop(event) {
 }
 
 .save-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-weight: bold;
   color: #303133;
   margin-bottom: 4px;
+}
+
+.save-filename {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

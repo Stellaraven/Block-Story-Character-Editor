@@ -22,6 +22,14 @@
         重置每日任务
       </el-button>
 
+      <div class="save-mode" :class="{ disabled: !store.currentSaveFile }">
+        <el-switch
+          v-model="saveEncrypted"
+          :disabled="!store.currentSaveFile"
+        />
+        <span>{{ saveEncrypted ? '加密保存' : '明文保存' }}</span>
+      </div>
+
       <el-button
         type="success"
         :disabled="!store.currentSaveFile"
@@ -42,6 +50,13 @@
 
       <span v-if="store.currentSaveFile" class="current-file">
         当前存档: {{ store.currentSaveFile }}
+        <el-tag
+          size="small"
+          effect="dark"
+          :type="store.currentSaveEncrypted ? 'success' : 'warning'"
+        >
+          {{ store.currentSaveEncrypted ? '加密' : '明文' }}
+        </el-tag>
       </span>
     </div>
 
@@ -77,7 +92,7 @@
 </template>
 
 <script setup>
-import { onMounted } from 'vue';
+import { ref, watch, onMounted } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import { Loading } from '@element-plus/icons-vue';
 import { invoke } from '@tauri-apps/api/core';
@@ -90,6 +105,18 @@ import MiddleEditor from './components/MiddleEditor/MiddleEditor.vue';
 import InventoryDisplay from './components/InventoryDisplay/InventoryDisplay.vue';
 
 const store = useSaveEditorStore();
+
+// 保存时是否加密：加载存档后自动跟随该存档的格式，用户可手动切换
+const saveEncrypted = ref(true);
+
+watch(
+  () => store.currentSaveEncrypted,
+  (value) => {
+    if (typeof value === 'boolean') {
+      saveEncrypted.value = value;
+    }
+  }
+);
 
 onMounted(async () => {
   // 启动时加载存档列表
@@ -192,7 +219,7 @@ async function handleResetDaily() {
 
 // 保存修改
 async function handleSave() {
-  await store.saveSave();
+  await store.saveSave({ encrypt: saveEncrypted.value });
 }
 
 // 打开GitHub仓库
@@ -230,6 +257,25 @@ async function openGitHub() {
   color: white;
   font-weight: bold;
   margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.save-mode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.18);
+  color: white;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.save-mode.disabled {
+  opacity: 0.6;
 }
 
 .main-content {

@@ -1,0 +1,11 @@
+e:\item_dev\bs_save_dumper\BlockStory_Character-Editor\Scripttools\ItemDumper\obj\Release\netstandard2.1\BlockStoryItemDumper.csproj.AssemblyReference.cache
+e:\item_dev\bs_save_dumper\BlockStory_Character-Editor\Scripttools\ItemDumper\obj\Release\netstandard2.1\BlockStoryItemDumper.GeneratedMSBuildEditorConfig.editorconfig
+e:\item_dev\bs_save_dumper\BlockStory_Character-Editor\Scripttools\ItemDumper\obj\Release\netstandard2.1\BlockStoryItemDumper.AssemblyInfoInputs.cache
+e:\item_dev\bs_save_dumper\BlockStory_Character-Editor\Scripttools\ItemDumper\obj\Release\netstandard2.1\BlockStoryItemDumper.AssemblyInfo.cs
+e:\item_dev\bs_save_dumper\BlockStory_Character-Editor\Scripttools\ItemDumper\obj\Release\netstandard2.1\BlockStoryItemDumper.csproj.CoreCompileInputs.cache
+e:\item_dev\bs_save_dumper\BlockStory_Character-Editor\Scripttools\ItemDumper\obj\Release\netstandard2.1\BlockStoryItemDumper.sourcelink.json
+e:\item_dev\bs_save_dumper\BlockStory_Character-Editor\Scripttools\ItemDumper\bin\Release\netstandard2.1\BlockStoryItemDumper.deps.json
+e:\item_dev\bs_save_dumper\BlockStory_Character-Editor\Scripttools\ItemDumper\bin\Release\netstandard2.1\BlockStoryItemDumper.dll
+e:\item_dev\bs_save_dumper\BlockStory_Character-Editor\Scripttools\ItemDumper\bin\Release\netstandard2.1\BlockStoryItemDumper.pdb
+e:\item_dev\bs_save_dumper\BlockStory_Character-Editor\Scripttools\ItemDumper\obj\Release\netstandard2.1\BlockStoryItemDumper.dll
+e:\item_dev\bs_save_dumper\BlockStory_Character-Editor\Scripttools\ItemDumper\obj\Release\netstandard2.1\BlockStoryItemDumper.pdb
