@@ -1,7 +1,15 @@
 <template>
   <div
     class="inventory-slot"
-    :class="{ 'has-item': hasItem, 'disabled': disabled }"
+    :class="[
+      {
+        'has-item': hasItem,
+        'disabled': disabled,
+        'is-drag-active': isDragging
+      },
+      previewMode ? `preview-${previewMode}` : ''
+    ]"
+    :draggable="canDrag"
     @mouseenter="handleMouseEnter"
     @mouseleave="handleMouseLeave"
   >
@@ -11,6 +19,7 @@
       :src="itemIcon"
       class="item-icon"
       alt=""
+      draggable="false"
       @error="handleImageError"
     />
 
@@ -53,8 +62,9 @@
 </template>
 
 <script setup>
-import { ref, computed, reactive } from 'vue';
+import { ref, computed, reactive, watch } from 'vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
+import { useInventoryDrag } from '../../composables/useInventoryDrag';
 import { convertIconPath, getItemIconPath } from '../../utils/assetPath';
 import mobMapping from '../../assets/Items/antique_spawner_mob_mapping.json';
 
@@ -79,6 +89,16 @@ const props = defineProps({
     type: Boolean,
     default: false
   },
+  // 是否允许拖出该槽位（装备栏保持禁用）
+  draggable: {
+    type: Boolean,
+    default: false
+  },
+  // 拖拽预览状态: null | 'dragging-source' | 'swap-source' | 'swap-target' | 'replace-target' | 'delete-source'
+  previewMode: {
+    type: String,
+    default: null
+  },
   // 槽位标识符 (用于拖拽交换)
   slotKey: {
     type: String,
@@ -89,6 +109,7 @@ const props = defineProps({
 const emit = defineEmits(['update-count']);
 
 const store = useSaveEditorStore();
+const { isDragging } = useInventoryDrag();
 const showTooltip = ref(false);
 const imageError = ref(false);
 const tooltipPosition = reactive({
@@ -105,6 +126,35 @@ const countInputRef = ref(null);
 // 判断是否有物品
 const hasItem = computed(() => {
   return props.itemName && props.itemName.trim() !== '';
+});
+
+// 仅当槽位允许拖拽、存在物品且未处于编辑数量状态时才允许开始拖拽；
+// 拖拽进行中保持源槽位的 draggable 属性稳定，避免预览目标为空格时翻转属性
+const canDrag = computed(() => {
+  if (!props.draggable || props.disabled || isEditingCount.value) return false;
+  if (
+    props.previewMode === 'dragging-source' ||
+    props.previewMode === 'swap-source' ||
+    props.previewMode === 'delete-source'
+  ) {
+    return true;
+  }
+  return hasItem.value;
+});
+
+// 槽位物品变化（含交换预览切换）时重置图标加载错误状态
+watch(
+  () => props.itemName,
+  () => {
+    imageError.value = false;
+  }
+);
+
+// 拖拽期间自动隐藏 Tooltip，避免悬浮窗遮挡交换预览
+watch(isDragging, (active) => {
+  if (active) {
+    showTooltip.value = false;
+  }
 });
 
 // 从物品数据库查找物品信息
@@ -186,7 +236,7 @@ const shouldShowData = computed(() => {
 });
 
 function handleMouseEnter(event) {
-  if (hasItem.value) {
+  if (hasItem.value && !isDragging.value) {
     // 计算 tooltip 的绝对位置
     const rect = event.currentTarget.getBoundingClientRect();
     tooltipPosition.left = `${rect.left + rect.width / 2}px`;
@@ -310,6 +360,70 @@ function handleCountInput(event) {
   opacity: 0.5;
   cursor: not-allowed;
   pointer-events: none;
+}
+
+/* 拖拽进行中禁用数量文本的指针响应，避免悬停经过子节点时触发 dragleave 闪烁 */
+.inventory-slot.is-drag-active .item-count {
+  pointer-events: none;
+}
+
+/* 拖拽中但尚未悬停到目标格：原格子半透明提示 */
+.inventory-slot.preview-dragging-source {
+  opacity: 0.45;
+  outline: 2px dashed rgba(255, 255, 255, 0.7);
+  outline-offset: -3px;
+}
+
+/* 两格交换预览：原格子（展示目标格子的物品） */
+.inventory-slot.preview-swap-source {
+  outline: 3px dashed #ffd700;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 14px rgba(255, 215, 0, 0.4), 0 0 10px rgba(255, 215, 0, 0.5);
+  border-radius: 6px;
+}
+
+.inventory-slot.preview-swap-source .item-icon,
+.inventory-slot.preview-swap-source .item-count {
+  opacity: 0.85;
+}
+
+/* 两格交换预览：目标格子（展示被拖拽的物品） */
+.inventory-slot.preview-swap-target {
+  outline: 3px solid #2afc00;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 14px rgba(42, 252, 0, 0.35), 0 0 14px rgba(42, 252, 0, 0.65);
+  border-radius: 6px;
+  transform: scale(1.04);
+  z-index: 2;
+}
+
+.inventory-slot.preview-swap-target .item-icon,
+.inventory-slot.preview-swap-target .item-count {
+  opacity: 0.9;
+}
+
+/* 从中间栏拖入目录物品时的目标格替换预览 */
+.inventory-slot.preview-replace-target {
+  outline: 3px solid #409eff;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 14px rgba(64, 158, 255, 0.4), 0 0 14px rgba(64, 158, 255, 0.7);
+  border-radius: 6px;
+  transform: scale(1.04);
+  z-index: 2;
+}
+
+.inventory-slot.preview-replace-target .item-icon,
+.inventory-slot.preview-replace-target .item-count {
+  opacity: 0.88;
+}
+
+/* 拖入中间栏删除区时的源格子待删除提示 */
+.inventory-slot.preview-delete-source {
+  opacity: 0.45;
+  outline: 3px dashed #ff4d4f;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 16px rgba(255, 77, 79, 0.45);
+  border-radius: 6px;
 }
 
 .item-icon {

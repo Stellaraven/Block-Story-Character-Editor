@@ -51,8 +51,13 @@
       </el-tooltip>
     </div>
 
-    <!-- 中央编辑区域 -->
-    <div class="central-edit-area">
+    <!-- 中央编辑区域（支持拖入背包物品以删除，且不改变中间栏任何格子布局） -->
+    <div
+      class="central-edit-area"
+      @dragover="hoverDeleteZone"
+      @dragleave="leaveDeleteZone"
+      @drop="dropOnDeleteZone($event, store)"
+    >
       <!-- 物品查看器 -->
       <item-browser v-if="activeView === 'item-browser'" />
 
@@ -71,6 +76,11 @@
         :pet-name="activeTarget"
         :pet-display-name="getPetDisplayName(activeTarget)"
       />
+
+      <!-- 拖入删除视觉提示层（纯覆盖层，pointer-events: none，不引起任何布局偏移） -->
+      <div v-if="isHoveringDeleteZone" class="delete-drop-overlay">
+        <div class="delete-drop-badge">松开鼠标删除该物品</div>
+      </div>
     </div>
 
     <!-- 右侧切换按钮 -->
@@ -126,6 +136,7 @@
 <script setup>
 import { ref, computed } from 'vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
+import { useInventoryDrag } from '../../composables/useInventoryDrag';
 import { difficultyToSuffix } from '../../utils/difficulty';
 import { getUIAssetPath } from '../../utils/assetPath';
 import AchievementEditor from '../Achievements/AchievementEditor.vue';
@@ -135,6 +146,12 @@ import PlayerAttributeEditor from '../Attributes/PlayerAttributeEditor.vue';
 import PetAttributeEditor from '../Attributes/PetAttributeEditor.vue';
 
 const store = useSaveEditorStore();
+const {
+  isHoveringDeleteZone,
+  hoverDeleteZone,
+  leaveDeleteZone,
+  dropOnDeleteZone
+} = useInventoryDrag();
 const activeView = ref('item-browser'); // 默认显示物品查看器
 const activeTarget = ref(null); // null | 'player' | 宠物名称
 
@@ -258,6 +275,33 @@ function handleIconError(event) {
 .central-edit-area {
   flex: 1;
   overflow-y: auto;
+  position: relative;
+}
+
+/* 拖入中间栏删除时的覆盖层：不占位、不触发子元素位移 */
+.delete-drop-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  border: 3px dashed rgba(255, 77, 79, 0.9);
+  background: rgba(255, 77, 79, 0.14);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 24px;
+  box-sizing: border-box;
+}
+
+.delete-drop-badge {
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(220, 38, 38, 0.92);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
 }
 
 .view-content {

@@ -35,18 +35,7 @@ export const useSaveEditorStore = defineStore('saveEditor', {
     // UI 状态
     isLoading: false,
     activeRightPanel: 'inventory', // 'inventory' | 'equipment' | 'quickslot' | 'pet'
-    activePet: null, // 当前选中的宠物名称
-
-    // ✅ 全局拖拽状态
-    dragState: {
-      isDragging: false,
-      show: false,
-      left: '0px',
-      top: '0px',
-      sourceSlotKey: null,
-      itemName: null,
-      itemCount: 0
-    }
+    activePet: null // 当前选中的宠物名称
   }),
 
   getters: {

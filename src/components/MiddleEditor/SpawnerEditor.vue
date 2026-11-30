@@ -1,52 +1,49 @@
 <template>
   <div class="spawner-editor-container">
 
-    <!-- 上方：刷怪箱预览区 (2行3列) -->
+    <!-- 上方：刷怪箱预览区 (2行3列，静态网格不因拖动改变位置) -->
     <div class="spawner-preview-section">
       <div class="section-title">刷怪箱列表 (拖动到物品栏)</div>
-      <draggable
-        :list="displayedSpawners"
-        :group="{ name: 'items', pull: 'clone', put: false }"
-        :clone="cloneSpawner"
-        :sort="false"
-        item-key="name_en"
-        class="spawner-grid"
-      >
-        <template #item="{ element: spawner }">
-          <div
-            class="spawner-cell"
-            @mouseenter="showTooltip($event, spawner)"
-            @mouseleave="hideTooltip(spawner)"
-            @mousemove="updateTooltipPosition($event, spawner)"
-          >
-            <!-- 物品图标 -->
-            <div class="spawner-icon-wrapper">
-              <img
-                v-if="!spawner.imageError"
-                :src="getItemIcon(spawner)"
-                class="spawner-icon"
-                alt=""
-                @error="handleImageError(spawner)"
-              />
-              <div v-else class="item-placeholder">?</div>
-            </div>
-
-            <!-- Tooltip -->
-            <Teleport to="body">
-              <div
-                v-if="spawner.showTooltip"
-                class="spawner-tooltip"
-                :style="{ left: spawner.tooltipX + 'px', top: spawner.tooltipY + 'px' }"
-              >
-                <div class="tooltip-line">{{ formatSpawnerName(spawner.name_zh, currentMob.display_name_zh) }}</div>
-                <div class="tooltip-line">怪物类型：{{ currentMob.display_name_en }}</div>
-                <div class="tooltip-line">怪物ID：{{ currentMob.mob_id }}</div>
-                <div class="tooltip-hint">💡 拖动到物品栏添加刷怪箱</div>
-              </div>
-            </Teleport>
+      <div class="spawner-grid">
+        <div
+          v-for="spawner in spawnerBlocks"
+          :key="spawner.name_en"
+          class="spawner-cell"
+          draggable="true"
+          @dragstart="handleSpawnerDragStart($event, spawner)"
+          @dragend="endDrag"
+          @mouseenter="showTooltip($event, spawner)"
+          @mouseleave="hideTooltip(spawner)"
+          @mousemove="updateTooltipPosition($event, spawner)"
+        >
+          <!-- 物品图标 -->
+          <div class="spawner-icon-wrapper">
+            <img
+              v-if="!spawner.imageError"
+              :src="getItemIcon(spawner)"
+              class="spawner-icon"
+              alt=""
+              draggable="false"
+              @error="handleImageError(spawner)"
+            />
+            <div v-else class="item-placeholder">?</div>
           </div>
-        </template>
-      </draggable>
+
+          <!-- Tooltip -->
+          <Teleport to="body">
+            <div
+              v-if="spawner.showTooltip && !isDragging"
+              class="spawner-tooltip"
+              :style="{ left: spawner.tooltipX + 'px', top: spawner.tooltipY + 'px' }"
+            >
+              <div class="tooltip-line">{{ formatSpawnerName(spawner.name_zh, currentMob.display_name_zh) }}</div>
+              <div class="tooltip-line">怪物类型：{{ currentMob.display_name_en }}</div>
+              <div class="tooltip-line">怪物ID：{{ currentMob.mob_id }}</div>
+              <div class="tooltip-hint">💡 拖动到物品栏添加刷怪箱</div>
+            </div>
+          </Teleport>
+        </div>
+      </div>
     </div>
 
     <!-- 下方：怪物选择区 -->
@@ -97,10 +94,12 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue';
 import { Search } from '@element-plus/icons-vue';
-import draggable from 'vuedraggable';
+import { useInventoryDrag } from '../../composables/useInventoryDrag';
 import itemsDatabase from '../../assets/Items/items_database.json';
 import mobMapping from '../../assets/Items/antique_spawner_mob_mapping.json';
 import { convertIconPath } from '../../utils/assetPath';
+
+const { isDragging, startCatalogDrag, endDrag } = useInventoryDrag();
 
 // 可编辑的刷怪箱物品名称
 const spawnerNames = [
@@ -114,14 +113,6 @@ const spawnerNames = [
 
 // 刷怪箱方块数据
 const spawnerBlocks = ref([]);
-
-// 用于 draggable 显示的列表
-const displayedSpawners = computed({
-  get: () => spawnerBlocks.value,
-  set: () => {
-    // 不允许修改源数据（只允许克隆）
-  }
-});
 
 // 怪物列表
 const allMobs = ref([]);
@@ -231,17 +222,21 @@ const handleSearch = () => {
   // computed 会自动更新 filteredMobs
 };
 
-// 克隆刷怪箱数据（拖拽到物品栏时）
-const cloneSpawner = (original) => {
-  // 返回包含怪物 ID 的刷怪箱数据
-  return {
-    id: original.id,
-    name_en: original.name_en,
-    name_zh: original.name_zh,
-    databaseID: original.databaseID,
-    icon_path: original.icon_path,
-    data: currentMobId.value // 当前选中的怪物 ID
-  };
+// 拖出刷怪箱（携带当前选中的怪物 ID，不改变自身网格位置）
+const handleSpawnerDragStart = (event, spawner) => {
+  spawner.showTooltip = false;
+  startCatalogDrag(
+    event,
+    {
+      id: spawner.id,
+      name_en: spawner.name_en,
+      name_zh: spawner.name_zh,
+      databaseID: spawner.databaseID,
+      icon_path: spawner.icon_path,
+      data: currentMobId.value
+    },
+    '.spawner-icon'
+  );
 };
 
 // Tooltip 显示逻辑

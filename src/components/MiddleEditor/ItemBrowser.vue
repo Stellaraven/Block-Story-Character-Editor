@@ -16,39 +16,37 @@
       </el-input>
     </div>
 
-    <!-- 物品表格区域 -->
+    <!-- 物品表格区域（静态固定网格，拖动物品时绝不改变格子位置） -->
     <div class="items-grid-wrapper">
-      <draggable
-        v-model="displayedItems"
-        :group="{ name: 'items', pull: 'clone', put: ['inventory'] }"
-        :clone="cloneItem"
-        :sort="false"
-        item-key="id"
-        class="items-grid"
-        @change="handleDragChange"
-      >
-        <template #item="{ element }">
-          <div class="item-cell">
-            <!-- 物品图标 -->
-            <div class="item-icon-wrapper">
-              <img
-                v-if="!element.imageError"
-                :src="getItemIcon(element)"
-                class="item-icon"
-                alt=""
-                @error="handleImageError(element)"
-              />
-              <div v-else class="item-placeholder">?</div>
-            </div>
-
-            <!-- 物品名称 -->
-            <div class="item-names">
-              <div class="item-name-zh" :title="element.name_zh">{{ element.name_zh }}</div>
-              <div class="item-name-en" :title="element.name_en">{{ element.name_en }}</div>
-            </div>
+      <div class="items-grid">
+        <div
+          v-for="element in filteredItems"
+          :key="element.id"
+          class="item-cell"
+          draggable="true"
+          @dragstart="handleDragStart($event, element)"
+          @dragend="endDrag"
+        >
+          <!-- 物品图标 -->
+          <div class="item-icon-wrapper">
+            <img
+              v-if="!element.imageError"
+              :src="getItemIcon(element)"
+              class="item-icon"
+              alt=""
+              draggable="false"
+              @error="handleImageError(element)"
+            />
+            <div v-else class="item-placeholder">?</div>
           </div>
-        </template>
-      </draggable>
+
+          <!-- 物品名称 -->
+          <div class="item-names">
+            <div class="item-name-zh" :title="element.name_zh">{{ element.name_zh }}</div>
+            <div class="item-name-en" :title="element.name_en">{{ element.name_en }}</div>
+          </div>
+        </div>
+      </div>
 
       <!-- 空状态提示 -->
       <el-empty
@@ -61,11 +59,13 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, reactive } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import { Search } from '@element-plus/icons-vue';
-import draggable from 'vuedraggable';
+import { useInventoryDrag } from '../../composables/useInventoryDrag';
 import itemsDatabase from '../../assets/Items/items_database.json';
 import { convertIconPath } from '../../utils/assetPath';
+
+const { startCatalogDrag, endDrag } = useInventoryDrag();
 
 // 搜索关键词
 const searchQuery = ref('');
@@ -86,14 +86,6 @@ const filteredItems = computed(() => {
     const matchEn = item.name_en.toLowerCase().includes(query);
     return matchZh || matchEn;
   });
-});
-
-// 用于 draggable 显示的列表
-const displayedItems = computed({
-  get: () => filteredItems.value,
-  set: () => {
-    // 不允许修改源数据（只允许克隆）
-  }
 });
 
 // 加载物品数据库
@@ -138,29 +130,19 @@ function handleSearch() {
   // 搜索逻辑已经通过 computed 自动处理
 }
 
-// 克隆物品数据（拖拽到其他区域时）
-function cloneItem(original) {
-  return {
-    id: original.id,
-    name_en: original.name_en,
-    name_zh: original.name_zh,
-    databaseID: original.databaseID,
-    icon_path: original.icon_path
-  };
-}
-
-// 拖拽变化处理（处理物品删除）
-function handleDragChange(event) {
-  console.log('物品查看器拖拽事件:', event);
-
-  // 处理从物品栏拖入的物品（删除操作）
-  if (event.added) {
-    const { element } = event.added;
-    console.log(`🗑️ 删除物品: ${element.itemName || element.name_en}`);
-
-    // 物品已经从源列表中移除（由 vue-draggable 自动处理）
-    // 这里只需要记录日志即可
-  }
+// 从物品查看器拖出物品（仅复制数据，不改变自身网格位置）
+function handleDragStart(event, item) {
+  startCatalogDrag(
+    event,
+    {
+      id: item.id,
+      name_en: item.name_en,
+      name_zh: item.name_zh,
+      databaseID: item.databaseID,
+      icon_path: item.icon_path
+    },
+    '.item-icon'
+  );
 }
 </script>
 
