@@ -22,7 +22,11 @@
         重置每日任务
       </el-button>
 
-      <div class="save-mode" :class="{ disabled: !store.currentSaveFile }">
+      <div
+        v-if="ENCRYPTION_ENABLED"
+        class="save-mode"
+        :class="{ disabled: !store.currentSaveFile }"
+      >
         <el-switch
           v-model="saveEncrypted"
           :disabled="!store.currentSaveFile"
@@ -51,6 +55,7 @@
       <span v-if="store.currentSaveFile" class="current-file">
         当前存档: {{ store.currentSaveFile }}
         <el-tag
+          v-if="ENCRYPTION_ENABLED"
           size="small"
           effect="dark"
           :type="store.currentSaveEncrypted ? 'success' : 'warning'"
@@ -98,7 +103,7 @@ import { Loading } from '@element-plus/icons-vue';
 import { invoke } from '@tauri-apps/api/core';
 import { open } from '@tauri-apps/plugin-dialog';
 import { openUrl } from '@tauri-apps/plugin-opener';
-import { useSaveEditorStore } from './stores/saveEditor';
+import { useSaveEditorStore, ENCRYPTION_ENABLED } from './stores/saveEditor';
 import SaveList from './components/SaveList/SaveList.vue';
 import DifficultyTabs from './components/DifficultyTabs/DifficultyTabs.vue';
 import MiddleEditor from './components/MiddleEditor/MiddleEditor.vue';
@@ -106,13 +111,13 @@ import InventoryDisplay from './components/InventoryDisplay/InventoryDisplay.vue
 
 const store = useSaveEditorStore();
 
-// 保存时是否加密：加载存档后自动跟随该存档的格式，用户可手动切换
-const saveEncrypted = ref(true);
+// 保存时是否加密：加解密禁用期间恒为 false；重新启用后自动跟随存档格式
+const saveEncrypted = ref(ENCRYPTION_ENABLED);
 
 watch(
   () => store.currentSaveEncrypted,
   (value) => {
-    if (typeof value === 'boolean') {
+    if (ENCRYPTION_ENABLED && typeof value === 'boolean') {
       saveEncrypted.value = value;
     }
   }

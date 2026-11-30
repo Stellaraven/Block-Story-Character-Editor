@@ -2,6 +2,10 @@
 import { defineStore } from 'pinia';
 import { invoke } from '@tauri-apps/api/core';
 import { ElMessage } from 'element-plus';
+import itemsDatabaseJson from '../assets/Items/items_database.json';
+
+// 是否启用存档加解密相关功能（当前游戏已取消存档加密，暂时禁用；后续改为 true 即可恢复）
+export const ENCRYPTION_ENABLED = false;
 
 export const useSaveEditorStore = defineStore('saveEditor', {
   state: () => ({
@@ -81,10 +85,8 @@ export const useSaveEditorStore = defineStore('saveEditor', {
       if (this.itemDatabaseLoaded) return;
 
       try {
-        // 使用 Vite 的 import 动态导入 JSON 文件
-        // 这样 Vite 会在构建时正确处理资源路径
-        const databaseModule = await import('../assets/Items/items_database.json');
-        const data = databaseModule.default || databaseModule;
+        // 与 ItemBrowser.vue / SpawnerEditor.vue 保持一致的静态导入，避免 Vite 混合导入警告
+        const data = itemsDatabaseJson;
         this.itemDatabase = data.items || [];
         this.itemDatabaseLoaded = true;
         console.log(`物品数据库加载成功: ${this.itemDatabase.length} 个物品`);
@@ -104,7 +106,7 @@ export const useSaveEditorStore = defineStore('saveEditor', {
       }
     },
 
-    // 解密存档（自动识别加密 / 明文）
+    // 读取存档（加解密禁用期间仅读取明文 JSON；重新启用后自动识别加密/明文）
     async decryptSave(filename) {
       this.isLoading = true;
       try {
@@ -112,15 +114,17 @@ export const useSaveEditorStore = defineStore('saveEditor', {
         const result = await invoke('decrypt_save_file', { filename });
 
         this.decryptedData = result.data;
-        this.currentSaveEncrypted = result.encrypted;
+        this.currentSaveEncrypted = ENCRYPTION_ENABLED ? result.encrypted : false;
         this.currentSaveFile = filename;
         this.parseGameModes(result.data);
 
         ElMessage.success(
-          `存档 "${filename}" 加载成功（${result.encrypted ? '加密存档' : '明文存档'}）`
+          ENCRYPTION_ENABLED
+            ? `存档 "${filename}" 加载成功（${result.encrypted ? '加密存档' : '明文存档'}）`
+            : `存档 "${filename}" 加载成功`
         );
       } catch (error) {
-        ElMessage.error(`解密失败: ${error}`);
+        ElMessage.error(ENCRYPTION_ENABLED ? `解密失败: ${error}` : `加载失败: ${error}`);
         console.error(error);
       } finally {
         this.isLoading = false;
@@ -128,30 +132,34 @@ export const useSaveEditorStore = defineStore('saveEditor', {
     },
 
     // 保存修改
-    // encrypt = true 时写加密存档，false 时写明文 JSON；两种都是 .chr 文件
-    // 不传时沿用当前存档的格式
+    // ENCRYPTION_ENABLED = false 时强制明文保存；开启后按 encrypt 参数或当前格式决定
     async saveSave({ encrypt = null } = {}) {
       if (!this.currentSaveFile) {
         ElMessage.warning('没有加载的存档');
         return;
       }
 
-      const shouldEncrypt = encrypt === null
-        ? (this.currentSaveEncrypted ?? true)
-        : encrypt;
+      const shouldEncrypt = ENCRYPTION_ENABLED
+        ? (encrypt === null ? (this.currentSaveEncrypted ?? true) : encrypt)
+        : false;
 
       this.isLoading = true;
       try {
         await invoke('encrypt_and_save', {
           data: this.decryptedData,
           filename: this.currentSaveFile,
-          encrypt: shouldEncrypt
+          encrypt: shouldEncrypt,
+          keyOrder: Object.keys(this.decryptedData || {})
         });
 
         this.currentSaveEncrypted = shouldEncrypt;
-        ElMessage.success(shouldEncrypt ? '保存成功（已加密）' : '保存成功（明文）');
+        ElMessage.success(
+          ENCRYPTION_ENABLED
+            ? (shouldEncrypt ? '保存成功（已加密）' : '保存成功（明文）')
+            : '保存成功'
+        );
 
-        // 刷新列表：更新修改时间与「加密 / 明文」标记
+        // 刷新列表：更新修改时间
         this.loadSaveList().catch(() => {});
       } catch (error) {
         ElMessage.error(`保存失败: ${error}`);
@@ -273,7 +281,8 @@ export const useSaveEditorStore = defineStore('saveEditor', {
       try {
         const exportPath = await invoke('export_decrypted_json', {
           data: this.decryptedData,
-          filename: this.currentSaveFile
+          filename: this.currentSaveFile,
+          keyOrder: Object.keys(this.decryptedData || {})
         });
 
         ElMessage.success(`成功导出到: ${exportPath}`);

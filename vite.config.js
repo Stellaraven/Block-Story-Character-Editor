@@ -21,10 +21,11 @@ export default defineConfig(async () => ({
   // 1. prevent vite from obscuring rust errors
   clearScreen: false,
   // 2. tauri expects a fixed port, fail if that port is not available
+  // 显式绑定 127.0.0.1，避免 Windows + Node 17+ 下 Vite 仅监听 IPv6 (::1) 导致 Tauri 等待 devUrl 超时
   server: {
     port: 1420,
     strictPort: true,
-    host: host || false,
+    host: host || "127.0.0.1",
     hmr: host
       ? {
           protocol: "ws",

@@ -47,6 +47,7 @@
             <div class="save-name">
               <span class="save-filename">{{ save.filename }}</span>
               <el-tag
+                v-if="ENCRYPTION_ENABLED"
                 size="small"
                 effect="plain"
                 :type="save.encrypted ? 'success' : 'info'"
@@ -73,7 +74,7 @@ import { ref } from 'vue';
 import { Document, Upload } from '@element-plus/icons-vue';
 import { ElMessage } from 'element-plus';
 import { invoke } from '@tauri-apps/api/core';
-import { useSaveEditorStore } from '../../stores/saveEditor';
+import { useSaveEditorStore, ENCRYPTION_ENABLED } from '../../stores/saveEditor';
 
 const store = useSaveEditorStore();
 const isDragging = ref(false);

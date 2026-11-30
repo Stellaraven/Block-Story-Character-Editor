@@ -8,6 +8,10 @@ use indexmap::IndexMap;
 
 use crate::crypto;
 
+/// 是否启用存档 AES-256-CBC 加解密功能
+/// 当前游戏版本已取消角色存档加密，暂时禁用；后续若游戏恢复加密，改为 `true` 即可重新启用。
+pub(crate) const ENCRYPTION_ENABLED: bool = false;
+
 /// 存档文件信息
 #[derive(Debug, Serialize, Deserialize)]
 pub struct SaveFileInfo {
@@ -64,10 +68,14 @@ pub async fn scan_encrypted_folder() -> Result<Vec<SaveFileInfo>, String> {
                 .unwrap_or_default()
                 .as_secs();
 
-            // 通过内容判断格式（读取失败时按加密处理，保持旧行为）
-            let encrypted = fs::read_to_string(&path)
-                .map(|content| !looks_like_plain_save(&content))
-                .unwrap_or(true);
+            // 加解密禁用期间跳过密文检测，直接标记为明文，避免扫描时全量读取文件
+            let encrypted = if ENCRYPTION_ENABLED {
+                fs::read_to_string(&path)
+                    .map(|content| !looks_like_plain_save(&content))
+                    .unwrap_or(true)
+            } else {
+                false
+            };
 
             save_files.push(SaveFileInfo {
                 filename: path
@@ -140,7 +148,14 @@ pub(crate) fn decode_save_text(
         return Ok((data, false));
     }
 
-    // 加密存档
+    // 加密存档（受 ENCRYPTION_ENABLED 开关控制）
+    if !ENCRYPTION_ENABLED {
+        return Err(
+            "当前已暂时禁用存档解密功能，仅支持读取明文 JSON 格式的 .chr 存档（检测到非明文内容）"
+                .to_string(),
+        );
+    }
+
     let plaintext = crypto::decrypt_save(body)
         .map_err(|e| format!("既不是明文 JSON，也无法按加密存档解密: {}", e))?;
     let data = parse_save_json(&plaintext)?;
@@ -334,10 +349,19 @@ mod tests {
 
         assert!(!looks_like_plain_save(&ciphertext));
 
-        let (data, encrypted) = decode_save_text(&ciphertext).unwrap();
-        assert!(encrypted, "加密存档应被识别为加密");
-        assert_eq!(data["Current Level"].as_i64(), Some(120));
-        assert_eq!(data["Inventory_name_4_survival"].as_str(), Some("Iron Ore"));
+        if ENCRYPTION_ENABLED {
+            let (data, encrypted) = decode_save_text(&ciphertext).unwrap();
+            assert!(encrypted, "加密存档应被识别为加密");
+            assert_eq!(data["Current Level"].as_i64(), Some(120));
+            assert_eq!(data["Inventory_name_4_survival"].as_str(), Some("Iron Ore"));
+        } else {
+            let err = decode_save_text(&ciphertext).unwrap_err();
+            assert!(
+                err.contains("禁用"),
+                "禁用加解密期间应明确拒绝密文，实际错误: {}",
+                err
+            );
+        }
     }
 
     #[test]
@@ -395,6 +419,11 @@ mod tests {
 
     #[test]
     fn test_real_encrypted_sample_is_detected() {
+        if !ENCRYPTION_ENABLED {
+            // 加解密禁用期间跳过加密样本读取测试
+            return;
+        }
+
         // 用仓库里的真实加密存档做只读校验（目录/文件不存在时跳过）
         let mut sample = None;
         if let Ok(entries) = fs::read_dir("EncryptedFile") {
@@ -418,7 +447,7 @@ mod tests {
 
     #[test]
     fn test_end_to_end_plain_and_encrypted_save_files() {
-        // 走真实的文件读写路径：明文 / 加密各存一次，再读回来
+        // 走真实的文件读写路径：验证保存行为与 ENCRYPTION_ENABLED 开关一致
         let dir = PathBuf::from("EncryptedFile");
         if fs::create_dir_all(&dir).is_err() {
             return;
@@ -445,6 +474,7 @@ mod tests {
             data.clone(),
             plain_name.to_string(),
             Some(false),
+            None,
         ))
         .unwrap();
 
@@ -463,37 +493,95 @@ mod tests {
             Some(64)
         );
 
-        // --- 加密保存 ---
+        // --- 传入 Some(true) 保存 ---
         tauri::async_runtime::block_on(encrypt_and_save(
             data.clone(),
             enc_name.to_string(),
             Some(true),
+            None,
         ))
         .unwrap();
 
         let enc_raw = fs::read_to_string(&enc_path).unwrap();
-        assert!(
-            !enc_raw.starts_with('{'),
-            "加密存档不应是明文 JSON"
-        );
-        assert!(
-            enc_raw
-                .chars()
-                .all(|c| c.is_ascii_alphanumeric() || "+/=\r\n".contains(c)),
-            "加密存档应为 Base64 文本"
-        );
+        if ENCRYPTION_ENABLED {
+            assert!(!enc_raw.starts_with('{'), "加密存档不应是明文 JSON");
+            assert!(
+                enc_raw
+                    .chars()
+                    .all(|c| c.is_ascii_alphanumeric() || "+/=\r\n".contains(c)),
+                "加密存档应为 Base64 文本"
+            );
 
-        let enc_loaded =
-            tauri::async_runtime::block_on(decrypt_save_file(enc_name.to_string())).unwrap();
-        assert!(enc_loaded.encrypted);
-        assert_eq!(
-            enc_loaded.data["Inventory_name_4_survival"].as_str(),
-            Some("Iron Ore")
-        );
+            let enc_loaded =
+                tauri::async_runtime::block_on(decrypt_save_file(enc_name.to_string())).unwrap();
+            assert!(enc_loaded.encrypted);
+            assert_eq!(
+                enc_loaded.data["Inventory_name_4_survival"].as_str(),
+                Some("Iron Ore")
+            );
+        } else {
+            assert!(
+                enc_raw.starts_with('{'),
+                "加解密禁用期间，即使传入 encrypt=true 也必须按明文 JSON 保存"
+            );
+        }
 
         // 清理临时存档
         fs::remove_file(&plain_path).ok();
         fs::remove_file(&enc_path).ok();
+    }
+
+    #[test]
+    fn test_native_save_order_is_never_reordered() {
+        // 验证即使前端传入的 data 已被 BTreeMap 按字典序打乱，保存后仍严格维持原文件条目顺序
+        let dir = PathBuf::from("EncryptedFile");
+        if fs::create_dir_all(&dir).is_err() {
+            return;
+        }
+
+        let name = "__e2e_native_order_test.chr";
+        let path = dir.join(name);
+
+        // 故意构造非字典序的原生存档
+        let native_json = "{\n\"Z_LastFirst\":1,\n\"A_Middle\":2,\n\"M_Tail\":3\n}";
+        fs::write(&path, native_json).unwrap();
+
+        // 模拟经 Tauri IPC BTreeMap 字典序打乱后的输入，并修改值、新增 2 个键
+        let mut scrambled = IndexMap::new();
+        scrambled.insert("A_Middle".to_string(), serde_json::json!(20));
+        scrambled.insert("B_NewSecond".to_string(), serde_json::json!(99));
+        scrambled.insert("M_Tail".to_string(), serde_json::json!(3));
+        scrambled.insert("Z_LastFirst".to_string(), serde_json::json!(1));
+        scrambled.insert("Z_NewFirst".to_string(), serde_json::json!(88));
+
+        let client_order = vec![
+            "Z_LastFirst".to_string(),
+            "A_Middle".to_string(),
+            "M_Tail".to_string(),
+            "Z_NewFirst".to_string(),
+            "B_NewSecond".to_string(),
+        ];
+
+        tauri::async_runtime::block_on(encrypt_and_save(
+            scrambled,
+            name.to_string(),
+            Some(false),
+            Some(client_order),
+        ))
+        .unwrap();
+
+        let saved_raw = fs::read_to_string(&path).unwrap();
+        let (reloaded, _) = decode_save_text(&saved_raw).unwrap();
+        let keys: Vec<&str> = reloaded.keys().map(|s| s.as_str()).collect();
+
+        assert_eq!(
+            keys,
+            vec!["Z_LastFirst", "A_Middle", "M_Tail", "Z_NewFirst", "B_NewSecond"],
+            "已有条目必须严格保持原文件顺序，新增条目按前端顺序追加在末尾"
+        );
+        assert_eq!(reloaded["A_Middle"].as_i64(), Some(20));
+
+        fs::remove_file(&path).ok();
     }
 }
 
@@ -564,23 +652,81 @@ fn ensure_chr_extension(filename: &str) -> String {
     }
 }
 
+/// 从原存档文件恢复原生条目顺序，避免 Tauri IPC 的 `serde_json::Value`（默认 BTreeMap）
+/// 将存档条目按字典序重排。
+///
+/// 排序优先级（绝不按字典序重排）：
+/// 1. 磁盘上原存档文件的原生键序（所有已存在条目严格留在原位置）；
+/// 2. 前端传入的 `key_order`（JSON 数组不会被 BTreeMap 排序，用于保持新增键的顺序）；
+/// 3. `data` 中剩余键按当前顺序兜底追加。
+fn restore_native_key_order(
+    data: IndexMap<String, serde_json::Value>,
+    original_file_path: Option<&Path>,
+    client_key_order: Option<&[String]>,
+) -> IndexMap<String, serde_json::Value> {
+    let mut remaining = data;
+    let mut ordered = IndexMap::with_capacity(remaining.len());
+
+    // 1. 严格按磁盘上原存档文件的原生条目顺序还原已有键
+    if let Some(path) = original_file_path {
+        if let Ok(raw) = fs::read_to_string(path) {
+            if let Ok((native_map, _)) = decode_save_text(&raw) {
+                for native_key in native_map.keys() {
+                    if let Some((k, v)) = remaining.shift_remove_entry(native_key) {
+                        ordered.insert(k, v);
+                    }
+                }
+            }
+        }
+    }
+
+    // 2. 新增键按前端传入的原始顺序追加在末尾
+    if let Some(order) = client_key_order {
+        for key in order {
+            if let Some((k, v)) = remaining.shift_remove_entry(key) {
+                ordered.insert(k, v);
+            }
+        }
+    }
+
+    // 3. 兜底追加剩余键
+    for (k, v) in remaining {
+        ordered.insert(k, v);
+    }
+
+    ordered
+}
+
 /// 保存存档文件
 ///
-/// `encrypt` 为 `true`（缺省）时写入 Base64 密文；为 `false` 时写入明文 JSON。
+/// 当 `ENCRYPTION_ENABLED` 为 `false` 时，忽略 `encrypt` 参数并始终写入明文 JSON；
+/// 当重新启用加密后，`encrypt` 为 `true`（缺省）时写入 Base64 密文，为 `false` 时写入明文 JSON。
 /// 两种格式的文件后缀都是 `.chr`。
 #[tauri::command]
 pub async fn encrypt_and_save(
     data: IndexMap<String, serde_json::Value>,
     filename: String,
     encrypt: Option<bool>,
+    key_order: Option<Vec<String>>,
 ) -> Result<(), String> {
-    let encrypt = encrypt.unwrap_or(true);
+    let encrypt = if ENCRYPTION_ENABLED {
+        encrypt.unwrap_or(true)
+    } else {
+        false
+    };
+
+    // 导出的文件后缀必须是 .chr
+    let filename = ensure_chr_extension(&filename);
+    let file_path = PathBuf::from("EncryptedFile").join(&filename);
+
+    // 禁用条目重排：按原存档文件的原生顺序还原条目位置
+    let ordered_data = restore_native_key_order(data, Some(&file_path), key_order.as_deref());
 
     println!("\n╔════════════════════════════════════════════════════════╗");
     println!("║         存档保存 - 数据类型修复                        ║");
     println!("╚════════════════════════════════════════════════════════╝");
 
-    let (json_str, fixed_count) = prepare_save_json(&data)?;
+    let (json_str, fixed_count) = prepare_save_json(&ordered_data)?;
     println!("✓ 修复了 {} 个条目的值类型", fixed_count);
     println!("✓ JSON 序列化完成，长度: {} bytes", json_str.len());
 
@@ -593,10 +739,6 @@ pub async fn encrypt_and_save(
         json_str
     };
 
-    // 导出的文件后缀必须是 .chr
-    let filename = ensure_chr_extension(&filename);
-
-    let file_path = PathBuf::from("EncryptedFile").join(&filename);
     fs::write(&file_path, content).map_err(|e| format!("写入文件失败: {}", e))?;
 
     println!(
@@ -795,17 +937,22 @@ pub struct Achievement {
     pub is_completed: bool,    // 是否已完成（禁止编辑）
 }
 
-/// 导出解密后的JSON到DecryptedFile目录
-/// 保持原始顺序，每个条目一行，冒号后无空格，行首无缩进
+/// 导出存档 JSON 到 DecryptedFile 目录
+/// 保持原生存档条目顺序（禁止重排），每个条目一行，冒号后无空格，行首无缩进
 #[tauri::command]
 pub async fn export_decrypted_json(
     data: IndexMap<String, serde_json::Value>,
     filename: String,
+    key_order: Option<Vec<String>>,
 ) -> Result<String, String> {
     println!("\n╔════════════════════════════════════════════════════════╗");
-    println!("║         导出解密 JSON - 数据类型修复                   ║");
+    println!("║         导出存档 JSON - 数据类型修复                   ║");
     println!("╚════════════════════════════════════════════════════════╝");
     println!("导出文件: {}", filename);
+
+    // 锚定原 .chr 文件的原生条目顺序，避免经 Tauri IPC 后被字典序重排
+    let source_chr_path = PathBuf::from("EncryptedFile").join(ensure_chr_extension(&filename));
+    let ordered_data = restore_native_key_order(data, Some(&source_chr_path), key_order.as_deref());
 
     // 目标路径（替换扩展名为.json）
     let output_filename = if filename.ends_with(".chr") {
@@ -825,7 +972,7 @@ pub async fn export_decrypted_json(
     let target_path = target_folder.join(&output_filename);
 
     // 修复特定条目的值类型（整数 → 浮点数）
-    let mut fixed_data = data.clone();
+    let mut fixed_data = ordered_data;
     let mut fixed_count = 0;
 
     for (key, value) in fixed_data.iter_mut() {

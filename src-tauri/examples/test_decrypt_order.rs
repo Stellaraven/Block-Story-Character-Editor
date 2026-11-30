@@ -1,7 +1,5 @@
 // 临时测试程序：解密存档并输出前10个键
 use std::fs;
-use indexmap::IndexMap;
-use serde_json;
 
 fn main() {
     // 读取和解密 test_for_item.chr
