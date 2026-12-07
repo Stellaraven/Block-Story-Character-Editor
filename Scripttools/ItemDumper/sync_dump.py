@@ -24,6 +24,7 @@ from pathlib import Path
 DEFAULT_DUMP_DIR = Path(r"E:\SteamLibrary\steamapps\common\BlockStory\BepInEx\BlockStoryDump")
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 TARGET_ITEMS_DIR = PROJECT_ROOT / "src" / "assets" / "Items"
+TARGET_TAURI_DB_DIR = PROJECT_ROOT / "src-tauri" / "database"
 ICON_FOLDERS = ("split_icons", "split_blocks", "split_blocks_transparent")
 
 
@@ -166,13 +167,63 @@ def diff_mobs(old_mobs: dict, new_mobs: dict) -> None:
         print(f"      [{old_m['mob_id']}] {old_m['mob_type']} -> {new_m['mob_type']}")
 
 
-def apply_sync(dump_dir: Path, new_db: dict, new_mobs: dict | None) -> None:
+def preserve_old_achievement_translations(new_ach: dict, old_ach: dict) -> int:
+    old_cn_by_title = {}
+    for entry in old_ach.get("achievements", []):
+        title = entry.get("title", "")
+        title_cn = entry.get("title_cn", "")
+        if title and title_cn and title_cn != title:
+            old_cn_by_title[title] = title_cn
+
+    restored = 0
+    for entry in new_ach.get("achievements", []):
+        title = entry.get("title", "")
+        title_cn = entry.get("title_cn", "")
+        if (not title_cn or title_cn == title) and title in old_cn_by_title:
+            entry["title_cn"] = old_cn_by_title[title]
+            restored += 1
+    return restored
+
+
+def diff_achievements(old_ach: dict, new_ach: dict) -> None:
+    old_by_title = {a["title"]: a for a in old_ach.get("achievements", [])}
+    new_by_title = {a["title"]: a for a in new_ach.get("achievements", [])}
+
+    added = [a for t, a in new_by_title.items() if t not in old_by_title]
+    removed = [a for t, a in old_by_title.items() if t not in new_by_title]
+
+    print("=" * 60)
+    print(f"成就表对比: 旧版 {len(old_by_title)} 项 -> 新版 {len(new_by_title)} 项")
+    print(f"  + 新增成就: {len(added)} 项")
+    for a in added[:30]:
+        print(f"      [{a['id']}] {a['title']} ({a.get('title_cn', '')})")
+    if len(added) > 30:
+        print(f"      ... 其余 {len(added) - 30} 项省略")
+
+    print(f"  - 消失成就: {len(removed)} 项")
+    for a in removed[:20]:
+        print(f"      [{a['id']}] {a['title']} ({a.get('title_cn', '')})")
+    if len(removed) > 20:
+        print(f"      ... 其余 {len(removed) - 20} 项省略")
+
+
+def apply_sync(
+    dump_dir: Path,
+    new_db: dict,
+    new_mobs: dict | None,
+    new_achievements: dict | None,
+) -> None:
     save_json(TARGET_ITEMS_DIR / "items_database.json", new_db)
     print(f"\n[已写入] {TARGET_ITEMS_DIR / 'items_database.json'}")
 
     if new_mobs is not None:
         save_json(TARGET_ITEMS_DIR / "antique_spawner_mob_mapping.json", new_mobs)
         print(f"[已写入] {TARGET_ITEMS_DIR / 'antique_spawner_mob_mapping.json'}")
+
+    if new_achievements is not None:
+        TARGET_TAURI_DB_DIR.mkdir(parents=True, exist_ok=True)
+        save_json(TARGET_TAURI_DB_DIR / "achievements_database.json", new_achievements)
+        print(f"[已写入] {TARGET_TAURI_DB_DIR / 'achievements_database.json'}")
 
     copied_total = 0
     for folder in ICON_FOLDERS:
@@ -192,9 +243,9 @@ def apply_sync(dump_dir: Path, new_db: dict, new_mobs: dict | None) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="对比并同步 Block Story 运行时导出的物品与怪物数据")
+    parser = argparse.ArgumentParser(description="对比并同步 Block Story 运行时导出的物品、怪物与成就数据")
     parser.add_argument("--dump-dir", type=Path, default=DEFAULT_DUMP_DIR, help="BepInEx Dump 输出目录")
-    parser.add_argument("--apply", action="store_true", help="将新版数据与图标写入 src/assets/Items/")
+    parser.add_argument("--apply", action="store_true", help="将新版数据与图标写入项目目录")
     parser.add_argument(
         "--no-preserve-old-zh",
         action="store_true",
@@ -231,8 +282,23 @@ def main() -> None:
                 print(f"[翻译补全] 已沿用旧版 {restored_mobs} 条中文怪物译名")
         diff_mobs(old_mobs, new_mobs)
 
+    dump_ach_path = args.dump_dir / "achievements_database.json"
+    new_achievements = None
+    if dump_ach_path.exists():
+        old_ach_path = TARGET_TAURI_DB_DIR / "achievements_database.json"
+        new_achievements = load_json(dump_ach_path)
+        if old_ach_path.exists():
+            old_ach = load_json(old_ach_path)
+            if not args.no_preserve_old_zh:
+                restored_ach = preserve_old_achievement_translations(new_achievements, old_ach)
+                if restored_ach:
+                    print(f"[翻译补全] 已沿用旧版 {restored_ach} 条中文成就译名")
+            diff_achievements(old_ach, new_achievements)
+        else:
+            print(f"[成就表] 将新建 {old_ach_path}（共 {len(new_achievements.get('achievements', []))} 项）")
+
     if args.apply:
-        apply_sync(args.dump_dir, new_db, new_mobs)
+        apply_sync(args.dump_dir, new_db, new_mobs, new_achievements)
     else:
         print("\n当前为预览模式，未修改任何项目文件。确认无误后请加 --apply 参数执行同步。")
 

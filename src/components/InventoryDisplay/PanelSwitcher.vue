@@ -83,9 +83,10 @@
 </template>
 
 <script setup>
-import { computed } from 'vue';
+import { computed, watch } from 'vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
 import { getUIAssetPath } from '../../utils/assetPath';
+import { PET_NAMES, getPetDisplayName, isPetUnlocked as checkPetUnlocked } from '../../utils/pets';
 
 const store = useSaveEditorStore();
 
@@ -95,50 +96,30 @@ const activePanel = computed(() => store.activeRightPanel);
 // 当前激活的宠物
 const activePet = computed(() => store.activePet);
 
-// 宠物列表(15只)
-const PET_NAMES = [
-  'Drako', 'Arachy', 'Gontar', 'Slinki', 'Perseus',
-  'Mech', 'Snowman', 'BabyAshkore', 'RainbowBasilisk',
-  'Mati', 'Onyx', 'Daithir', 'Vairmut', 'Xordaraxus', 'Eldriar'
-];
-
-// 宠物显示名称映射(可以后续改为从本地化文件读取)
-const PET_DISPLAY_NAMES = {
-  'Drako': '小黑龙',
-  'Arachy': '蜘蛛',
-  'Gontar': '外星狗',
-  'Slinki': '狗',
-  'Perseus': '猫',
-  'Mech': '机甲',
-  'Snowman': '雪人',
-  'BabyAshkore': '电龙',
-  'RainbowBasilisk': '彩虹蛇怪',
-  'Mati': '马蒂',
-  'Onyx': '不死鸟',
-  'Daithir': '冰龙',
-  'Vairmut': '火龙',
-  'Xordaraxus': '龙主的座龙',
-  'Eldriar': '陨石龙'
-};
-
 // 宠物列表(包含解锁状态)
 const petList = computed(() => {
+  const suffix = store.currentSuffix;
   return PET_NAMES.map(name => ({
     name,
-    displayName: PET_DISPLAY_NAMES[name] || name,
-    unlocked: isPetUnlocked(name)
+    displayName: getPetDisplayName(name),
+    unlocked: checkPetUnlocked(store.decryptedData, name, suffix)
   }));
 });
 
-// 检测宠物是否解锁
-function isPetUnlocked(petName) {
-  if (!store.decryptedData) return false;
-
-  const suffix = store.currentSuffix;
-  const inventoryKey = `${petName}_name_0${suffix}`;
-
-  return store.decryptedData.hasOwnProperty(inventoryKey);
-}
+// 切换难度或重新加载存档时，若当前宠物在该难度下未解锁，自动切回人物物品栏
+watch(
+  [() => store.activeMode, () => store.decryptedData],
+  () => {
+    if (
+      store.activeRightPanel === 'pet' &&
+      store.activePet &&
+      !checkPetUnlocked(store.decryptedData, store.activePet, store.currentSuffix)
+    ) {
+      store.activeRightPanel = 'inventory';
+      store.activePet = null;
+    }
+  }
+);
 
 // 切换面板
 function switchPanel(panel) {

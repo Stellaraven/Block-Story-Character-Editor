@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text;
+using System.Xml.Serialization;
 using BepInEx;
 using Blocksters.Terrain.chunk;
 using com.mindblocks.i18n;
@@ -16,7 +18,7 @@ namespace BlockStoryItemDumper
     {
         public const string PluginGuid = "com.blockstory.itemdumper";
         public const string PluginName = "BlockStory Item Dumper";
-        public const string PluginVersion = "1.0.0";
+        public const string PluginVersion = "1.1.0";
 
         private bool _showUi = true;
         private bool _isDumping = false;
@@ -71,7 +73,7 @@ namespace BlockStoryItemDumper
             GUILayout.Label(_statusMessage);
 
             GUI.enabled = !_isDumping;
-            if (GUILayout.Button(_isDumping ? "正在导出..." : "立即导出物品表 + 图标 + 怪物表 (F9)", GUILayout.Height(30)))
+            if (GUILayout.Button(_isDumping ? "正在导出..." : "立即导出物品表 + 图标 + 怪物表 + 成就表 (F9)", GUILayout.Height(30)))
             {
                 ExecuteDump();
             }
@@ -123,10 +125,13 @@ namespace BlockStoryItemDumper
                 // 2. 导出刷怪箱怪物映射表
                 int mobCount = DumpMobMapping(databases, zhSheets, enSheets, report);
 
+                // 3. 导出成就数据表
+                int achievementCount = DumpAchievements(zhSheets, enSheets, report);
+
                 string reportPath = Path.Combine(DumpRootDir, "dump_report.txt");
                 File.WriteAllText(reportPath, report.ToString(), new UTF8Encoding(false));
 
-                _statusMessage = $"导出成功！物品 {itemCount} 项，怪物 {mobCount} 项 -> {DumpRootDir}";
+                _statusMessage = $"导出成功！物品 {itemCount} 项，怪物 {mobCount} 项，成就 {achievementCount} 项 -> {DumpRootDir}";
                 Logger.LogInfo(_statusMessage);
             }
             catch (Exception ex)
@@ -187,7 +192,8 @@ namespace BlockStoryItemDumper
                 BaseTranslation.createSheets(lang, ref sheets);
                 int itemNamesCount = sheets.TryGetValue(SheetTitle.ItemNames, out var itemNames) ? itemNames.Count : 0;
                 int mobsCount = sheets.TryGetValue(SheetTitle.Mobs, out var mobs) ? mobs.Count : 0;
-                report.AppendLine($"加载语言表 {lang}: ItemNames={itemNamesCount} 条, Mobs={mobsCount} 条");
+                int achievementsCount = sheets.TryGetValue(SheetTitle.Achievements, out var achs) ? achs.Count : 0;
+                report.AppendLine($"加载语言表 {lang}: ItemNames={itemNamesCount} 条, Mobs={mobsCount} 条, Achievements={achievementsCount} 条");
             }
             catch (Exception ex)
             {
@@ -436,6 +442,472 @@ namespace BlockStoryItemDumper
             return mappings.Count;
         }
 
+        private int DumpAchievements(
+            Dictionary<SheetTitle, Dictionary<string, string>> zhSheets,
+            Dictionary<SheetTitle, Dictionary<string, string>> enSheets,
+            StringBuilder report)
+        {
+            zhSheets.TryGetValue(SheetTitle.Achievements, out var zhAchievements);
+            enSheets.TryGetValue(SheetTitle.Achievements, out var enAchievements);
+
+            var byCategory = CollectAchievementXmls(report);
+            if (byCategory.Count == 0)
+            {
+                report.AppendLine("成就表导出汇总: 未找到任何成就定义（若当前在创造模式，请进入生存/故事/硬核模式后再按 F9 导出）");
+                return 0;
+            }
+
+            var records = new List<AchievementRecord>();
+            var categoriesMeta = new Dictionary<string, AchievementCategoryMeta>();
+            int hiddenCount = 0;
+            int questLockedCount = 0;
+
+            foreach (var kv in byCategory.OrderBy(p => (int)p.Key))
+            {
+                Achievement.Category category = kv.Key;
+                string categoryName = ResolveAchievementCategoryName(category);
+                int categoryId = (int)category;
+                var xmlList = kv.Value;
+
+                categoriesMeta[categoryId.ToString()] = new AchievementCategoryMeta
+                {
+                    name = categoryName,
+                    count = xmlList.Count
+                };
+
+                for (int i = 0; i < xmlList.Count; i++)
+                {
+                    var xml = xmlList[i];
+                    if (xml == null || string.IsNullOrEmpty(xml.title))
+                    {
+                        continue;
+                    }
+
+                    string completeQuest = string.IsNullOrEmpty(xml.completeQuest) ? null : xml.completeQuest;
+                    string npc = string.IsNullOrEmpty(xml.npc) ? null : xml.npc;
+
+                    if (xml.hidden)
+                    {
+                        hiddenCount++;
+                    }
+                    if (!string.IsNullOrEmpty(completeQuest))
+                    {
+                        questLockedCount++;
+                    }
+
+                    string titleCn = ResolveTranslation(xml.title, zhAchievements, enAchievements);
+
+                    records.Add(new AchievementRecord
+                    {
+                        id = $"{categoryName}_{(i + 1):D3}",
+                        title = xml.title,
+                        title_cn = titleCn,
+                        category = categoryName,
+                        category_id = categoryId,
+                        hidden = xml.hidden,
+                        complete_quest = completeQuest,
+                        npc = npc,
+                        requirement = BuildAchievementRequirement(xml.option),
+                        rewards = BuildAchievementRewards(xml.rewards)
+                    });
+                }
+            }
+
+            var output = new AchievementsDatabaseOutput
+            {
+                meta = new AchievementsMeta
+                {
+                    total_count = records.Count,
+                    categories = categoriesMeta,
+                    hidden_count = hiddenCount,
+                    quest_locked_count = questLockedCount
+                },
+                achievements = records
+            };
+
+            string json = JsonConvert.SerializeObject(output, Formatting.Indented);
+            File.WriteAllText(Path.Combine(DumpRootDir, "achievements_database.json"), json, new UTF8Encoding(false));
+
+            report.AppendLine($"成就表导出汇总: 共 {records.Count} 项 (隐藏 {hiddenCount} 项, 任务解锁 {questLockedCount} 项)");
+            foreach (var cat in categoriesMeta.OrderBy(c => int.Parse(c.Key)))
+            {
+                report.AppendLine($"  - [{cat.Key}] {cat.Value.name}: {cat.Value.count} 项");
+            }
+
+            return records.Count;
+        }
+
+        /// <summary>
+        /// 从运行时 AchievementManager 收集全部成就 XML 定义；若当前处于创造模式（AchievementManager 被销毁），
+        /// 回退扫描已加载的 TextAsset 资源。
+        /// </summary>
+        private static Dictionary<Achievement.Category, List<AchieveXml.Achievement>> CollectAchievementXmls(StringBuilder report)
+        {
+            var result = new Dictionary<Achievement.Category, List<AchieveXml.Achievement>>();
+
+            // 途径 1：直接读取 AchievementManager 静态已加载字典（生存/故事/硬核模式）
+            try
+            {
+                var dictField = typeof(AchievementManager).GetField("achievements", BindingFlags.Static | BindingFlags.NonPublic);
+                var sourceXmlField = typeof(Achievement).GetField("sourceXml", BindingFlags.Instance | BindingFlags.NonPublic);
+
+                if (dictField?.GetValue(null) is Dictionary<Achievement.Category, List<Achievement>> loadedDict && loadedDict.Count > 0)
+                {
+                    foreach (var kv in loadedDict)
+                    {
+                        if (kv.Value == null || kv.Value.Count == 0) continue;
+                        var list = new List<AchieveXml.Achievement>();
+                        foreach (var ach in kv.Value)
+                        {
+                            if (ach == null) continue;
+                            if (sourceXmlField?.GetValue(ach) is AchieveXml.Achievement xml)
+                            {
+                                list.Add(xml);
+                            }
+                            else
+                            {
+                                list.Add(new AchieveXml.Achievement
+                                {
+                                    title = ach.title,
+                                    completeQuest = ach.completeQuest,
+                                    npc = ach.npc,
+                                    hidden = ach.hidden
+                                });
+                            }
+                        }
+                        if (list.Count > 0)
+                        {
+                            result[kv.Key] = list;
+                        }
+                    }
+
+                    if (result.Count > 0)
+                    {
+                        report.AppendLine("成就来源: AchievementManager.achievements（运行时已加载字典）");
+                        return result;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                report.AppendLine($"警告：读取 AchievementManager.achievements 失败: {ex.Message}");
+            }
+
+            var serializer = new XmlSerializer(typeof(AchieveXml));
+
+            // 途径 2：读取尚未清空的 AchievementManager.achievementsList（兼容 Start 完成前或未激活实例）
+            try
+            {
+                foreach (var mgr in Resources.FindObjectsOfTypeAll<AchievementManager>())
+                {
+                    if (mgr == null || mgr.achievementsList == null || mgr.achievementsList.Count == 0) continue;
+                    foreach (var data in mgr.achievementsList)
+                    {
+                        if (data == null || data.achievements == null || string.IsNullOrEmpty(data.achievements.text)) continue;
+                        if (TryDeserializeAchieveXml(serializer, data.achievements.text, out var parsed) && parsed.achievements != null)
+                        {
+                            result[data.category] = parsed.achievements.Where(a => a != null).ToList();
+                        }
+                    }
+                    if (result.Count > 0)
+                    {
+                        report.AppendLine("成就来源: AchievementManager.achievementsList（TextAsset XML）");
+                        return result;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                report.AppendLine($"警告：读取 AchievementManager.achievementsList 失败: {ex.Message}");
+            }
+
+            // 途径 3：回退扫描内存中的 AchieveXml TextAsset（创造模式下 AchievementManager 会自毁，但资源可能仍在内存中）
+            try
+            {
+                foreach (var ta in Resources.FindObjectsOfTypeAll<TextAsset>())
+                {
+                    if (ta == null || string.IsNullOrEmpty(ta.text)) continue;
+                    if (!ta.text.Contains("<AchieveXml") && !ta.text.Contains("<achievements>")) continue;
+
+                    if (TryDeserializeAchieveXml(serializer, ta.text, out var parsed) && parsed.achievements != null && parsed.achievements.Length > 0)
+                    {
+                        var cat = InferAchievementCategory(ta.name);
+                        if (!result.ContainsKey(cat))
+                        {
+                            result[cat] = parsed.achievements.Where(a => a != null).ToList();
+                        }
+                    }
+                }
+
+                if (result.Count > 0)
+                {
+                    report.AppendLine("成就来源: Resources.FindObjectsOfTypeAll<TextAsset>()（XML 回退扫描）");
+                }
+            }
+            catch (Exception ex)
+            {
+                report.AppendLine($"警告：回退扫描成就 TextAsset 失败: {ex.Message}");
+            }
+
+            return result;
+        }
+
+        private static bool TryDeserializeAchieveXml(XmlSerializer serializer, string xmlText, out AchieveXml result)
+        {
+            result = null;
+            try
+            {
+                using var reader = new StringReader(xmlText);
+                result = serializer.Deserialize(reader) as AchieveXml;
+                return result != null;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private static string ResolveAchievementCategoryName(Achievement.Category category)
+        {
+            // 与编辑器现有 achievements_database.json 保持完全一致（Collector -> Collect）
+            return category switch
+            {
+                Achievement.Category.Player => "Player",
+                Achievement.Category.Creative => "Creative",
+                Achievement.Category.Combat => "Combat",
+                Achievement.Category.Collector => "Collect",
+                Achievement.Category.Hide => "Hide",
+                _ => category.ToString()
+            };
+        }
+
+        private static Achievement.Category InferAchievementCategory(string assetName)
+        {
+            string lower = (assetName ?? "").ToLowerInvariant();
+            if (lower.Contains("creative")) return Achievement.Category.Creative;
+            if (lower.Contains("combat")) return Achievement.Category.Combat;
+            if (lower.Contains("collect")) return Achievement.Category.Collector;
+            if (lower.Contains("hide")) return Achievement.Category.Hide;
+            return Achievement.Category.Player;
+        }
+
+        private static AchievementRequirement BuildAchievementRequirement(AchieveXml.Option option)
+        {
+            if (option == null)
+            {
+                return new AchievementRequirement
+                {
+                    type = "unknown",
+                    description = "未知条件",
+                    parameters = new Dictionary<string, string>(),
+                    description_en = "Unknown requirement"
+                };
+            }
+
+            if (option is AchieveXml.Player p)
+            {
+                string lvl = p.level.ToString();
+                return new AchievementRequirement
+                {
+                    type = "player",
+                    description = $"达到等级 {lvl}",
+                    parameters = new Dictionary<string, string> { { "level", lvl } },
+                    description_en = $"Reach Level {lvl}"
+                };
+            }
+
+            if (option is AchieveXml.Pet pet)
+            {
+                string lvl = pet.level.ToString();
+                string name = pet.name ?? "";
+                var param = new Dictionary<string, string> { { "level", lvl } };
+                if (!string.IsNullOrEmpty(name)) param["name"] = name;
+                return new AchievementRequirement
+                {
+                    type = "pet",
+                    description = string.IsNullOrEmpty(name) ? $"宠物达到等级 {lvl}" : $"宠物 {name} 达到等级 {lvl}",
+                    parameters = param,
+                    description_en = string.IsNullOrEmpty(name) ? $"Reach pet level {lvl}" : $"Reach {name} level {lvl}"
+                };
+            }
+
+            if (option is AchieveXml.Travel tr)
+            {
+                string dist = tr.distance.ToString();
+                string travelType = tr.type ?? "Walk";
+                double km = tr.distance / 1000.0;
+                string zhVerb = travelType switch
+                {
+                    "Walk" => "步行",
+                    "Mount" => "骑乘移动",
+                    "Vehicle" => "驾驶载具移动",
+                    "Fly" => "飞行",
+                    "Swim" => "游泳",
+                    _ => $"{travelType} 移动"
+                };
+                return new AchievementRequirement
+                {
+                    type = "travel",
+                    description = $"{zhVerb} {dist} 米 ({km:F1}公里)",
+                    parameters = new Dictionary<string, string>
+                    {
+                        { "type", travelType },
+                        { "distance", dist }
+                    },
+                    description_en = $"{travelType} {dist} meters"
+                };
+            }
+
+            if (option is AchieveXml.Daily daily)
+            {
+                string cnt = daily.count.ToString();
+                return new AchievementRequirement
+                {
+                    type = "daily",
+                    description = $"完成 {cnt} 个每日任务",
+                    parameters = new Dictionary<string, string> { { "count", cnt } },
+                    description_en = $"Complete {cnt} daily quests"
+                };
+            }
+
+            if (option is AchieveXml.DailyGift gift)
+            {
+                string cnt = gift.count.ToString();
+                return new AchievementRequirement
+                {
+                    type = "dailygift",
+                    description = $"连续领取 {cnt} 天每日礼物",
+                    parameters = new Dictionary<string, string> { { "count", cnt } },
+                    description_en = $"Receive {cnt} consecutive daily gifts"
+                };
+            }
+
+            if (option is AchieveXml.BreakBlock bb)
+            {
+                string cnt = bb.count.ToString();
+                var param = new Dictionary<string, string> { { "count", cnt } };
+                if (!string.IsNullOrEmpty(bb.tool)) param["tool"] = bb.tool;
+                return new AchievementRequirement
+                {
+                    type = "breakblock",
+                    description = string.IsNullOrEmpty(bb.tool) ? $"破坏 {cnt} 个方块" : $"使用 {bb.tool} 破坏 {cnt} 个方块",
+                    parameters = param,
+                    description_en = string.IsNullOrEmpty(bb.tool) ? $"Break {cnt} blocks" : $"Break {cnt} blocks with {bb.tool}"
+                };
+            }
+
+            if (option is AchieveXml.Kill kill)
+            {
+                string cnt = kill.count.ToString();
+                string enemy = string.IsNullOrEmpty(kill.enemy) ? "Any" : kill.enemy;
+                var param = new Dictionary<string, string>
+                {
+                    { "enemy", enemy },
+                    { "count", cnt }
+                };
+                if (!string.IsNullOrEmpty(kill.item)) param["item"] = kill.item;
+
+                string enemyZh = enemy == "Any" ? "任意敌人" : enemy;
+                string descZh = string.IsNullOrEmpty(kill.item)
+                    ? $"击杀 {cnt} 个 {enemyZh}"
+                    : $"使用 {kill.item} 击杀 {cnt} 个 {enemyZh}";
+                string descEn = string.IsNullOrEmpty(kill.item)
+                    ? $"Kill {cnt} {enemy}"
+                    : $"Kill {cnt} {enemy} with {kill.item}";
+
+                return new AchievementRequirement
+                {
+                    type = "kill",
+                    description = descZh,
+                    parameters = param,
+                    description_en = descEn
+                };
+            }
+
+            if (option is AchieveXml.Item item)
+            {
+                string cnt = item.count.ToString();
+                string itemName = item.item ?? "";
+                var param = new Dictionary<string, string>
+                {
+                    { "item", itemName },
+                    { "count", cnt }
+                };
+                if (item.data != 0) param["data"] = item.data.ToString();
+
+                return new AchievementRequirement
+                {
+                    type = "collect",
+                    description = $"收集 {cnt} 个 {itemName}",
+                    parameters = param,
+                    description_en = $"Collect {cnt} {itemName}"
+                };
+            }
+
+            string fallbackType = option.GetType().Name.ToLowerInvariant();
+            return new AchievementRequirement
+            {
+                type = fallbackType,
+                description = fallbackType,
+                parameters = new Dictionary<string, string>(),
+                description_en = fallbackType
+            };
+        }
+
+        private static List<AchievementRewardRecord> BuildAchievementRewards(AchieveXml.Reward[] rewards)
+        {
+            var list = new List<AchievementRewardRecord>();
+            if (rewards == null) return list;
+
+            foreach (var r in rewards)
+            {
+                if (r == null) continue;
+
+                if (!string.IsNullOrEmpty(r.recipe))
+                {
+                    var param = new Dictionary<string, string> { { "recipe", r.recipe } };
+                    if (!string.IsNullOrEmpty(r.type)) param["type"] = r.type;
+                    list.Add(new AchievementRewardRecord
+                    {
+                        type = "recipe",
+                        description = $"解锁配方: {r.recipe}",
+                        parameters = param,
+                        description_en = $"Unlock recipe: {r.recipe}"
+                    });
+                }
+                else if (!string.IsNullOrEmpty(r.item))
+                {
+                    int cnt = r.count > 0 ? r.count : 1;
+                    var param = new Dictionary<string, string>
+                    {
+                        { "item", r.item },
+                        { "count", cnt.ToString() }
+                    };
+                    if (r.data != 0) param["data"] = r.data.ToString();
+                    list.Add(new AchievementRewardRecord
+                    {
+                        type = "item",
+                        description = $"{r.item} x{cnt}",
+                        parameters = param,
+                        description_en = $"{r.item} x{cnt}"
+                    });
+                }
+                else if (r.exp > 0)
+                {
+                    string expStr = r.exp.ToString();
+                    list.Add(new AchievementRewardRecord
+                    {
+                        type = "exp",
+                        description = $"经验值 +{expStr}",
+                        parameters = new Dictionary<string, string> { { "exp", expStr } },
+                        description_en = $"Experience +{expStr}"
+                    });
+                }
+            }
+
+            return list;
+        }
+
         private static string ResolveIconFolder(UIAtlas atlas, int databaseId)
         {
             if (atlas != null)
@@ -657,6 +1129,56 @@ namespace BlockStoryItemDumper
             public string translation_notes { get; set; }
             public int total_mobs { get; set; }
             public string data_range { get; set; }
+        }
+
+        private sealed class AchievementsDatabaseOutput
+        {
+            public AchievementsMeta meta { get; set; }
+            public List<AchievementRecord> achievements { get; set; }
+        }
+
+        private sealed class AchievementsMeta
+        {
+            public int total_count { get; set; }
+            public Dictionary<string, AchievementCategoryMeta> categories { get; set; }
+            public int hidden_count { get; set; }
+            public int quest_locked_count { get; set; }
+        }
+
+        private sealed class AchievementCategoryMeta
+        {
+            public string name { get; set; }
+            public int count { get; set; }
+        }
+
+        private sealed class AchievementRecord
+        {
+            public string id { get; set; }
+            public string title { get; set; }
+            public string title_cn { get; set; }
+            public string category { get; set; }
+            public int category_id { get; set; }
+            public bool hidden { get; set; }
+            public string complete_quest { get; set; }
+            public string npc { get; set; }
+            public AchievementRequirement requirement { get; set; }
+            public List<AchievementRewardRecord> rewards { get; set; }
+        }
+
+        private sealed class AchievementRequirement
+        {
+            public string type { get; set; }
+            public string description { get; set; }
+            public Dictionary<string, string> parameters { get; set; }
+            public string description_en { get; set; }
+        }
+
+        private sealed class AchievementRewardRecord
+        {
+            public string type { get; set; }
+            public string description { get; set; }
+            public Dictionary<string, string> parameters { get; set; }
+            public string description_en { get; set; }
         }
     }
 }

@@ -4,6 +4,7 @@
 - `items_database.json`（完整物品 ID、中英文名称、图标路径映射）
 - `split_icons/`、`split_blocks/`、`split_blocks_transparent/`（按 `UIAtlas` 坐标精确切分的 PNG 图标）
 - `antique_spawner_mob_mapping.json`（完整 `MOBTypes` 怪物 ID 与中英文名称映射）
+- `achievements_database.json`（完整成就分类、条件、奖励及中英文译名，建议在生存/故事/硬核模式下导出，避免创造模式自动销毁 `AchievementManager`）
 - `dump_report.txt`（导出汇总与缺失检查报告）
 
 ---

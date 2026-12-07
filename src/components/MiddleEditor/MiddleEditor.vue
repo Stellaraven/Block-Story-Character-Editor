@@ -34,20 +34,29 @@
         </button>
       </el-tooltip>
 
-      <el-tooltip content="成就编辑器" placement="right">
-        <button
-          class="function-btn"
-          :class="{ active: activeView === 'achievement-editor' }"
-          @click="switchView('achievement-editor')"
-        >
-          <div class="btn-icon">
-            <img
-              src="../../assets/ui/Achievements.png"
-              class="icon-img"
-              @error="handleIconError"
-            />
-          </div>
-        </button>
+      <el-tooltip
+        :content="isCreativeMode ? '成就编辑器（创造模式无成就系统）' : '成就编辑器'"
+        placement="right"
+      >
+        <span class="tooltip-anchor" :class="{ 'is-disabled': isCreativeMode }">
+          <button
+            class="function-btn"
+            :class="{
+              active: activeView === 'achievement-editor' && !isCreativeMode,
+              disabled: isCreativeMode
+            }"
+            :disabled="isCreativeMode"
+            @click="switchView('achievement-editor')"
+          >
+            <div class="btn-icon">
+              <img
+                src="../../assets/ui/Achievements.png"
+                class="icon-img"
+                @error="handleIconError"
+              />
+            </div>
+          </button>
+        </span>
       </el-tooltip>
     </div>
 
@@ -134,11 +143,12 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, watch } from 'vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
 import { useInventoryDrag } from '../../composables/useInventoryDrag';
 import { difficultyToSuffix } from '../../utils/difficulty';
 import { getUIAssetPath } from '../../utils/assetPath';
+import { PET_NAMES, getPetDisplayName, isPetUnlocked as checkPetUnlocked } from '../../utils/pets';
 import AchievementEditor from '../Achievements/AchievementEditor.vue';
 import ItemBrowser from './ItemBrowser.vue';
 import SpawnerEditor from './SpawnerEditor.vue';
@@ -155,58 +165,46 @@ const {
 const activeView = ref('item-browser'); // 默认显示物品查看器
 const activeTarget = ref(null); // null | 'player' | 宠物名称
 
-// 宠物列表
-const PET_NAMES = [
-  'Drako', 'Arachy', 'Gontar', 'Slinki', 'Perseus',
-  'Mech', 'Snowman', 'BabyAshkore', 'RainbowBasilisk',
-  'Mati', 'Onyx', 'Daithir', 'Vairmut', 'Xordaraxus', 'Eldriar'
-];
-
-// 宠物显示名称映射
-const PET_DISPLAY_NAMES = {
-  'Drako': '小黑龙',
-  'Arachy': '蜘蛛',
-  'Gontar': '外星狗',
-  'Slinki': '狗',
-  'Perseus': '猫',
-  'Mech': '机甲',
-  'Snowman': '雪人',
-  'BabyAshkore': '电龙',
-  'RainbowBasilisk': '彩虹蛇怪',
-  'Mati': '马蒂',
-  'Onyx': '不死鸟',
-  'Daithir': '冰龙',
-  'Vairmut': '火龙',
-  'Xordaraxus': '龙主的座龙',
-  'Eldriar': '陨石龙'
-};
+// 创造模式没有成就系统
+const isCreativeMode = computed(() => store.activeMode === 'creative');
 
 const petList = computed(() => {
-  if (!store.decryptedData) {
-    return PET_NAMES.map(name => ({
-      name,
-      displayName: PET_DISPLAY_NAMES[name] || name,
-      unlocked: false
-    }));
-  }
-
+  const suffix = difficultyToSuffix(store.activeMode);
   return PET_NAMES.map(name => ({
     name,
-    displayName: PET_DISPLAY_NAMES[name] || name,
-    unlocked: isPetUnlocked(name)
+    displayName: getPetDisplayName(name),
+    unlocked: checkPetUnlocked(store.decryptedData, name, suffix)
   }));
 });
 
-function isPetUnlocked(petName) {
-  if (!store.decryptedData) return false;
+// 切换难度或重新加载存档时，若当前停留在已禁用的成就页或未解锁宠物页，自动切回物品查看器
+watch(
+  [() => store.activeMode, () => store.decryptedData],
+  () => {
+    if (isCreativeMode.value && activeView.value === 'achievement-editor') {
+      activeView.value = 'item-browser';
+      activeTarget.value = null;
+      return;
+    }
 
-  const suffix = difficultyToSuffix(store.activeMode);
-  const inventoryKey = `${petName}_name_0${suffix}`;
-
-  return store.decryptedData.hasOwnProperty(inventoryKey);
-}
+    if (
+      activeView.value === 'attribute-editor' &&
+      activeTarget.value &&
+      activeTarget.value !== 'player'
+    ) {
+      const suffix = difficultyToSuffix(store.activeMode);
+      if (!checkPetUnlocked(store.decryptedData, activeTarget.value, suffix)) {
+        activeView.value = 'item-browser';
+        activeTarget.value = null;
+      }
+    }
+  }
+);
 
 function switchView(view) {
+  if (view === 'achievement-editor' && isCreativeMode.value) {
+    return;
+  }
   activeView.value = view;
   activeTarget.value = null;
 }
@@ -219,10 +217,6 @@ function switchToPlayer() {
 function switchToPet(petName) {
   activeView.value = 'attribute-editor';
   activeTarget.value = petName;
-}
-
-function getPetDisplayName(petName) {
-  return PET_DISPLAY_NAMES[petName] || petName;
 }
 
 function handleIconError(event) {
@@ -259,7 +253,15 @@ function handleIconError(event) {
   justify-content: center;
 }
 
-.function-btn:hover {
+.tooltip-anchor {
+  display: inline-flex;
+}
+
+.tooltip-anchor.is-disabled {
+  cursor: not-allowed;
+}
+
+.function-btn:hover:not(.disabled) {
   border-color: #409eff;
   color: #409eff;
   transform: translateX(4px);
@@ -270,6 +272,17 @@ function handleIconError(event) {
   background: url('../../assets/ui/ButtonClicked.png') center/cover;
   color: white;
   box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* 与未解锁宠物按钮保持一致的禁用视觉效果 */
+.function-btn.disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.function-btn.disabled .icon-img {
+  filter: grayscale(100%) brightness(0.5);
 }
 
 .central-edit-area {

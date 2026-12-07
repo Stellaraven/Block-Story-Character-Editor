@@ -43,6 +43,7 @@
 <script setup>
 import { onMounted } from 'vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
+import { getPetDisplayName } from '../../utils/pets';
 import PlayerInventory from './PlayerInventory.vue';
 import EquipmentSlot from './EquipmentSlot.vue';
 import QuickSlot from './QuickSlot.vue';
@@ -50,30 +51,6 @@ import PetInventory from './PetInventory.vue';
 import PanelSwitcher from './PanelSwitcher.vue';
 
 const store = useSaveEditorStore();
-
-// 宠物显示名称映射
-const PET_DISPLAY_NAMES = {
-  'Drako': '小黑龙',
-  'Arachy': '蜘蛛',
-  'Gontar': '外星狗',
-  'Slinki': '狗',
-  'Perseus': '猫',
-  'Mech': '机甲',
-  'Snowman': '雪人',
-  'BabyAshkore': '电龙',
-  'RainbowBasilisk': '彩虹蛇怪',
-  'Mati': '马蒂',
-  'Onyx': '不死鸟',
-  'Daithir': '冰龙',
-  'Vairmut': '火龙',
-  'Xordaraxus': '龙主的座龙',
-  'Eldriar': '陨石龙'
-};
-
-// 获取宠物显示名称
-function getPetDisplayName(petName) {
-  return PET_DISPLAY_NAMES[petName] || petName;
-}
 
 // 组件挂载时加载物品数据库
 onMounted(async () => {

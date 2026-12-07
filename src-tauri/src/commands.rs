@@ -532,6 +532,29 @@ mod tests {
     }
 
     #[test]
+    fn test_is_ignored_achievement_key() {
+        assert!(is_ignored_achievement_key(
+            "Achieve: Grand Giveaway daily caught up"
+        ));
+        assert!(is_ignored_achievement_key(
+            "Achieve: Grand Giveaway daily caught up_survival"
+        ));
+        assert!(is_ignored_achievement_key(
+            "Achieve: Loyal Breaker daily caught up"
+        ));
+        assert!(is_ignored_achievement_key(
+            "Achieve: Loyal Breaker daily caught up_hardcore"
+        ));
+        // 真正的每日进度条目不应被过滤
+        assert!(!is_ignored_achievement_key(
+            "Achieve: Grand Giveaway daily_survival"
+        ));
+        assert!(!is_ignored_achievement_key(
+            "Achieve: Loyal Breaker daily_survival"
+        ));
+    }
+
+    #[test]
     fn test_native_save_order_is_never_reordered() {
         // 验证即使前端传入的 data 已被 BTreeMap 按字典序打乱，保存后仍严格维持原文件条目顺序
         let dir = PathBuf::from("EncryptedFile");
@@ -571,6 +594,11 @@ mod tests {
         .unwrap();
 
         let saved_raw = fs::read_to_string(&path).unwrap();
+        assert_eq!(
+            saved_raw,
+            "{\n\"Z_LastFirst\":1,\n\"A_Middle\":20,\n\"M_Tail\":3,\n\"Z_NewFirst\":88,\n\"B_NewSecond\":99\n}",
+            "保存后的 .chr 必须按原顺序逐条换行输出，且冒号后无空格、行首无缩进"
+        );
         let (reloaded, _) = decode_save_text(&saved_raw).unwrap();
         let keys: Vec<&str> = reloaded.keys().map(|s| s.as_str()).collect();
 
@@ -608,10 +636,10 @@ fn ensure_float_value(value: serde_json::Value) -> serde_json::Value {
     }
 }
 
-/// 规范化存档数据（属性强制浮点）并序列化为紧凑 JSON
+/// 规范化存档数据（属性强制浮点）并序列化为逐条换行的紧凑 JSON
 ///
-/// 返回 `(json, 被转换的条目数)`。加密与明文两种导出方式共用同一份文本，
-/// 保证两种格式内容一致。
+/// 输出格式与原生存档一致：每个条目占一行，行首无缩进，冒号后无空格（`{\n"k":v,\n...\n}`）。
+/// 返回 `(json, 被转换的条目数)`，供 `.chr` 保存与 `.json` 导出共用，保证格式一致。
 fn prepare_save_json(
     data: &IndexMap<String, serde_json::Value>,
 ) -> Result<(String, usize), String> {
@@ -631,10 +659,36 @@ fn prepare_save_json(
         }
     }
 
-    // 序列化为 JSON 字符串（紧凑格式，无空格）
-    // IndexMap 会自动保持插入顺序
-    let json_str =
-        serde_json::to_string(&fixed_data).map_err(|e| format!("JSON 序列化失败: {}", e))?;
+    // 逐条构建 JSON 行，保持 IndexMap 顺序并确保每个条目独立换行
+    let total_keys = fixed_data.len();
+    let mut lines = Vec::with_capacity(total_keys + 2);
+    lines.push("{".to_string());
+
+    for (index, (key, value)) in fixed_data.iter().enumerate() {
+        let key_str = serde_json::to_string(key)
+            .map_err(|e| format!("序列化键名失败: {}", e))?;
+        let mut value_str = serde_json::to_string(value)
+            .map_err(|e| format!("序列化值失败: {}", e))?;
+
+        // 双重保险：强制浮点数的属性在字符串层面也确保带有小数点
+        if should_force_float(key) && value.is_number()
+            && !value_str.contains('.')
+            && !value_str.contains('e')
+            && !value_str.contains('E')
+        {
+            value_str = format!("{}.0", value_str);
+            println!("  [字符串修复] {} : 添加 .0 后缀", key);
+        }
+
+        if index + 1 < total_keys {
+            lines.push(format!("{}:{},", key_str, value_str));
+        } else {
+            lines.push(format!("{}:{}", key_str, value_str));
+        }
+    }
+
+    lines.push("}".to_string());
+    let json_str = lines.join("\n");
 
     Ok((json_str, fixed_count))
 }
@@ -929,12 +983,21 @@ pub async fn import_saves_from_folder(folder_path: String, overwrite: bool) -> R
 /// 成就条目结构
 #[derive(Debug, Serialize, Deserialize)]
 pub struct Achievement {
-    pub key: String,           // 存档中的键名，如 "Achieve: Grand Giveaway daily_hardcore"
-    pub title: String,         // 成就的中文标题
-    pub type_name: String,     // 成就类型（如 "breakblock"、"collect"、"dailygift"）
-    pub current_value: i64,    // 当前进度值
-    pub max_value: i64,        // 最大值（目标值）
-    pub is_completed: bool,    // 是否已完成（禁止编辑）
+    pub key: String,            // 存档中的键名，如 "Achieve: Grand Giveaway daily_hardcore"
+    pub title: String,          // 成就的中文标题
+    pub title_en: String,       // 成就的英文标题（来自数据库 title）
+    pub description: String,    // 成就条件中文描述（来自数据库 requirement.description）
+    pub description_en: String, // 成就条件英文描述（来自数据库 requirement.description_en）
+    pub type_name: String,      // 成就类型（如 "breakblock"、"collect"、"dailygift"）
+    pub current_value: i64,     // 当前进度值
+    pub max_value: i64,         // 最大值（目标值）
+    pub is_completed: bool,     // 是否已完成（禁止编辑）
+}
+
+/// 判断成就键是否应禁用读取（如每日礼物的 `daily caught up` 标记项，修改无实际效果）
+fn is_ignored_achievement_key(key: &str) -> bool {
+    key.starts_with("Achieve: Grand Giveaway daily caught up")
+        || key.starts_with("Achieve: Loyal Breaker daily caught up")
 }
 
 /// 导出存档 JSON 到 DecryptedFile 目录
@@ -971,59 +1034,9 @@ pub async fn export_decrypted_json(
 
     let target_path = target_folder.join(&output_filename);
 
-    // 修复特定条目的值类型（整数 → 浮点数）
-    let mut fixed_data = ordered_data;
-    let mut fixed_count = 0;
-
-    for (key, value) in fixed_data.iter_mut() {
-        if should_force_float(key) {
-            let original_value = value.clone();
-            *value = ensure_float_value(value.clone());
-
-            // 记录转换日志
-            if original_value != *value {
-                println!("  [类型转换] {} : {:?} → {:?}", key, original_value, value);
-                fixed_count += 1;
-            }
-        }
-    }
-
+    // 复用统一序列化逻辑：属性强制浮点、保持原生顺序、逐条换行
+    let (content, fixed_count) = prepare_save_json(&ordered_data)?;
     println!("✓ 修复了 {} 个条目的值类型", fixed_count);
-
-    // 手动构建JSON字符串以保持键的顺序（IndexMap已经保持了顺序）
-    let mut lines = Vec::new();
-    lines.push("{".to_string());
-
-    let total_keys = fixed_data.len();
-    for (index, (key, value)) in fixed_data.iter().enumerate() {
-        // 序列化值（使用紧凑格式）
-        let mut value_str = serde_json::to_string(value)
-            .map_err(|e| format!("序列化值失败: {}", e))?;
-
-        // 额外检查：如果是数字类型且需要强制浮点数，确保格式正确
-        // 这是双重保险，防止序列化后仍然是整数格式
-        if should_force_float(key) && value.is_number() {
-            // 如果值是整数（不包含小数点），强制添加 .0
-            if !value_str.contains('.') && !value_str.contains('e') && !value_str.contains('E') {
-                value_str = format!("{}.0", value_str);
-                println!("  [字符串修复] {} : 添加 .0 后缀", key);
-            }
-        }
-
-        // 构建行：`"key":value,` 或 `"key":value`（最后一行无逗号）
-        let line = if index < total_keys - 1 {
-            format!("\"{}\":{},", key, value_str)
-        } else {
-            format!("\"{}\":{}", key, value_str)
-        };
-
-        lines.push(line);
-    }
-
-    lines.push("}".to_string());
-
-    // 写入文件（使用 Windows 风格换行符 \r\n，与 Python 版本一致）
-    let content = lines.join("\r\n");
 
     // 使用二进制模式写入，避免平台相关的换行符转换
     fs::write(&target_path, content.as_bytes())
@@ -1046,6 +1059,11 @@ pub async fn load_editable_achievements(
     println!("║         成就加载系统 - 调试日志                       ║");
     println!("╚════════════════════════════════════════════════════════╝");
     println!("当前难度后缀: '{}'", suffix);
+
+    // 创造模式游戏内无成就系统，直接返回空列表
+    if suffix == "_creative" {
+        return Ok(Vec::new());
+    }
 
     println!("存档数据包含 {} 个键", data.len());
 
@@ -1136,6 +1154,11 @@ pub async fn load_editable_achievements(
     // 6. Achieve: {title}{suffix} (完成标记)
     // 注意：suffix 已包含下划线，如 "_survival"；故事模式的 suffix 为空字符串
     for (key, value) in data.iter() {
+        // 禁用读取无实际效果的每日礼物 caught up 标记条目
+        if is_ignored_achievement_key(key) {
+            continue;
+        }
+
         // 匹配当前难度的成就
         let is_match = if suffix.is_empty() {
             // 故事模式：只匹配不包含任何难度后缀的成就
@@ -1221,9 +1244,22 @@ pub async fn load_editable_achievements(
                 println!("  ✓ 在数据库中找到匹配!");
 
                 if let Some(current_value) = value.as_i64() {
-                    // 获取中文标题
+                    // 获取中英文标题与条件描述
                     let title_cn = def["title_cn"].as_str()
                         .or_else(|| def["title"].as_str())
+                        .unwrap_or("")
+                        .to_string();
+
+                    let def_title_en = def["title"].as_str()
+                        .unwrap_or(title_en)
+                        .to_string();
+
+                    let description = def["requirement"]["description"].as_str()
+                        .or_else(|| def["requirement"]["description_en"].as_str())
+                        .unwrap_or("")
+                        .to_string();
+
+                    let description_en = def["requirement"]["description_en"].as_str()
                         .unwrap_or("")
                         .to_string();
 
@@ -1252,6 +1288,9 @@ pub async fn load_editable_achievements(
                     achievements.push(Achievement {
                         key: key.clone(),
                         title: title_cn,
+                        title_en: def_title_en,
+                        description,
+                        description_en,
                         type_name,
                         current_value,
                         max_value,
@@ -1332,6 +1371,15 @@ pub async fn load_editable_achievements(
                             .unwrap_or("")
                             .to_string();
 
+                        let description = def["requirement"]["description"].as_str()
+                            .or_else(|| def["requirement"]["description_en"].as_str())
+                            .unwrap_or("")
+                            .to_string();
+
+                        let description_en = def["requirement"]["description_en"].as_str()
+                            .unwrap_or("")
+                            .to_string();
+
                         let type_name = def["requirement"]["type"].as_str()
                             .unwrap_or("travel")
                             .to_string();
@@ -1355,13 +1403,14 @@ pub async fn load_editable_achievements(
                         achievements.push(Achievement {
                             key: distance_key.clone(),  // 使用距离条目的键名
                             title: title_cn,
+                            title_en,
+                            description,
+                            description_en,
                             type_name,
                             current_value: current_distance,
                             max_value: max_distance,
                             is_completed,
                         });
-
-                        matched_count += 1;
                     } else {
                         println!("  ✗ 在数据库中未找到成就 ID: {}", achievement_id);
                     }
