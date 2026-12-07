@@ -73,19 +73,30 @@ export function updateSlotCountInSave(store, prefix, slotId, newCount) {
 }
 
 /**
- * 交换同一面板内两个槽位的物品（包含 name、count、data）
+ * 交换两个槽位的物品（支持同面板或跨面板交换，包含 name、count、data）
  */
-export function swapSlotsInSave(store, prefix, sourceSlotId, targetSlotId) {
-  if (!store.decryptedData || sourceSlotId === targetSlotId) return;
+export function swapSlotsInSave(
+  store,
+  sourcePrefix,
+  sourceSlotId,
+  targetPrefix,
+  targetSlotId
+) {
+  if (
+    !store.decryptedData ||
+    (sourcePrefix === targetPrefix && sourceSlotId === targetSlotId)
+  ) {
+    return;
+  }
 
   const suffix = store.currentSuffix;
-  const sourceNameKey = `${prefix}_name_${sourceSlotId}${suffix}`;
-  const sourceCountKey = `${prefix}_count_${sourceSlotId}${suffix}`;
-  const sourceDataKey = `${prefix}_data_${sourceSlotId}${suffix}`;
+  const sourceNameKey = `${sourcePrefix}_name_${sourceSlotId}${suffix}`;
+  const sourceCountKey = `${sourcePrefix}_count_${sourceSlotId}${suffix}`;
+  const sourceDataKey = `${sourcePrefix}_data_${sourceSlotId}${suffix}`;
 
-  const targetNameKey = `${prefix}_name_${targetSlotId}${suffix}`;
-  const targetCountKey = `${prefix}_count_${targetSlotId}${suffix}`;
-  const targetDataKey = `${prefix}_data_${targetSlotId}${suffix}`;
+  const targetNameKey = `${targetPrefix}_name_${targetSlotId}${suffix}`;
+  const targetCountKey = `${targetPrefix}_count_${targetSlotId}${suffix}`;
+  const targetDataKey = `${targetPrefix}_data_${targetSlotId}${suffix}`;
 
   const tempName = store.decryptedData[sourceNameKey];
   const tempCount = store.decryptedData[sourceCountKey];
@@ -223,14 +234,12 @@ export function useInventoryDrag() {
     dragState.hoverTarget = null;
   }
 
-  // 拖拽悬停到某个背包槽位上
-  function hoverSlot(event, panelId, slotId) {
+  // 拖拽悬停到某个背包槽位上（targetSlotSnapshot 用于跨面板两格交换预览）
+  function hoverSlot(event, panelId, slotId, targetSlotSnapshot = null) {
     if (!dragState.active) return;
 
-    // 仅允许同一面板内部交换，或从中间栏拖入替换
     const canDrop =
-      dragState.sourceType === 'catalog' ||
-      (dragState.sourceType === 'inventory' && dragState.sourcePanel === panelId);
+      dragState.sourceType === 'catalog' || dragState.sourceType === 'inventory';
 
     if (!canDrop) return;
 
@@ -244,7 +253,18 @@ export function useInventoryDrag() {
       dragState.hoverTarget.panelId !== panelId ||
       dragState.hoverTarget.slotId !== slotId
     ) {
-      dragState.hoverTarget = { type: 'slot', panelId, slotId };
+      dragState.hoverTarget = {
+        type: 'slot',
+        panelId,
+        slotId,
+        slot: targetSlotSnapshot
+          ? {
+              itemName: targetSlotSnapshot.itemName || '',
+              itemCount: targetSlotSnapshot.itemCount || 0,
+              itemData: targetSlotSnapshot.itemData ?? null
+            }
+          : null
+      };
     }
   }
 
@@ -268,9 +288,9 @@ export function useInventoryDrag() {
     if (!dragState.active) return;
     event.preventDefault();
 
-    if (dragState.sourceType === 'inventory' && dragState.sourcePanel === panelId) {
-      if (dragState.sourceSlotId !== null && dragState.sourceSlotId !== targetSlotId) {
-        swapSlotsInSave(store, panelId, dragState.sourceSlotId, targetSlotId);
+    if (dragState.sourceType === 'inventory' && dragState.sourcePanel && dragState.sourceSlotId !== null) {
+      if (dragState.sourcePanel !== panelId || dragState.sourceSlotId !== targetSlotId) {
+        swapSlotsInSave(store, dragState.sourcePanel, dragState.sourceSlotId, panelId, targetSlotId);
       }
     } else if (dragState.sourceType === 'catalog' && dragState.item) {
       placeCatalogItemInSave(store, panelId, targetSlotId, dragState.item);
@@ -318,6 +338,7 @@ export function useInventoryDrag() {
 
   /**
    * 计算某面板下所有固定槽位的展示数据（包含两格交换预览 / 替换预览 / 待删除预览）
+   * 支持同面板及同屏跨面板（如快捷栏 ↔ 制作栏）交换预览；
    * 固定槽位数量与排列顺序永远不变，不会触发其余格子重排。
    */
   function buildPreviewSlots(panelId, rawSlots) {
@@ -325,36 +346,48 @@ export function useInventoryDrag() {
       return rawSlots.map(slot => ({ ...slot, previewMode: null }));
     }
 
-    // 情况 1：同一面板内拖动，悬停到另一槽位 -> 仅交换源槽位与目标槽位的预览内容
+    // 情况 1：栏位物品拖动并悬停到另一槽位（同面板或跨面板） -> 仅交换源槽位与目标槽位的预览内容
     if (
       dragState.sourceType === 'inventory' &&
-      dragState.sourcePanel === panelId &&
       dragState.hoverTarget?.type === 'slot' &&
-      dragState.hoverTarget.panelId === panelId &&
-      dragState.hoverTarget.slotId !== dragState.sourceSlotId
+      (dragState.hoverTarget.panelId !== dragState.sourcePanel ||
+        dragState.hoverTarget.slotId !== dragState.sourceSlotId)
     ) {
-      const sourceId = dragState.sourceSlotId;
-      const targetId = dragState.hoverTarget.slotId;
-      const sourceSlot = rawSlots.find(s => s.slotId === sourceId);
-      const targetSlot = rawSlots.find(s => s.slotId === targetId);
+      const srcPanel = dragState.sourcePanel;
+      const srcId = dragState.sourceSlotId;
+      const dstPanel = dragState.hoverTarget.panelId;
+      const dstId = dragState.hoverTarget.slotId;
 
-      if (sourceSlot && targetSlot) {
+      const sourceItem = dragState.item
+        ? {
+            itemName: dragState.item.name_en || '',
+            itemCount: dragState.item.count || 0,
+            itemData: dragState.item.data ?? null
+          }
+        : rawSlots.find(s => s.slotId === srcId) || null;
+
+      const targetItem =
+        dstPanel === panelId
+          ? rawSlots.find(s => s.slotId === dstId) || null
+          : dragState.hoverTarget.slot || null;
+
+      if (sourceItem && (panelId === srcPanel || panelId === dstPanel)) {
         return rawSlots.map(slot => {
-          if (slot.slotId === sourceId) {
+          if (panelId === srcPanel && slot.slotId === srcId && targetItem) {
             return {
               slotId: slot.slotId,
-              itemName: targetSlot.itemName,
-              itemCount: targetSlot.itemCount,
-              itemData: targetSlot.itemData,
+              itemName: targetItem.itemName,
+              itemCount: targetItem.itemCount,
+              itemData: targetItem.itemData,
               previewMode: 'swap-source'
             };
           }
-          if (slot.slotId === targetId) {
+          if (panelId === dstPanel && slot.slotId === dstId) {
             return {
               slotId: slot.slotId,
-              itemName: sourceSlot.itemName,
-              itemCount: sourceSlot.itemCount,
-              itemData: sourceSlot.itemData,
+              itemName: sourceItem.itemName,
+              itemCount: sourceItem.itemCount,
+              itemData: sourceItem.itemData,
               previewMode: 'swap-target'
             };
           }

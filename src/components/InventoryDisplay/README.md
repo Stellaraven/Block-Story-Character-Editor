@@ -60,16 +60,21 @@ Inventory_name_{slotId}{suffix}
 Inventory_count_{slotId}{suffix}
 ```
 
-### 4. QuickSlot - 快捷栏
+### 4. QuickSlot - 快捷栏与制作栏
 
 **规格:**
-- 2行 × 5列 = 10个槽位
-- 槽位 ID: 0-9
+- 快捷栏: 2行 × 5列 = 10个槽位，槽位 ID: 0-9
+- 制作栏: 2行 × 2列 = 4个槽位，槽位 ID: 0-3（位于快捷栏下方中央）
 
 **数据键名格式:**
 ```
 QuickSlot_name_{slotId}{suffix}
 QuickSlot_count_{slotId}{suffix}
+QuickSlot_data_{slotId}{suffix}
+
+CraftTable2x2_name_{slotId}{suffix}
+CraftTable2x2_count_{slotId}{suffix}
+CraftTable2x2_data_{slotId}{suffix}
 ```
 
 ### 5. EquipmentSlot - 装备栏
@@ -91,8 +96,9 @@ QuickSlot_count_{slotId}{suffix}
 
 **数据键名格式:**
 ```
-_name_{slotId}{suffix}
-_count_{slotId}{suffix}  # 耐久度
+Equipment_name_{slotId}{suffix}
+Equipment_count_{slotId}{suffix}  # 耐久度
+Equipment_data_{slotId}{suffix}
 ```
 
 ### 6. PetInventory - 宠物物品栏

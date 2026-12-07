@@ -5,83 +5,36 @@
     <div class="equipment-layout">
       <!-- 上排: 头盔、胸甲、护腿、靴子 -->
       <div class="equipment-row">
-        <div class="equipment-item">
-          <div class="equipment-label">头盔</div>
+        <div
+          v-for="item in topRowSlots"
+          :key="item.slotId"
+          class="equipment-item"
+        >
+          <div class="equipment-label">{{ item.label }}</div>
           <InventorySlot
-            slot-key="Equipment_0"
-            :item-name="getItemName(0)"
-            :item-count="getItemCount(0)"
+            :slot-key="`Equipment_${item.slotId}`"
+            :item-name="getSlot(item.slotId).itemName"
+            :item-count="getSlot(item.slotId).itemCount"
+            :item-data="getSlot(item.slotId).itemData"
             @update-count="handleUpdateCount"
-            @swap-items="handleSwapItems"
-          />
-        </div>
-
-        <div class="equipment-item">
-          <div class="equipment-label">胸甲</div>
-          <InventorySlot
-            slot-key="Equipment_1"
-            :item-name="getItemName(1)"
-            :item-count="getItemCount(1)"
-            @update-count="handleUpdateCount"
-            @swap-items="handleSwapItems"
-          />
-        </div>
-
-        <div class="equipment-item">
-          <div class="equipment-label">护腿</div>
-          <InventorySlot
-            slot-key="Equipment_2"
-            :item-name="getItemName(2)"
-            :item-count="getItemCount(2)"
-            @update-count="handleUpdateCount"
-            @swap-items="handleSwapItems"
-          />
-        </div>
-
-        <div class="equipment-item">
-          <div class="equipment-label">靴子</div>
-          <InventorySlot
-            slot-key="Equipment_7"
-            :item-name="getItemName(7)"
-            :item-count="getItemCount(7)"
-            @update-count="handleUpdateCount"
-            @swap-items="handleSwapItems"
           />
         </div>
       </div>
 
       <!-- 下排: 戒指、交通工具、项链 -->
       <div class="equipment-row">
-        <div class="equipment-item">
-          <div class="equipment-label">戒指</div>
+        <div
+          v-for="item in bottomRowSlots"
+          :key="item.slotId"
+          class="equipment-item"
+        >
+          <div class="equipment-label">{{ item.label }}</div>
           <InventorySlot
-            slot-key="Equipment_4"
-            :item-name="getItemName(4)"
-            :item-count="getItemCount(4)"
+            :slot-key="`Equipment_${item.slotId}`"
+            :item-name="getSlot(item.slotId).itemName"
+            :item-count="getSlot(item.slotId).itemCount"
+            :item-data="getSlot(item.slotId).itemData"
             @update-count="handleUpdateCount"
-            @swap-items="handleSwapItems"
-          />
-        </div>
-
-        <div class="equipment-item">
-          <div class="equipment-label">交通工具</div>
-          <InventorySlot
-            slot-key="Equipment_5"
-            :item-name="getItemName(5)"
-            :item-count="getItemCount(5)"
-            @update-count="handleUpdateCount"
-            @swap-items="handleSwapItems"
-          />
-        </div>
-
-        <div class="equipment-item">
-          <div class="equipment-label">项链</div>
-          <InventorySlot
-            slot-key="Equipment_3"
-            :item-name="getItemName(3)"
-            :item-count="getItemCount(3)"
-            @update-count="handleUpdateCount"
-            @swap-items="handleSwapItems"
           />
         </div>
       </div>
@@ -95,66 +48,39 @@
 
 <script setup>
 import { useSaveEditorStore } from '../../stores/saveEditor';
+import {
+  readSlotFromSave,
+  updateSlotCountInSave
+} from '../../composables/useInventoryDrag';
 import InventorySlot from './InventorySlot.vue';
 
+const PANEL_ID = 'Equipment';
 const store = useSaveEditorStore();
 
-// 装备栏槽位 ID (不包含第6位)
-// 0=头盔, 1=胸甲, 2=护腿, 3=项链, 4=戒指, 5=交通工具, 7=靴子
-const EQUIPMENT_SLOT_IDS = [0, 1, 2, 3, 4, 5, 7];
+// 装备栏槽位映射 (不包含第6位)
+// 键名格式: Equipment_name_{slotId}{suffix} / Equipment_count_{slotId}{suffix} / Equipment_data_{slotId}{suffix}
+const topRowSlots = [
+  { slotId: 0, label: '头盔' },
+  { slotId: 1, label: '胸甲' },
+  { slotId: 2, label: '护腿' },
+  { slotId: 7, label: '靴子' }
+];
 
-// 获取装备名称
-function getItemName(slotId) {
-  if (!store.decryptedData) return '';
+const bottomRowSlots = [
+  { slotId: 4, label: '戒指' },
+  { slotId: 5, label: '交通工具' },
+  { slotId: 3, label: '项链' }
+];
 
-  const suffix = store.currentSuffix;
-  const key = `_name_${slotId}${suffix}`;
-
-  return store.decryptedData[key] || '';
+// 读取装备槽位数据（名称、耐久/数量、附加数据）
+function getSlot(slotId) {
+  return readSlotFromSave(store, PANEL_ID, slotId);
 }
 
-// 获取装备数量(耐久度)
-function getItemCount(slotId) {
-  if (!store.decryptedData) return 0;
-
-  const suffix = store.currentSuffix;
-  const key = `_count_${slotId}${suffix}`;
-
-  return parseInt(store.decryptedData[key]) || 0;
-}
-
-// 处理数量更新
+// 处理耐久度/数量更新
 function handleUpdateCount({ slotKey, newCount }) {
-  if (!store.decryptedData) return;
-
-  const suffix = store.currentSuffix;
-  const slotId = slotKey.split('_')[1];
-  const countKey = `_count_${slotId}${suffix}`;
-
-  store.decryptedData[countKey] = newCount;
-}
-
-// 处理物品交换
-function handleSwapItems({ sourceSlotKey, targetSlotKey }) {
-  if (!store.decryptedData) return;
-
-  const suffix = store.currentSuffix;
-
-  const sourceSlotId = sourceSlotKey.split('_')[1];
-  const targetSlotId = targetSlotKey.split('_')[1];
-
-  const sourceNameKey = `_name_${sourceSlotId}${suffix}`;
-  const sourceCountKey = `_count_${sourceSlotId}${suffix}`;
-  const targetNameKey = `_name_${targetSlotId}${suffix}`;
-  const targetCountKey = `_count_${targetSlotId}${suffix}`;
-
-  const tempName = store.decryptedData[sourceNameKey];
-  const tempCount = store.decryptedData[sourceCountKey];
-
-  store.decryptedData[sourceNameKey] = store.decryptedData[targetNameKey] || '';
-  store.decryptedData[sourceCountKey] = store.decryptedData[targetCountKey] || 0;
-  store.decryptedData[targetNameKey] = tempName || '';
-  store.decryptedData[targetCountKey] = tempCount || 0;
+  const slotId = Number(slotKey.split('_')[1]);
+  updateSlotCountInSave(store, PANEL_ID, slotId, newCount);
 }
 </script>
 

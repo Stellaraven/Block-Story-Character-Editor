@@ -34,12 +34,12 @@
       <span class="btn-label">装备</span>
     </button>
 
-    <!-- 快捷栏按钮 -->
+    <!-- 快捷栏 / 制作栏按钮 -->
     <button
       class="switch-btn"
       :class="{ active: activePanel === 'quickslot' }"
       @click="switchPanel('quickslot')"
-      title="快捷栏"
+      title="快捷栏 / 制作栏"
     >
       <div class="btn-icon">
         <img
