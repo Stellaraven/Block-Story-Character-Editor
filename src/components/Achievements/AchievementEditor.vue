@@ -58,22 +58,16 @@
             </div>
           </el-tooltip>
 
-          <!-- 右侧 2/3：进度滑块 -->
+          <!-- 右侧 2/3：可拖动滑块（两侧带 - / + 按钮，内部数字支持双击编辑，最小值 0） -->
           <div class="achievement-progress">
-            <el-slider
-              v-model="achievement.current_value"
-              :min="1"
-              :max="achievement.type_name === 'travel' ? 1000000 : achievement.max_value"
-              :format-tooltip="formatTooltip"
+            <AchievementProgressSlider
+              :model-value="achievement.current_value"
+              :min="0"
+              :max="achievement.max_value"
               :disabled="achievement.is_completed"
-              show-input
-              :show-input-controls="true"
-              @change="handleProgressChange(achievement)"
+              :allow-exceed-max="achievement.type_name === 'travel'"
+              @commit="val => handleProgressCommit(achievement, val)"
             />
-
-            <div class="progress-text">
-              {{ achievement.current_value }} / {{ achievement.max_value }}
-            </div>
           </div>
         </div>
       </div>
@@ -85,9 +79,10 @@
 import { ref, computed, onMounted, watch } from 'vue';
 import { invoke } from '@tauri-apps/api/core';
 import { Search } from '@element-plus/icons-vue';
+import { ElMessage, ElMessageBox } from 'element-plus';
 import { useSaveEditorStore } from '../../stores/saveEditor';
 import { difficultyToSuffix } from '../../utils/difficulty';
-import { ElMessage } from 'element-plus';
+import AchievementProgressSlider from './AchievementProgressSlider.vue';
 
 const store = useSaveEditorStore();
 const achievements = ref([]);
@@ -154,10 +149,15 @@ async function loadAchievements() {
   const suffix = difficultyToSuffix(store.activeMode);
 
   try {
-    achievements.value = await invoke('load_editable_achievements', {
+    const loaded = await invoke('load_editable_achievements', {
       data: store.decryptedData,
       suffix
     });
+    // 记录每个成就上次已确认的数值，便于取消完成时精准撤销
+    achievements.value = loaded.map(item => ({
+      ...item,
+      committed_value: item.current_value
+    }));
   } catch (error) {
     ElMessage.error(`加载成就数据失败: ${error}`);
     console.error(error);
@@ -165,42 +165,79 @@ async function loadAchievements() {
   }
 }
 
-function handleProgressChange(achievement) {
+/**
+ * 将已确认的新进度写入存档，并同步共享同一键名的关联成就（如载具距离类成就）
+ */
+function applyCommittedProgress(targetKey, newValue) {
+  if (store.decryptedData) {
+    store.decryptedData[targetKey] = newValue;
+  }
+
+  for (const item of achievements.value) {
+    if (item.key !== targetKey) continue;
+    item.current_value = newValue;
+    item.committed_value = newValue;
+    if (newValue >= item.max_value) {
+      item.is_completed = true;
+    }
+  }
+}
+
+async function handleProgressCommit(achievement, rawValue) {
   // 禁止编辑已完成的成就
   if (achievement.is_completed) {
     ElMessage.warning('该成就已完成，无法修改进度');
     return;
   }
 
-  // 验证输入范围
-  if (achievement.current_value < 1) {
-    achievement.current_value = 1;
-  } else if (achievement.current_value > achievement.max_value) {
-    // 对于距离类型的成就（travel），允许输入超过目标值的距离
-    // 其他类型的成就限制在最大值以内
-    if (achievement.type_name !== 'travel') {
-      achievement.current_value = achievement.max_value;
+  // 校验并规整范围：最小值严格为 0，避免将需求为 1 的 Boss 击杀成就误抬到 1
+  let nextValue = Number.isFinite(rawValue) ? Math.round(rawValue) : 0;
+  if (nextValue < 0) {
+    nextValue = 0;
+  } else if (achievement.type_name !== 'travel' && nextValue > achievement.max_value) {
+    nextValue = achievement.max_value;
+  }
+
+  const prevValue = achievement.committed_value;
+  if (nextValue === prevValue) {
+    achievement.current_value = prevValue;
+    return;
+  }
+
+  // 找出所有共享该存档键且尚未完成、但新值会使其达到完成条件的成就
+  const newlyCompleted = achievements.value.filter(
+    item => item.key === achievement.key && !item.is_completed && nextValue >= item.max_value
+  );
+
+  if (newlyCompleted.length > 0) {
+    // 弹窗询问期间先在滑块上预览目标值；若点否则撤销回 prevValue
+    achievement.current_value = nextValue;
+
+    const names = newlyCompleted.map(a => `「${a.title}」`).join('、');
+    const confirmText =
+      newlyCompleted.length === 1
+        ? `当前进度将调整为 ${nextValue} / ${achievement.max_value}，已达到成就${names}的完成条件。是否确认完成该成就？（完成后将不可再修改）`
+        : `当前进度将调整为 ${nextValue}，将同时达到成就${names}的完成条件。是否确认完成这些成就？（完成后将不可再修改）`;
+
+    try {
+      await ElMessageBox.confirm(confirmText, '确认完成成就', {
+        confirmButtonText: '是，完成成就',
+        cancelButtonText: '否，撤销修改',
+        type: 'warning',
+        distinguishCancelAndClose: true
+      });
+
+      applyCommittedProgress(achievement.key, nextValue);
+      ElMessage.success(`成就${names}已完成！`);
+    } catch {
+      // 用户选择“否”或关闭弹窗：彻底撤销本次修改
+      achievement.current_value = prevValue;
     }
+    return;
   }
 
-  // 更新存档数据
-  if (store.decryptedData) {
-    store.decryptedData[achievement.key] = achievement.current_value;
-  }
-
-  // 检查是否达到完成状态
-  if (achievement.current_value >= achievement.max_value) {
-    achievement.is_completed = true;
-    ElMessage.success(`成就"${achievement.title}"已完成！`);
-  }
-}
-
-function formatTooltip(val) {
-  const achievement = achievements.value.find(a => a.current_value === val);
-  if (achievement) {
-    return `${val} / ${achievement.max_value}`;
-  }
-  return val;
+  // 未达到完成条件：直接写入
+  applyCommittedProgress(achievement.key, nextValue);
 }
 </script>
 
@@ -303,55 +340,5 @@ function formatTooltip(val) {
   flex: 1;
   display: flex;
   align-items: center;
-  gap: 16px;
-}
-
-.progress-text {
-  min-width: 80px;
-  text-align: left;
-  font-size: 14px;
-  font-weight: bold;
-  color: #55ff00;
-}
-
-/* 自定义滑块样式 */
-:deep(.el-slider) {
-  flex: 1;
-}
-
-:deep(.el-slider__bar) {
-  background: linear-gradient(90deg, #67c23a 0%, #85ce61 100%);
-  height: 8px;
-}
-
-:deep(.el-slider__runway) {
-  height: 8px;
-  background-color: #f0f2f5;
-}
-
-:deep(.el-slider__button) {
-  width: 20px;
-  height: 20px;
-  border: 3px solid #67c23a;
-  background: rgb(255, 255, 255);
-}
-
-:deep(.el-slider__button:hover) {
-  transform: scale(1.2);
-}
-
-:deep(.el-input-number) {
-  width: 130px;
-}
-
-:deep(.el-input-number__increase),
-:deep(.el-input-number__decrease) {
-  background-color: #f5f7fa;
-}
-
-:deep(.el-input-number__increase:hover),
-:deep(.el-input-number__decrease:hover) {
-  background-color: #67c23a;
-  color: white;
 }
 </style>
