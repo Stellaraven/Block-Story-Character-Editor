@@ -136,4 +136,4 @@ pnpm tauri build
 
 ---
 
-**开发者**: Stellaraven, **辅助**：Claude Code | **版本**: 1.0 (Alpha)
+**开发者**: Stellaraven, **辅助**：Claude Code/Gemini | **版本**: 1.1 (Alpha)
