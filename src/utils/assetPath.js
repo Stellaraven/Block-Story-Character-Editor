@@ -89,24 +89,47 @@ export function convertIconPath(iconPath) {
 /**
  * 获取 UI 资源路径
  * @param {string} filename - UI 文件名 (如 "Background.png")
+ * @param {{ silent?: boolean }} [options]
  * @returns {string} UI资源URL
  */
-export function getUIAssetPath(filename) {
+export function getUIAssetPath(filename, { silent = false } = {}) {
   const url = uiMap[filename];
   if (url) return url;
-  console.warn('未找到UI资源:', filename);
+  if (!silent) {
+    console.warn('未找到UI资源:', filename);
+  }
   return '';
 }
 
 /**
- * 获取物品数据库路径
- * @returns {string} 数据库JSON URL
+ * 解析宠物图标路径：
+ * 1. 优先使用 src/assets/ui/{petName}.png（保留已有高清 UI 头像）
+ * 2. 自动回退到原始物品表导出的 split_icons 图标（新宠物无需手动拷贝图标到 ui/）
+ * 3. 再按精灵名或宠物名在 split_icons 中查找
+ * 4. 最终回退到默认玩家属性图标
+ *
+ * @param {string} petName - 宠物存档键名（如 "Drako", "Narwhal"）
+ * @param {string} [fallbackIconPath] - 原始数据表中的 icon_path（如 "../split_icons/Narwhal.png"）
+ * @param {string} [fallbackSpriteName] - 原始数据表中的 icon_sprite（如 "Undead Dragon"）
+ * @returns {string} 图标 URL
  */
-export function getItemDatabasePath() {
-  try {
-    return new URL('../assets/Items/items_database.json', import.meta.url).href;
-  } catch (err) {
-    console.warn('无法加载物品数据库', err);
-    return '';
+export function resolvePetIconPath(petName, fallbackIconPath = '', fallbackSpriteName = '') {
+  if (petName && uiMap[`${petName}.png`]) {
+    return uiMap[`${petName}.png`];
   }
+
+  if (fallbackIconPath) {
+    const resolved = convertIconPath(fallbackIconPath);
+    if (resolved) return resolved;
+  }
+
+  if (fallbackSpriteName && iconMap[`${fallbackSpriteName}.png`]) {
+    return iconMap[`${fallbackSpriteName}.png`];
+  }
+
+  if (petName && iconMap[`${petName}.png`]) {
+    return iconMap[`${petName}.png`];
+  }
+
+  return uiMap['PlayerProperties.png'] || '';
 }

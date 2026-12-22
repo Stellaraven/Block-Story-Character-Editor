@@ -131,7 +131,7 @@
           :title="pet.unlocked ? `${pet.displayName} 属性` : `${pet.displayName} (未解锁)`"
         >
           <img
-            :src="getUIAssetPath(`${pet.name}.png`)"
+            :src="pet.iconUrl"
             :alt="pet.displayName"
             class="pet-icon"
             @error="handleIconError"
@@ -148,7 +148,7 @@ import { useSaveEditorStore } from '../../stores/saveEditor';
 import { useInventoryDrag } from '../../composables/useInventoryDrag';
 import { difficultyToSuffix } from '../../utils/difficulty';
 import { getUIAssetPath } from '../../utils/assetPath';
-import { PET_NAMES, getPetDisplayName, isPetUnlocked as checkPetUnlocked } from '../../utils/pets';
+import { buildPetList, getPetDisplayName, isPetUnlocked as checkPetUnlocked } from '../../utils/pets';
 import AchievementEditor from '../Achievements/AchievementEditor.vue';
 import ItemBrowser from './ItemBrowser.vue';
 import SpawnerEditor from './SpawnerEditor.vue';
@@ -170,11 +170,7 @@ const isCreativeMode = computed(() => store.activeMode === 'creative');
 
 const petList = computed(() => {
   const suffix = difficultyToSuffix(store.activeMode);
-  return PET_NAMES.map(name => ({
-    name,
-    displayName: getPetDisplayName(name),
-    unlocked: checkPetUnlocked(store.decryptedData, name, suffix)
-  }));
+  return buildPetList(store.decryptedData, suffix);
 });
 
 // 切换难度或重新加载存档时，若当前停留在已禁用的成就页或未解锁宠物页，自动切回物品查看器

@@ -2,7 +2,7 @@
 import { defineStore } from 'pinia';
 import { invoke } from '@tauri-apps/api/core';
 import { ElMessage } from 'element-plus';
-import itemsDatabaseJson from '../assets/Items/items_database.json';
+import { ITEMS, GAME_DATA_META } from '../data/gameData';
 
 // 是否启用存档加解密相关功能（当前游戏已取消存档加密，暂时禁用；后续改为 true 即可恢复）
 export const ENCRYPTION_ENABLED = false;
@@ -28,9 +28,9 @@ export const useSaveEditorStore = defineStore('saveEditor', {
       story: {}
     },
 
-    // 物品数据库
-    itemDatabase: [],
-    itemDatabaseLoaded: false,
+    // 物品数据库（编译期由 virtual:game-data 自动生成）
+    itemDatabase: ITEMS,
+    itemDatabaseLoaded: true,
 
     // UI 状态
     isLoading: false,
@@ -69,20 +69,13 @@ export const useSaveEditorStore = defineStore('saveEditor', {
   },
 
   actions: {
-    // 加载物品数据库
+    // 加载物品数据库（数据已在编译期注入，保留方法以兼容现有调用方）
     async loadItemDatabase() {
       if (this.itemDatabaseLoaded) return;
 
-      try {
-        // 与 ItemBrowser.vue / SpawnerEditor.vue 保持一致的静态导入，避免 Vite 混合导入警告
-        const data = itemsDatabaseJson;
-        this.itemDatabase = data.items || [];
-        this.itemDatabaseLoaded = true;
-        console.log(`物品数据库加载成功: ${this.itemDatabase.length} 个物品`);
-      } catch (error) {
-        console.error('加载物品数据库失败:', error);
-        ElMessage.error('加载物品数据库失败');
-      }
+      this.itemDatabase = ITEMS;
+      this.itemDatabaseLoaded = true;
+      console.log(`物品数据库就绪: ${GAME_DATA_META.itemCount} 个物品`);
     },
 
     // 加载存档列表

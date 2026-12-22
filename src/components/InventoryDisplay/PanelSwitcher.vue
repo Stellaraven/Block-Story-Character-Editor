@@ -72,7 +72,7 @@
         :title="pet.unlocked ? `${pet.displayName} 物品栏` : `${pet.displayName} (未解锁)`"
       >
         <img
-          :src="getUIAssetPath(`${pet.name}.png`)"
+          :src="pet.iconUrl"
           :alt="pet.displayName"
           class="pet-icon"
           @error="handlePetIconError"
@@ -86,7 +86,7 @@
 import { computed, watch } from 'vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
 import { getUIAssetPath } from '../../utils/assetPath';
-import { PET_NAMES, getPetDisplayName, isPetUnlocked as checkPetUnlocked } from '../../utils/pets';
+import { buildPetList, isPetUnlocked as checkPetUnlocked } from '../../utils/pets';
 
 const store = useSaveEditorStore();
 
@@ -96,14 +96,9 @@ const activePanel = computed(() => store.activeRightPanel);
 // 当前激活的宠物
 const activePet = computed(() => store.activePet);
 
-// 宠物列表(包含解锁状态)
+// 宠物列表(包含解锁状态与自动解析图标)
 const petList = computed(() => {
-  const suffix = store.currentSuffix;
-  return PET_NAMES.map(name => ({
-    name,
-    displayName: getPetDisplayName(name),
-    unlocked: checkPetUnlocked(store.decryptedData, name, suffix)
-  }));
+  return buildPetList(store.decryptedData, store.currentSuffix);
 });
 
 // 切换难度或重新加载存档时，若当前宠物在该难度下未解锁，自动切回人物物品栏

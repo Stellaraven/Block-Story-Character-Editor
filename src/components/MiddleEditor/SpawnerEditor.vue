@@ -1,7 +1,7 @@
 <template>
   <div class="spawner-editor-container">
 
-    <!-- 上方：刷怪箱预览区 (2行3列，静态网格不因拖动改变位置) -->
+    <!-- 上方：刷怪箱预览区 (保持每页 2行3列 布局，超出时垂直滚动，静态网格不因拖动改变位置) -->
     <div class="spawner-preview-section">
       <div class="section-title">刷怪箱列表 (拖动到物品栏)</div>
       <div class="spawner-grid">
@@ -92,38 +92,39 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed } from 'vue';
 import { Search } from '@element-plus/icons-vue';
 import { useInventoryDrag } from '../../composables/useInventoryDrag';
-import itemsDatabase from '../../assets/Items/items_database.json';
-import mobMapping from '../../assets/Items/antique_spawner_mob_mapping.json';
+import { MOBS, SPAWNER_BLOCKS, getMobById } from '../../data/gameData';
 import { convertIconPath } from '../../utils/assetPath';
 
 const { isDragging, startCatalogDrag, endDrag } = useInventoryDrag();
 
-// 可编辑的刷怪箱物品名称
-const spawnerNames = [
-  'Yellow Flower',
-  'Spider Web',
-  'Duck Spawner',
-  'Nest',
-  'Antique Spawner',
-  'Desert Bird Spawner'
-];
+// 刷怪箱方块数据（由编译期原始数据表自动构建，挂载局部 Tooltip 交互状态）
+const spawnerBlocks = ref(
+  SPAWNER_BLOCKS.map(item => ({
+    ...item,
+    imageError: false,
+    showTooltip: false,
+    tooltipX: 0,
+    tooltipY: 0
+  }))
+);
 
-// 刷怪箱方块数据
-const spawnerBlocks = ref([]);
-
-// 怪物列表
-const allMobs = ref([]);
-const totalMobs = computed(() => allMobs.value.length);
+// 怪物列表（由编译期原始数据表自动构建，按 mob_id 升序）
+const totalMobs = MOBS.length;
 
 // 当前选中的怪物ID
-const currentMobId = ref(0);
+const currentMobId = ref(MOBS[0]?.mob_id ?? 0);
 
 // 当前选中的怪物数据
 const currentMob = computed(() => {
-  return allMobs.value.find(m => m.mob_id === currentMobId.value) || allMobs.value[0];
+  return getMobById(currentMobId.value) || MOBS[0] || {
+    mob_id: 0,
+    mob_type: '',
+    display_name_en: '',
+    display_name_zh: ''
+  };
 });
 
 // 搜索关键词
@@ -132,26 +133,28 @@ const searchQuery = ref('');
 // 筛选后的怪物列表
 const filteredMobs = computed(() => {
   if (!searchQuery.value.trim()) {
-    return allMobs.value;
+    return MOBS;
   }
 
   const query = searchQuery.value.toLowerCase();
-  const results = allMobs.value.filter(mob => {
+  const results = MOBS.filter(mob => {
+    const matchType = mob.mob_type.toLowerCase().includes(query);
     const matchZh = mob.display_name_zh.toLowerCase().includes(query);
     const matchEn = mob.display_name_en.toLowerCase().includes(query);
     const matchId = mob.mob_id.toString().includes(query);
-    return matchZh || matchEn || matchId;
+    return matchType || matchZh || matchEn || matchId;
   });
 
   // 按匹配度排序：完全匹配 > 开头匹配 > 包含匹配
   return results.sort((a, b) => {
     const getMatchScore = (mob) => {
+      const type = mob.mob_type.toLowerCase();
       const zh = mob.display_name_zh.toLowerCase();
       const en = mob.display_name_en.toLowerCase();
       const id = mob.mob_id.toString();
 
-      if (zh === query || en === query || id === query) return 3;
-      if (zh.startsWith(query) || en.startsWith(query) || id.startsWith(query)) return 2;
+      if (zh === query || en === query || type === query || id === query) return 3;
+      if (zh.startsWith(query) || en.startsWith(query) || type.startsWith(query) || id.startsWith(query)) return 2;
       return 1;
     };
 
@@ -161,34 +164,6 @@ const filteredMobs = computed(() => {
     if (scoreA !== scoreB) return scoreB - scoreA;
     return a.mob_id - b.mob_id; // ID 升序
   });
-});
-
-// 加载数据
-onMounted(() => {
-  // 加载刷怪箱方块
-  spawnerBlocks.value = spawnerNames
-    .map(name => {
-      const item = itemsDatabase.items.find(item => item.name_en === name);
-      if (item) {
-        return {
-          ...item,
-          imageError: false,
-          showTooltip: false,
-          tooltipX: 0,
-          tooltipY: 0
-        };
-      }
-      return null;
-    })
-    .filter(item => item !== null);
-
-  // 加载怪物数据
-  allMobs.value = mobMapping.mappings || [];
-
-  // 默认选中第一个怪物
-  if (allMobs.value.length > 0) {
-    currentMobId.value = allMobs.value[0].mob_id;
-  }
 });
 
 // 获取物品图标路径
@@ -291,16 +266,37 @@ const updateTooltipPosition = (event, spawner) => {
 .spawner-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(2, 1fr);
+  grid-auto-rows: minmax(80px, 50%);
   flex: 1;
   min-height: 0;
   width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.spawner-grid::-webkit-scrollbar {
+  width: 8px;
+}
+
+.spawner-grid::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.spawner-grid::-webkit-scrollbar-thumb {
+  background: rgba(210, 180, 140, 0.5);
+  border-radius: 4px;
+}
+
+.spawner-grid::-webkit-scrollbar-thumb:hover {
+  background: rgba(210, 180, 140, 0.7);
 }
 
 .spawner-cell {
   position: relative;
   background: url('../../assets/ui/InventorySlot.png') center/contain no-repeat;
   border: 2px solid rgba(210, 180, 140, 0.6);
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;

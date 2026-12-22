@@ -207,10 +207,50 @@ def diff_achievements(old_ach: dict, new_ach: dict) -> None:
         print(f"      ... 其余 {len(removed) - 20} 项省略")
 
 
+def preserve_old_pet_translations(new_pets: dict, old_pets: dict) -> int:
+    """若新版宠物中文名回退为英文或内部名，则沿用旧版已有中文显示名"""
+    old_zh_by_name = {}
+    for entry in old_pets.get("pets", []):
+        name = entry.get("name", "")
+        en = entry.get("name_en", "")
+        zh = entry.get("name_zh", "")
+        if name and zh and zh != name and zh != en:
+            old_zh_by_name[name] = zh
+
+    restored = 0
+    for entry in new_pets.get("pets", []):
+        name = entry.get("name", "")
+        zh = entry.get("name_zh", "")
+        # 优先保留人工润色过的旧版中文宠物名（如 Drako -> 小黑龙）
+        if name in old_zh_by_name and zh != old_zh_by_name[name]:
+            entry["name_zh"] = old_zh_by_name[name]
+            restored += 1
+    return restored
+
+
+def diff_pets(old_pets: dict, new_pets: dict) -> None:
+    old_by_name = {p["name"]: p for p in old_pets.get("pets", [])}
+    new_by_name = {p["name"]: p for p in new_pets.get("pets", [])}
+
+    added = [p for n, p in new_by_name.items() if n not in old_by_name]
+    removed = [p for n, p in old_by_name.items() if n not in new_by_name]
+
+    print("=" * 60)
+    print(f"宠物表对比: 旧版 {len(old_by_name)} 项 -> 新版 {len(new_by_name)} 项")
+    print(f"  + 新增宠物: {len(added)} 项")
+    for p in sorted(added, key=lambda x: x.get("type_id", 0)):
+        print(f"      [{p.get('type_id', '?')}] {p['name']} ({p.get('name_zh', '')}) -> {p.get('icon_path', '')}")
+
+    print(f"  - 消失宠物: {len(removed)} 项")
+    for p in sorted(removed, key=lambda x: x.get("type_id", 0)):
+        print(f"      [{p.get('type_id', '?')}] {p['name']} ({p.get('name_zh', '')})")
+
+
 def apply_sync(
     dump_dir: Path,
     new_db: dict,
     new_mobs: dict | None,
+    new_pets: dict | None,
     new_achievements: dict | None,
 ) -> None:
     save_json(TARGET_ITEMS_DIR / "items_database.json", new_db)
@@ -219,6 +259,10 @@ def apply_sync(
     if new_mobs is not None:
         save_json(TARGET_ITEMS_DIR / "antique_spawner_mob_mapping.json", new_mobs)
         print(f"[已写入] {TARGET_ITEMS_DIR / 'antique_spawner_mob_mapping.json'}")
+
+    if new_pets is not None:
+        save_json(TARGET_ITEMS_DIR / "pets_database.json", new_pets)
+        print(f"[已写入] {TARGET_ITEMS_DIR / 'pets_database.json'}")
 
     if new_achievements is not None:
         TARGET_TAURI_DB_DIR.mkdir(parents=True, exist_ok=True)
@@ -282,6 +326,21 @@ def main() -> None:
                 print(f"[翻译补全] 已沿用旧版 {restored_mobs} 条中文怪物译名")
         diff_mobs(old_mobs, new_mobs)
 
+    dump_pets_path = args.dump_dir / "pets_database.json"
+    new_pets = None
+    if dump_pets_path.exists():
+        old_pets_path = TARGET_ITEMS_DIR / "pets_database.json"
+        new_pets = load_json(dump_pets_path)
+        if old_pets_path.exists():
+            old_pets = load_json(old_pets_path)
+            if not args.no_preserve_old_zh:
+                restored_pets = preserve_old_pet_translations(new_pets, old_pets)
+                if restored_pets:
+                    print(f"[翻译补全] 已沿用旧版 {restored_pets} 条中文宠物译名")
+            diff_pets(old_pets, new_pets)
+        else:
+            print(f"[宠物表] 将新建 {old_pets_path}（共 {len(new_pets.get('pets', []))} 项）")
+
     dump_ach_path = args.dump_dir / "achievements_database.json"
     new_achievements = None
     if dump_ach_path.exists():
@@ -298,7 +357,7 @@ def main() -> None:
             print(f"[成就表] 将新建 {old_ach_path}（共 {len(new_achievements.get('achievements', []))} 项）")
 
     if args.apply:
-        apply_sync(args.dump_dir, new_db, new_mobs, new_achievements)
+        apply_sync(args.dump_dir, new_db, new_mobs, new_pets, new_achievements)
     else:
         print("\n当前为预览模式，未修改任何项目文件。确认无误后请加 --apply 参数执行同步。")
 

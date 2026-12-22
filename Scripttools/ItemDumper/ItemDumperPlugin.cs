@@ -18,7 +18,7 @@ namespace BlockStoryItemDumper
     {
         public const string PluginGuid = "com.blockstory.itemdumper";
         public const string PluginName = "BlockStory Item Dumper";
-        public const string PluginVersion = "1.1.0";
+        public const string PluginVersion = "1.2.0";
 
         private bool _showUi = true;
         private bool _isDumping = false;
@@ -73,7 +73,7 @@ namespace BlockStoryItemDumper
             GUILayout.Label(_statusMessage);
 
             GUI.enabled = !_isDumping;
-            if (GUILayout.Button(_isDumping ? "正在导出..." : "立即导出物品表 + 图标 + 怪物表 + 成就表 (F9)", GUILayout.Height(30)))
+            if (GUILayout.Button(_isDumping ? "正在导出..." : "立即导出物品 + 图标 + 怪物 + 宠物 + 成就 (F9)", GUILayout.Height(30)))
             {
                 ExecuteDump();
             }
@@ -120,18 +120,21 @@ namespace BlockStoryItemDumper
                 var enSheets = LoadTranslationSheets(LanguageCode.EN, report);
 
                 // 1. 导出物品表与切片图标
-                int itemCount = DumpItemsAndIcons(databases, zhSheets, enSheets, report);
+                var exportedItems = DumpItemsAndIcons(databases, zhSheets, enSheets, report);
 
                 // 2. 导出刷怪箱怪物映射表
                 int mobCount = DumpMobMapping(databases, zhSheets, enSheets, report);
 
-                // 3. 导出成就数据表
+                // 3. 导出宠物数据表
+                int petCount = DumpPets(exportedItems, zhSheets, enSheets, report);
+
+                // 4. 导出成就数据表
                 int achievementCount = DumpAchievements(zhSheets, enSheets, report);
 
                 string reportPath = Path.Combine(DumpRootDir, "dump_report.txt");
                 File.WriteAllText(reportPath, report.ToString(), new UTF8Encoding(false));
 
-                _statusMessage = $"导出成功！物品 {itemCount} 项，怪物 {mobCount} 项，成就 {achievementCount} 项 -> {DumpRootDir}";
+                _statusMessage = $"导出成功！物品 {exportedItems.Count} 项，怪物 {mobCount} 项，宠物 {petCount} 项，成就 {achievementCount} 项 -> {DumpRootDir}";
                 Logger.LogInfo(_statusMessage);
             }
             catch (Exception ex)
@@ -202,7 +205,7 @@ namespace BlockStoryItemDumper
             return sheets;
         }
 
-        private int DumpItemsAndIcons(
+        private List<ItemRecord> DumpItemsAndIcons(
             List<InvDatabase> databases,
             Dictionary<SheetTitle, Dictionary<string, string>> zhSheets,
             Dictionary<SheetTitle, Dictionary<string, string>> enSheets,
@@ -298,6 +301,8 @@ namespace BlockStoryItemDumper
                         }
 
                         string nameZh = ResolveTranslation(item.name, zhItemNames, enItemNames);
+                        bool isSpawner = (item.options & InvBaseItem.Option.Spawner) != 0;
+                        bool isPet = (item.extraOptions & InvBaseItem.ExtraOption.Pet) != 0;
 
                         itemsById[id32] = new ItemRecord
                         {
@@ -308,7 +313,10 @@ namespace BlockStoryItemDumper
                             name_zh = nameZh,
                             icon_sprite = spriteName,
                             icon_atlas = iconRelativePath,
-                            icon_path = iconRelativePath
+                            icon_path = iconRelativePath,
+                            category = (int)item.category,
+                            is_spawner = isSpawner,
+                            is_pet = isPet
                         };
                     }
                 }
@@ -347,7 +355,216 @@ namespace BlockStoryItemDumper
             }
             report.AppendLine();
 
-            return sortedItems.Count;
+            return sortedItems;
+        }
+
+        private int DumpPets(
+            List<ItemRecord> exportedItems,
+            Dictionary<SheetTitle, Dictionary<string, string>> zhSheets,
+            Dictionary<SheetTitle, Dictionary<string, string>> enSheets,
+            StringBuilder report)
+        {
+            zhSheets.TryGetValue(SheetTitle.Mobs, out var zhMobs);
+            enSheets.TryGetValue(SheetTitle.Mobs, out var enMobs);
+
+            var pets = new List<PetRecord>();
+            var seenNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            // 1. 枚举游戏内 PetNames.Type，通过 PetPrefabCatalog 获取存档实际键名前缀
+            var enumValues = Enum.GetValues(typeof(PetNames.Type))
+                .Cast<PetNames.Type>()
+                .Where(t => t != PetNames.Type.Length && (int)t >= 0)
+                .OrderBy(t => (int)t)
+                .ToList();
+
+            foreach (var petType in enumValues)
+            {
+                int typeId = (int)petType;
+                string enumName = Enum.GetName(typeof(PetNames.Type), petType) ?? petType.ToString();
+                string prefabName = ResolveCanonicalPetName(petType, enumName);
+                if (string.IsNullOrEmpty(prefabName) || !seenNames.Add(prefabName))
+                {
+                    continue;
+                }
+
+                ItemRecord soulItem = FindPetSoulItem(exportedItems, prefabName, enumName);
+                string displayEn = ResolvePetNameEn(prefabName, enumName, soulItem, enMobs);
+                string displayZh = ResolvePetNameZh(prefabName, enumName, soulItem, zhMobs, displayEn);
+
+                pets.Add(new PetRecord
+                {
+                    type_id = typeId,
+                    enum_name = enumName,
+                    name = prefabName,
+                    name_en = displayEn,
+                    name_zh = displayZh,
+                    soul_item_name = soulItem?.name_en ?? "",
+                    icon_sprite = soulItem?.icon_sprite ?? prefabName,
+                    icon_path = soulItem?.icon_path ?? ""
+                });
+            }
+
+            // 2. 兜底扫描带有 ExtraOption.Pet 标记但未在 PetNames.Type 枚举中匹配到的召唤物品
+            foreach (var item in exportedItems.Where(i => i.is_pet))
+            {
+                string inferredName = NormalizeCompactKey(
+                    !string.IsNullOrEmpty(item.icon_sprite)
+                        ? item.icon_sprite
+                        : StripSoulSuffix(item.name_en));
+
+                if (string.IsNullOrEmpty(inferredName) || !seenNames.Add(inferredName))
+                {
+                    continue;
+                }
+
+                string displayEn = ResolvePetNameEn(inferredName, inferredName, item, enMobs);
+                string displayZh = ResolvePetNameZh(inferredName, inferredName, item, zhMobs, displayEn);
+
+                pets.Add(new PetRecord
+                {
+                    type_id = pets.Count,
+                    enum_name = inferredName,
+                    name = inferredName,
+                    name_en = displayEn,
+                    name_zh = displayZh,
+                    soul_item_name = item.name_en,
+                    icon_sprite = item.icon_sprite,
+                    icon_path = item.icon_path
+                });
+            }
+
+            var output = new PetsDatabaseOutput
+            {
+                version = "1.0",
+                total_pets = pets.Count,
+                pets = pets
+            };
+
+            string json = JsonConvert.SerializeObject(output, Formatting.Indented);
+            File.WriteAllText(Path.Combine(DumpRootDir, "pets_database.json"), json, new UTF8Encoding(false));
+
+            report.AppendLine($"宠物表导出汇总: 共 {pets.Count} 项");
+            return pets.Count;
+        }
+
+        private static string ResolveCanonicalPetName(PetNames.Type petType, string enumName)
+        {
+            try
+            {
+                string prefab = PetPrefabCatalog.GetDefaultPrefabName((byte)(int)petType);
+                if (!string.IsNullOrEmpty(prefab))
+                {
+                    return prefab.Replace("(Clone)", "").Trim();
+                }
+            }
+            catch
+            {
+                // 回退到枚举名
+            }
+            return enumName;
+        }
+
+        private static ItemRecord FindPetSoulItem(List<ItemRecord> items, string prefabName, string enumName)
+        {
+            string targetPrefab = NormalizeCompactKey(prefabName);
+            string targetEnum = NormalizeCompactKey(enumName);
+
+            bool MatchesKey(string value)
+            {
+                string compact = NormalizeCompactKey(value);
+                return !string.IsNullOrEmpty(compact) &&
+                    (compact.Equals(targetPrefab, StringComparison.OrdinalIgnoreCase) ||
+                     compact.Equals(targetEnum, StringComparison.OrdinalIgnoreCase));
+            }
+
+            // 优先匹配显式标记为 Pet 的召唤物，再按 icon_sprite / 物品名回退
+            return items.FirstOrDefault(i => i.is_pet && MatchesKey(i.icon_sprite))
+                ?? items.FirstOrDefault(i => i.is_pet && MatchesKey(StripSoulSuffix(i.name_en)))
+                ?? items.FirstOrDefault(i => i.databaseID == 1 && MatchesKey(i.icon_sprite))
+                ?? items.FirstOrDefault(i => i.databaseID == 1 && MatchesKey(StripSoulSuffix(i.name_en)));
+        }
+
+        private static string ResolvePetNameEn(
+            string prefabName,
+            string enumName,
+            ItemRecord soulItem,
+            Dictionary<string, string> enMobs)
+        {
+            if (enMobs != null)
+            {
+                if (enMobs.TryGetValue(prefabName, out string byPrefab) && !string.IsNullOrEmpty(byPrefab))
+                {
+                    return byPrefab;
+                }
+                if (enMobs.TryGetValue(enumName, out string byEnum) && !string.IsNullOrEmpty(byEnum))
+                {
+                    return byEnum;
+                }
+            }
+
+            if (soulItem != null && !string.IsNullOrEmpty(soulItem.name_en))
+            {
+                string stripped = StripSoulSuffix(soulItem.name_en);
+                if (!string.IsNullOrEmpty(stripped))
+                {
+                    return stripped;
+                }
+            }
+
+            return prefabName;
+        }
+
+        private static string ResolvePetNameZh(
+            string prefabName,
+            string enumName,
+            ItemRecord soulItem,
+            Dictionary<string, string> zhMobs,
+            string fallbackEn)
+        {
+            if (soulItem != null && !string.IsNullOrEmpty(soulItem.name_zh) && soulItem.name_zh != soulItem.name_en)
+            {
+                string stripped = soulItem.name_zh.EndsWith("之魂", StringComparison.Ordinal)
+                    ? soulItem.name_zh.Substring(0, soulItem.name_zh.Length - 2).Trim()
+                    : soulItem.name_zh.Trim();
+                if (!string.IsNullOrEmpty(stripped))
+                {
+                    return stripped;
+                }
+            }
+
+            if (zhMobs != null)
+            {
+                if (zhMobs.TryGetValue(prefabName, out string byPrefab) && !string.IsNullOrEmpty(byPrefab))
+                {
+                    return byPrefab;
+                }
+                if (zhMobs.TryGetValue(enumName, out string byEnum) && !string.IsNullOrEmpty(byEnum))
+                {
+                    return byEnum;
+                }
+            }
+
+            return fallbackEn;
+        }
+
+        private static string StripSoulSuffix(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return "";
+            if (name.EndsWith(" Soul", StringComparison.OrdinalIgnoreCase))
+            {
+                return name.Substring(0, name.Length - 5).Trim();
+            }
+            if (name.EndsWith(" Pet", StringComparison.OrdinalIgnoreCase))
+            {
+                return name.Substring(0, name.Length - 4).Trim();
+            }
+            return name.Trim();
+        }
+
+        private static string NormalizeCompactKey(string value)
+        {
+            if (string.IsNullOrEmpty(value)) return "";
+            return value.Replace(" ", "").Replace("_", "").Trim();
         }
 
         private int DumpMobMapping(
@@ -1092,6 +1309,28 @@ namespace BlockStoryItemDumper
             public string name_zh { get; set; }
             public string icon_sprite { get; set; }
             public string icon_atlas { get; set; }
+            public string icon_path { get; set; }
+            public int category { get; set; }
+            public bool is_spawner { get; set; }
+            public bool is_pet { get; set; }
+        }
+
+        private sealed class PetsDatabaseOutput
+        {
+            public string version { get; set; }
+            public int total_pets { get; set; }
+            public List<PetRecord> pets { get; set; }
+        }
+
+        private sealed class PetRecord
+        {
+            public int type_id { get; set; }
+            public string enum_name { get; set; }
+            public string name { get; set; }
+            public string name_en { get; set; }
+            public string name_zh { get; set; }
+            public string soul_item_name { get; set; }
+            public string icon_sprite { get; set; }
             public string icon_path { get; set; }
         }
 

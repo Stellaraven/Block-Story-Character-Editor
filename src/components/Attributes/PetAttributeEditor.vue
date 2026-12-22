@@ -55,6 +55,7 @@ import { computed } from 'vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
 import { PET_ATTRIBUTES, getPetAttributeKey, convertToType, isValidNumber } from '../../utils/attributeTranslations';
 import { getUIAssetPath } from '../../utils/assetPath';
+import { getPetIconPath as resolvePetAvatar } from '../../utils/pets';
 
 const props = defineProps({
   petName: {
@@ -102,10 +103,10 @@ const attributes = computed(() => {
 });
 
 /**
- * 获取宠物图标路径
+ * 获取宠物图标路径（自动兼容 ui/ 头像与原始表导出的 split_icons/ 图标）
  */
 function getPetIconPath(petName) {
-  return getUIAssetPath(`${petName}.png`);
+  return resolvePetAvatar(petName);
 }
 
 /**

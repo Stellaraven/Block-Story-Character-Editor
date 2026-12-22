@@ -1,54 +1,34 @@
-// 全量宠物列表与解锁检测工具（对应游戏内 PetNames.Type 全部 19 种宠物）
+/**
+ * 宠物数据与解锁检测工具
+ *
+ * 宠物列表由编译期插件 `vite/gameDataPlugin.js` 根据原始数据表
+ * （pets_database.json + items_database.json）自动生成；
+ * 同时支持在运行时兼容发现存档中尚未同步进数据表的新增宠物。
+ */
+import {
+  PETS,
+  PET_NAMES,
+  PETS_BY_NAME,
+  getPetByName,
+  getPetDisplayName,
+} from '../data/gameData';
+import { resolvePetIconPath } from './assetPath';
 
-export const PET_NAMES = [
-  'Drako',
-  'Arachy',
-  'Gontar',
-  'Slinki',
-  'Perseus',
-  'Mech',
-  'Snowman',
-  'BabyAshkore',
-  'RainbowBasilisk',
-  'Mati',
-  'Onyx',
-  'Daithir',
-  'Vairmut',
-  'Xordaraxus',
-  'Eldriar',
-  'Pegasus',
-  'Manticore',
-  'Elongata',
-  'UndeadDragon'
+export { PETS, PET_NAMES, getPetByName, getPetDisplayName };
+
+// 宠物属性键后缀，用于从存档自动兜底识别未知新宠物
+const PET_RUNTIME_ATTR_SUFFIXES = [
+  '(Clone) Current Level',
+  '(Clone) Attack',
+  '(Clone) MaxHealth',
 ];
 
-export const PET_DISPLAY_NAMES = {
-  Drako: '小黑龙',
-  Arachy: '蜘蛛',
-  Gontar: '外星狗',
-  Slinki: '狗',
-  Perseus: '猫',
-  Mech: '机甲',
-  Snowman: '雪人',
-  BabyAshkore: '电龙',
-  RainbowBasilisk: '彩虹蛇怪',
-  Mati: '马蒂',
-  Onyx: '不死鸟',
-  Daithir: '冰龙',
-  Vairmut: '火龙',
-  Xordaraxus: '龙主的座龙',
-  Eldriar: '陨石龙',
-  Pegasus: '太阳飞马',
-  Manticore: '狮蝎',
-  Elongata: '长颈龙',
-  UndeadDragon: '亡灵龙'
-};
-
 /**
- * 获取宠物中文显示名
+ * 获取宠物图标 URL（优先 ui/{petName}.png，自动回退 split_icons 导出图标）
  */
-export function getPetDisplayName(petName) {
-  return PET_DISPLAY_NAMES[petName] || petName;
+export function getPetIconPath(petName) {
+  const pet = getPetByName(petName);
+  return resolvePetIconPath(petName, pet?.iconPath || '', pet?.iconSprite || '');
 }
 
 /**
@@ -67,4 +47,64 @@ export function isPetUnlocked(decryptedData, petName, suffix) {
     hasOwn(`${petName}(Clone) Attack${suffix}`) ||
     hasOwn(`${petName}(Clone) MaxHealth${suffix}`)
   );
+}
+
+/**
+ * 从当前存档中兜底发现尚未写入原始数据表的新增宠物键名（仅识别指定难度下已解锁的未知宠物）
+ */
+export function discoverUnknownPetsInSave(decryptedData, suffix) {
+  if (!decryptedData) return [];
+
+  const discovered = new Set();
+  const knownLower = new Set(PET_NAMES.map((name) => name.toLowerCase()));
+
+  for (const key of Object.keys(decryptedData)) {
+    // 按当前难度后缀过滤
+    if (suffix) {
+      if (!key.endsWith(suffix)) continue;
+    } else if (
+      key.endsWith('_survival') ||
+      key.endsWith('_hardcore') ||
+      key.endsWith('_creative')
+    ) {
+      continue;
+    }
+
+    const baseKey = suffix ? key.slice(0, -suffix.length) : key;
+    for (const attrMarker of PET_RUNTIME_ATTR_SUFFIXES) {
+      if (!baseKey.endsWith(attrMarker)) continue;
+      const candidate = baseKey.slice(0, -attrMarker.length).trim();
+      if (!candidate || candidate.includes(' ')) continue;
+      if (!knownLower.has(candidate.toLowerCase())) {
+        discovered.add(candidate);
+      }
+      break;
+    }
+  }
+
+  return Array.from(discovered);
+}
+
+/**
+ * 构建当前难度下的完整宠物列表（编译期数据表宠物 + 存档运行时兜底发现的新宠物）
+ */
+export function buildPetList(decryptedData, suffix) {
+  const list = PETS.map((pet) => ({
+    name: pet.name,
+    displayName: pet.displayName,
+    iconUrl: resolvePetIconPath(pet.name, pet.iconPath, pet.iconSprite),
+    unlocked: isPetUnlocked(decryptedData, pet.name, suffix),
+  }));
+
+  for (const extraName of discoverUnknownPetsInSave(decryptedData, suffix)) {
+    if (PETS_BY_NAME.has(extraName)) continue;
+    list.push({
+      name: extraName,
+      displayName: extraName,
+      iconUrl: resolvePetIconPath(extraName),
+      unlocked: true,
+    });
+  }
+
+  return list;
 }

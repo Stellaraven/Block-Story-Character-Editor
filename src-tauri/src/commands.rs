@@ -555,6 +555,67 @@ mod tests {
     }
 
     #[test]
+    fn test_collect_travel_achievements_is_data_driven() {
+        // 即使成就顺序重排、ID 改变或新增距离成就，也应完全按数据库 requirement.type == "travel" 自动识别
+        let mut save = IndexMap::new();
+        save.insert("Distance Travelled In Vehicle_survival".to_string(), serde_json::json!(12000));
+        save.insert("Distance Travelled Mounted_survival".to_string(), serde_json::json!(3000));
+        save.insert("Distance Travelled_survival".to_string(), serde_json::json!(50000));
+
+        let db_achievements = vec![
+            serde_json::json!({
+                "id": "Player_099",
+                "title": "Future Space Driver",
+                "title_cn": "未来太空司机",
+                "requirement": {
+                    "type": "travel",
+                    "description": "驾驶载具移动 200000 米",
+                    "description_en": "Vehicle 200000 meters",
+                    "parameters": { "type": "Vehicle", "distance": "200000" }
+                }
+            }),
+            serde_json::json!({
+                "id": "Player_100",
+                "title": "Mount Master",
+                "title_cn": "骑乘大师",
+                "requirement": {
+                    "type": "travel",
+                    "description": "骑乘移动 10000 米",
+                    "description_en": "Mount 10000 meters",
+                    "parameters": { "type": "Mount", "distance": "10000" }
+                }
+            }),
+            serde_json::json!({
+                "id": "Player_101",
+                "title": "Walk Master",
+                "title_cn": "步行大师",
+                "requirement": {
+                    "type": "travel",
+                    "description": "步行 100000 米",
+                    "description_en": "Walk 100000 meters",
+                    "parameters": { "type": "Walk", "distance": "100000" }
+                }
+            }),
+        ];
+
+        let found = collect_travel_achievements(&save, &db_achievements, "_survival");
+        assert_eq!(found.len(), 3);
+        assert_eq!(found[0].title_en, "Future Space Driver");
+        assert_eq!(found[0].key, "Distance Travelled In Vehicle_survival");
+        assert_eq!(found[0].current_value, 12000);
+        assert_eq!(found[0].max_value, 200000);
+        assert!(!found[0].is_completed);
+
+        assert_eq!(found[1].title_en, "Mount Master");
+        assert_eq!(found[1].key, "Distance Travelled Mounted_survival");
+        assert_eq!(found[1].max_value, 10000);
+
+        assert_eq!(found[2].title_en, "Walk Master");
+        assert_eq!(found[2].key, "Distance Travelled_survival");
+        assert_eq!(found[2].max_value, 100000);
+    }
+
+    #[test]
     fn test_native_save_order_is_never_reordered() {
         // 验证即使前端传入的 data 已被 BTreeMap 按字典序打乱，保存后仍严格维持原文件条目顺序
         let dir = PathBuf::from("EncryptedFile");
@@ -1000,6 +1061,82 @@ fn is_ignored_achievement_key(key: &str) -> bool {
         || key.starts_with("Achieve: Loyal Breaker daily caught up")
 }
 
+/// 将成就数据库中的 travel 子类型映射为存档内对应的距离统计键前缀
+fn travel_type_to_distance_key_base(travel_type: &str) -> Option<&'static str> {
+    match travel_type {
+        "Vehicle" => Some("Distance Travelled In Vehicle"),
+        "Mount" => Some("Distance Travelled Mounted"),
+        "Walk" => Some("Distance Travelled"),
+        _ => None,
+    }
+}
+
+/// 根据成就数据库动态识别距离类成就（不硬编码 Player_006/007/008 等顺序编号，自动兼容游戏更新新增或重排成就）
+fn collect_travel_achievements(
+    data: &IndexMap<String, serde_json::Value>,
+    achievements_array: &[serde_json::Value],
+    suffix: &str,
+) -> Vec<Achievement> {
+    let mut result = Vec::new();
+
+    for def in achievements_array {
+        if def["requirement"]["type"].as_str() != Some("travel") {
+            continue;
+        }
+
+        let Some(travel_type) = def["requirement"]["parameters"]["type"].as_str() else {
+            continue;
+        };
+        let Some(distance_key_base) = travel_type_to_distance_key_base(travel_type) else {
+            continue;
+        };
+
+        let distance_key = if suffix.is_empty() {
+            distance_key_base.to_string()
+        } else {
+            format!("{}{}", distance_key_base, suffix)
+        };
+
+        let Some(current_distance) = data.get(&distance_key).and_then(|v| v.as_i64()) else {
+            continue;
+        };
+
+        let title_cn = def["title_cn"]
+            .as_str()
+            .or_else(|| def["title"].as_str())
+            .unwrap_or("")
+            .to_string();
+        let title_en = def["title"].as_str().unwrap_or("").to_string();
+        let description = def["requirement"]["description"]
+            .as_str()
+            .or_else(|| def["requirement"]["description_en"].as_str())
+            .unwrap_or("")
+            .to_string();
+        let description_en = def["requirement"]["description_en"]
+            .as_str()
+            .unwrap_or("")
+            .to_string();
+        let max_distance = def["requirement"]["parameters"]["distance"]
+            .as_str()
+            .and_then(|s| s.parse::<i64>().ok())
+            .unwrap_or(1);
+
+        result.push(Achievement {
+            key: distance_key,
+            title: title_cn,
+            title_en,
+            description,
+            description_en,
+            type_name: "travel".to_string(),
+            current_value: current_distance,
+            max_value: max_distance,
+            is_completed: current_distance >= max_distance,
+        });
+    }
+
+    result
+}
+
 /// 导出存档 JSON 到 DecryptedFile 目录
 /// 保持原生存档条目顺序（禁止重排），每个条目一行，冒号后无空格，行首无缩进
 #[tauri::command]
@@ -1328,100 +1465,10 @@ pub async fn load_editable_achievements(
     println!("  - 总计返回: {} 个", achievements.len());
     println!("========================================");
 
-    // 处理特殊距离成就（通过特定条目值来满足成就条件）
-    println!("\n╔════════════════════════════════════════════════════════╗");
-    println!("║         检测特殊距离成就                               ║");
-    println!("╚════════════════════════════════════════════════════════╝");
-
-    // 距离成就定义（ID映射）
-    let travel_achievements = [
-        ("Distance Travelled In Vehicle", vec!["Player_007", "Player_008"]),  // 驾驶载具
-        ("Distance Travelled Mounted", vec!["Player_006"]),                   // 骑乘生物
-    ];
-
-    for (distance_key_base, achievement_ids) in travel_achievements.iter() {
-        // 构建完整的键名（带难度后缀）
-        let distance_key = if suffix.is_empty() {
-            distance_key_base.to_string()
-        } else {
-            format!("{}{}", distance_key_base, suffix)
-        };
-
-        println!("\n检索距离条目: '{}'", distance_key);
-
-        // 检查存档中是否存在该距离条目
-        if let Some(distance_value) = data.get(&distance_key) {
-            if let Some(current_distance) = distance_value.as_i64() {
-                println!("  ✓ 找到距离值: {} 米", current_distance);
-
-                // 为每个关联的成就创建条目
-                for achievement_id in achievement_ids {
-                    // 在数据库中查找对应的成就定义
-                    let achievement_def = achievements_array.iter().find(|def| {
-                        def["id"].as_str() == Some(*achievement_id)
-                    });
-
-                    if let Some(def) = achievement_def {
-                        let title_cn = def["title_cn"].as_str()
-                            .or_else(|| def["title"].as_str())
-                            .unwrap_or("")
-                            .to_string();
-
-                        let title_en = def["title"].as_str()
-                            .unwrap_or("")
-                            .to_string();
-
-                        let description = def["requirement"]["description"].as_str()
-                            .or_else(|| def["requirement"]["description_en"].as_str())
-                            .unwrap_or("")
-                            .to_string();
-
-                        let description_en = def["requirement"]["description_en"].as_str()
-                            .unwrap_or("")
-                            .to_string();
-
-                        let type_name = def["requirement"]["type"].as_str()
-                            .unwrap_or("travel")
-                            .to_string();
-
-                        // 从 requirement.parameters.distance 获取目标距离
-                        let max_distance = def["requirement"]["parameters"]["distance"]
-                            .as_str()
-                            .and_then(|s| s.parse::<i64>().ok())
-                            .unwrap_or(1);
-
-                        let is_completed = current_distance >= max_distance;
-
-                        println!("  └─ 成就: {} ({})", title_cn, title_en);
-                        println!("     进度: {}/{} 米 ({})",
-                            current_distance,
-                            max_distance,
-                            if is_completed { "已完成" } else { "未完成" }
-                        );
-
-                        // 添加到成就列表
-                        achievements.push(Achievement {
-                            key: distance_key.clone(),  // 使用距离条目的键名
-                            title: title_cn,
-                            title_en,
-                            description,
-                            description_en,
-                            type_name,
-                            current_value: current_distance,
-                            max_value: max_distance,
-                            is_completed,
-                        });
-                    } else {
-                        println!("  ✗ 在数据库中未找到成就 ID: {}", achievement_id);
-                    }
-                }
-            } else {
-                println!("  ✗ 距离值类型错误");
-            }
-        } else {
-            println!("  - 存档中未找到该距离条目（可能未解锁）");
-        }
-    }
+    // 根据成就数据库动态检测距离成就（无需硬编码成就 ID，自动兼容新增/重排）
+    let travel_list = collect_travel_achievements(&data, achievements_array, &suffix);
+    println!("动态匹配到距离类成就: {} 个", travel_list.len());
+    achievements.extend(travel_list);
 
     println!("\n========================================");
     println!("最终成就统计:");

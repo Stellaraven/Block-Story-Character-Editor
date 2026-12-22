@@ -63,10 +63,9 @@
 
 <script setup>
 import { ref, computed, reactive, watch } from 'vue';
-import { useSaveEditorStore } from '../../stores/saveEditor';
 import { useInventoryDrag } from '../../composables/useInventoryDrag';
 import { convertIconPath, getItemIconPath } from '../../utils/assetPath';
-import mobMapping from '../../assets/Items/antique_spawner_mob_mapping.json';
+import { getItemByName, getMobById, isSpawnerItem } from '../../data/gameData';
 
 const props = defineProps({
   // 物品名称(存档中的英文名)
@@ -108,7 +107,6 @@ const props = defineProps({
 
 const emit = defineEmits(['update-count']);
 
-const store = useSaveEditorStore();
 const { isDragging } = useInventoryDrag();
 const showTooltip = ref(false);
 const imageError = ref(false);
@@ -157,16 +155,12 @@ watch(isDragging, (active) => {
   }
 });
 
-// 从物品数据库查找物品信息
+// 从编译期物品索引按 O(1) 查找物品信息
 const itemInfo = computed(() => {
-  if (!hasItem.value || !store.itemDatabase || store.itemDatabase.length === 0) {
+  if (!hasItem.value) {
     return null;
   }
-
-  // 在物品数据库中查找匹配的物品(根据英文名)
-  return store.itemDatabase.find(item =>
-    item.name_en === props.itemName
-  );
+  return getItemByName(props.itemName);
 });
 
 // 物品贴图路径 - 使用统一的资源路径工具函数
@@ -207,32 +201,17 @@ const itemType = computed(() => {
   return typeMap[itemInfo.value.databaseID] || '未知';
 });
 
-// 怪物信息（如果物品是刷怪箱且有 data 字段）
+// 怪物信息（如果物品是刷怪箱且有 data 字段，按 O(1) 索引查找）
 const mobInfo = computed(() => {
   if (props.itemData === null || props.itemData === undefined) return null;
-
-  // 从怪物映射表中查找
-  const mob = mobMapping.mappings?.find(m => m.mob_id === props.itemData);
-  return mob || null;
+  return getMobById(props.itemData);
 });
-
-// 可编辑 data 的刷怪箱物品列表
-const spawnerNames = [
-  'Yellow Flower',
-  'Spider Web',
-  'Duck Spawner',
-  'Nest',
-  'Antique Spawner',
-  'Desert Bird Spawner'
-];
 
 // 判断是否应该显示 data 字段（只有刷怪箱物品才显示）
 const shouldShowData = computed(() => {
   if (props.itemData === null || props.itemData === undefined) return false;
   if (!props.itemName) return false;
-
-  // 检查物品名称是否在刷怪箱列表中
-  return spawnerNames.includes(props.itemName);
+  return isSpawnerItem(props.itemName);
 });
 
 function handleMouseEnter(event) {

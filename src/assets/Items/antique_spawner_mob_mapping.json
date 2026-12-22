@@ -5,7 +5,7 @@
     "block_id16": 63,
     "database_id": 0,
     "block_name": "Antique Spawner",
-    "block_name_zh": "{0} 刷怪箱",
+    "block_name_zh": "{0}刷怪箱",
     "category": 5
   },
   "mappings": [
@@ -14,14 +14,14 @@
       "mob_type": "BabyHorseOld",
       "mob_id": 0,
       "display_name_en": "Baby Horse",
-      "display_name_zh": "Baby Horse"
+      "display_name_zh": "旧版小马"
     },
     {
       "data": 1,
       "mob_type": "HorseOld",
       "mob_id": 1,
       "display_name_en": "Horse",
-      "display_name_zh": "Horse"
+      "display_name_zh": "旧版马"
     },
     {
       "data": 2,
@@ -49,7 +49,7 @@
       "mob_type": "Striker",
       "mob_id": 5,
       "display_name_en": "Striker",
-      "display_name_zh": "蝎子"
+      "display_name_zh": "攻击者"
     },
     {
       "data": 6,
@@ -371,7 +371,7 @@
       "mob_type": "Basilisk",
       "mob_id": 51,
       "display_name_en": "Basilisk",
-      "display_name_zh": "蛇怪"
+      "display_name_zh": "巴斯里斯克"
     },
     {
       "data": 52,
@@ -462,7 +462,7 @@
       "mob_type": "FemaleWarrior",
       "mob_id": 64,
       "display_name_en": "Paula",
-      "display_name_zh": "葆拉"
+      "display_name_zh": "宝拉"
     },
     {
       "data": 65,
@@ -623,7 +623,7 @@
       "mob_type": "Ashkore",
       "mob_id": 87,
       "display_name_en": "Ashkore",
-      "display_name_zh": "艾希科尔"
+      "display_name_zh": "阿什科尔"
     },
     {
       "data": 88,
@@ -903,7 +903,7 @@
       "mob_type": "Wyvern",
       "mob_id": 127,
       "display_name_en": "Wyvern",
-      "display_name_zh": "Wyvern"
+      "display_name_zh": "双足飞龙"
     },
     {
       "data": 128,
@@ -924,70 +924,70 @@
       "mob_type": "InfelixCentrum",
       "mob_id": 130,
       "display_name_en": "Infelix Centrum",
-      "display_name_zh": "Infelix Centrum"
+      "display_name_zh": "因费利克斯·森特鲁姆"
     },
     {
       "data": 131,
       "mob_type": "DragonWorm",
       "mob_id": 131,
       "display_name_en": "Dragon Worm",
-      "display_name_zh": "Dragon Worm"
+      "display_name_zh": "龙蠕虫"
     },
     {
       "data": 132,
       "mob_type": "Manticore",
       "mob_id": 132,
       "display_name_en": "Manticore",
-      "display_name_zh": "Manticore"
+      "display_name_zh": "蝎狮"
     },
     {
       "data": 133,
       "mob_type": "Orthros",
       "mob_id": 133,
       "display_name_en": "Orthros",
-      "display_name_zh": "Orthros"
+      "display_name_zh": "双头犬俄耳托斯"
     },
     {
       "data": 134,
       "mob_type": "Raptor",
       "mob_id": 134,
       "display_name_en": "Raptor",
-      "display_name_zh": "Raptor"
+      "display_name_zh": "迅猛龙"
     },
     {
       "data": 135,
       "mob_type": "Triceratops",
       "mob_id": 135,
       "display_name_en": "Triceratops",
-      "display_name_zh": "Triceratops"
+      "display_name_zh": "三角龙"
     },
     {
       "data": 136,
       "mob_type": "LavaGolem",
       "mob_id": 136,
       "display_name_en": "Lava Golem",
-      "display_name_zh": "Lava Golem"
+      "display_name_zh": "熔岩魔像"
     },
     {
       "data": 137,
       "mob_type": "SnowGolem",
       "mob_id": 137,
       "display_name_en": "Snow Golem",
-      "display_name_zh": "Snow Golem"
+      "display_name_zh": "冰雪魔像"
     },
     {
       "data": 138,
       "mob_type": "MountainGolem",
       "mob_id": 138,
       "display_name_en": "Mountain Golem",
-      "display_name_zh": "Mountain Golem"
+      "display_name_zh": "岩石魔像"
     },
     {
       "data": 139,
       "mob_type": "FemaleKnight",
       "mob_id": 139,
       "display_name_en": "Teresa",
-      "display_name_zh": "Teresa"
+      "display_name_zh": "女骑士"
     },
     {
       "data": 140,
@@ -1008,154 +1008,196 @@
       "mob_type": "CaveScorpion",
       "mob_id": 142,
       "display_name_en": "Cave Scorpion",
-      "display_name_zh": "Cave Scorpion"
+      "display_name_zh": "洞穴蝎子"
     },
     {
       "data": 143,
       "mob_type": "THEDRAGON",
       "mob_id": 143,
       "display_name_en": "Oathmaw The First Dragon",
-      "display_name_zh": "Oathmaw The First Dragon"
+      "display_name_zh": "誓约之颚"
     },
     {
       "data": 144,
       "mob_type": "UndeadDragon",
       "mob_id": 144,
       "display_name_en": "Oathmaw The Undead",
-      "display_name_zh": "Oathmaw The Undead"
+      "display_name_zh": "奥瑟莫"
     },
     {
       "data": 145,
       "mob_type": "Wyrm",
       "mob_id": 145,
       "display_name_en": "Wyrm",
-      "display_name_zh": "Wyrm"
+      "display_name_zh": "蛇龙"
     },
     {
       "data": 146,
       "mob_type": "FantasyTiger",
       "mob_id": 146,
       "display_name_en": "Dragon Tiger",
-      "display_name_zh": "Dragon Tiger"
+      "display_name_zh": "幻虎"
     },
     {
       "data": 147,
       "mob_type": "DragonTurtle",
       "mob_id": 147,
       "display_name_en": "Dragon Turtle",
-      "display_name_zh": "Dragon Turtle"
+      "display_name_zh": "龙龟"
     },
     {
       "data": 148,
       "mob_type": "AbyssDragon",
       "mob_id": 148,
       "display_name_en": "Abyss Dragon",
-      "display_name_zh": "Abyss Dragon"
+      "display_name_zh": "深渊龙"
     },
     {
       "data": 149,
       "mob_type": "Scorpion",
       "mob_id": 149,
-      "display_name_en": "Scorpion",
-      "display_name_zh": "Scorpion"
+      "display_name_en": "Desert Scorpion",
+      "display_name_zh": "沙漠蝎子"
     },
     {
       "data": 150,
       "mob_type": "Unicorn",
       "mob_id": 150,
       "display_name_en": "Unicorn",
-      "display_name_zh": "Unicorn"
+      "display_name_zh": "独角兽"
     },
     {
       "data": 151,
       "mob_type": "MushroomMonster",
       "mob_id": 151,
       "display_name_en": "Sporemaw",
-      "display_name_zh": "Sporemaw"
+      "display_name_zh": "蘑菇怪"
     },
     {
       "data": 152,
       "mob_type": "Elongata",
       "mob_id": 152,
       "display_name_en": "Elongata",
-      "display_name_zh": "Elongata"
+      "display_name_zh": "异形奇花"
     },
     {
       "data": 153,
       "mob_type": "WildSpirit",
       "mob_id": 153,
       "display_name_en": "Wild Spirit",
-      "display_name_zh": "Wild Spirit"
+      "display_name_zh": "荒野之灵"
     },
     {
       "data": 154,
       "mob_type": "Mantarion",
       "mob_id": 154,
       "display_name_en": "Mantarion",
-      "display_name_zh": "Mantarion"
+      "display_name_zh": "蝠鲼兽"
     },
     {
       "data": 155,
       "mob_type": "Pegasus",
       "mob_id": 155,
       "display_name_en": "Solar Pegasus",
-      "display_name_zh": "Solar Pegasus"
+      "display_name_zh": "天马"
     },
     {
       "data": 156,
       "mob_type": "Sunfish",
       "mob_id": 156,
       "display_name_en": "Sunfish",
-      "display_name_zh": "Sunfish"
+      "display_name_zh": "翻车鱼"
     },
     {
       "data": 157,
       "mob_type": "Ammonite",
       "mob_id": 157,
       "display_name_en": "Ammonite",
-      "display_name_zh": "Ammonite"
+      "display_name_zh": "菊石"
     },
     {
       "data": 158,
       "mob_type": "LeopardSeal",
       "mob_id": 158,
       "display_name_en": "Leopard Seal",
-      "display_name_zh": "Leopard Seal"
+      "display_name_zh": "豹纹海豹"
     },
     {
       "data": 159,
       "mob_type": "Orca",
       "mob_id": 159,
       "display_name_en": "Orca",
-      "display_name_zh": "Orca"
+      "display_name_zh": "虎鲸"
     },
     {
       "data": 160,
       "mob_type": "Marlin",
       "mob_id": 160,
       "display_name_en": "Marlin",
-      "display_name_zh": "Marlin"
+      "display_name_zh": "马林鱼"
     },
     {
       "data": 161,
       "mob_type": "Beluga",
       "mob_id": 161,
       "display_name_en": "Beluga",
-      "display_name_zh": "Beluga"
+      "display_name_zh": "白鲸"
     },
     {
       "data": 162,
       "mob_type": "Amberjack",
       "mob_id": 162,
       "display_name_en": "Amberjack",
-      "display_name_zh": "Amberjack"
+      "display_name_zh": "琥珀鱼"
     },
     {
       "data": 163,
       "mob_type": "DreamWhisp",
       "mob_id": 163,
       "display_name_en": "Dream Whisp",
-      "display_name_zh": "Dream Whisp"
+      "display_name_zh": "梦语者"
+    },
+    {
+      "data": 164,
+      "mob_type": "Butterfly",
+      "mob_id": 164,
+      "display_name_en": "Butterfly",
+      "display_name_zh": "蝴蝶"
+    },
+    {
+      "data": 165,
+      "mob_type": "SkyWhisp",
+      "mob_id": 165,
+      "display_name_en": "Sky Whisp",
+      "display_name_zh": "Sky Whisp"
+    },
+    {
+      "data": 166,
+      "mob_type": "Undead",
+      "mob_id": 166,
+      "display_name_en": "Undead",
+      "display_name_zh": "Undead"
+    },
+    {
+      "data": 167,
+      "mob_type": "IronsideBeetle",
+      "mob_id": 167,
+      "display_name_en": "Ironside Beetle",
+      "display_name_zh": "Ironside Beetle"
+    },
+    {
+      "data": 168,
+      "mob_type": "DontSpawn",
+      "mob_id": 168,
+      "display_name_en": "DontSpawn",
+      "display_name_zh": "DontSpawn"
+    },
+    {
+      "data": 169,
+      "mob_type": "PallasCat",
+      "mob_id": 169,
+      "display_name_en": "Pallas Cat",
+      "display_name_zh": "Pallas Cat"
     }
   ],
   "notes": {
@@ -1165,7 +1207,7 @@
     ],
     "mapping_rule": "The data value in Antique Spawner block directly corresponds to the MOBTypes enum value",
     "translation_notes": "Chinese translations from ZH_CN/Mobs. When no Chinese translation exists, English name is used as fallback.",
-    "total_mobs": 164,
-    "data_range": "0-163"
+    "total_mobs": 170,
+    "data_range": "0-169"
   }
 }

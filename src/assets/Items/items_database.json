@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "total_items": 664,
+  "total_items": 674,
   "atlas_mapping": {
     "Blocks (textures)": "split_blocks",
     "BlocksTransparent (textures_tr)": "split_blocks_transparent",
@@ -82,7 +82,7 @@
       "id16": 7,
       "databaseID": 0,
       "name_en": "TNT",
-      "name_zh": "物件速递",
+      "name_zh": "TNT",
       "icon_sprite": "TNT",
       "icon_atlas": "../split_blocks/TNT.png",
       "icon_path": "../split_blocks/TNT.png"
@@ -242,7 +242,7 @@
       "id16": 63,
       "databaseID": 0,
       "name_en": "Antique Spawner",
-      "name_zh": "{0} 刷怪箱",
+      "name_zh": "{0}刷怪箱",
       "icon_sprite": "AntiqueSpawner",
       "icon_atlas": "../split_blocks/AntiqueSpawner.png",
       "icon_path": "../split_blocks/AntiqueSpawner.png"
@@ -662,7 +662,7 @@
       "id16": 110,
       "databaseID": 0,
       "name_en": "Animal Spawner",
-      "name_zh": "{0} 动物刷怪箱",
+      "name_zh": "{0}动物刷怪箱",
       "icon_sprite": "Animal Spawner",
       "icon_atlas": "../split_blocks/Animal Spawner.png",
       "icon_path": "../split_blocks/Animal Spawner.png"
@@ -672,7 +672,7 @@
       "id16": 111,
       "databaseID": 0,
       "name_en": "Monster Spawner",
-      "name_zh": "{0} 刷怪箱",
+      "name_zh": "{0}刷怪箱",
       "icon_sprite": "Monster Spawner",
       "icon_atlas": "../split_blocks/Monster Spawner.png",
       "icon_path": "../split_blocks/Monster Spawner.png"
@@ -682,7 +682,7 @@
       "id16": 112,
       "databaseID": 0,
       "name_en": "Swamp Spawner",
-      "name_zh": "{0} 刷怪箱",
+      "name_zh": "{0}刷怪箱",
       "icon_sprite": "Swamp Spawner",
       "icon_atlas": "../split_blocks/Swamp Spawner.png",
       "icon_path": "../split_blocks/Swamp Spawner.png"
@@ -692,7 +692,7 @@
       "id16": 113,
       "databaseID": 0,
       "name_en": "Sand Spawner",
-      "name_zh": "Sand Spawner",
+      "name_zh": "沙子生成者",
       "icon_sprite": "Sand Spawner",
       "icon_atlas": "../split_blocks/Sand Spawner.png",
       "icon_path": "../split_blocks/Sand Spawner.png"
@@ -702,7 +702,7 @@
       "id16": 114,
       "databaseID": 0,
       "name_en": "Green Coral Spawner",
-      "name_zh": "Green Coral Spawner",
+      "name_zh": "绿珊瑚生成者",
       "icon_sprite": "GreenCoral",
       "icon_atlas": "../split_blocks/GreenCoral.png",
       "icon_path": "../split_blocks/GreenCoral.png"
@@ -772,7 +772,7 @@
       "id16": 121,
       "databaseID": 0,
       "name_en": "Mud",
-      "name_zh": "Mud",
+      "name_zh": "泥",
       "icon_sprite": "Mud",
       "icon_atlas": "../split_blocks/Mud.png",
       "icon_path": "../split_blocks/Mud.png"
@@ -782,7 +782,7 @@
       "id16": 122,
       "databaseID": 0,
       "name_en": "Salt",
-      "name_zh": "Salt",
+      "name_zh": "盐",
       "icon_sprite": "Salt",
       "icon_atlas": "../split_blocks/Salt.png",
       "icon_path": "../split_blocks/Salt.png"
@@ -792,7 +792,7 @@
       "id16": 123,
       "databaseID": 0,
       "name_en": "Cobalt Ore",
-      "name_zh": "Cobalt Ore",
+      "name_zh": "钴矿石",
       "icon_sprite": "Cobalt Ore",
       "icon_atlas": "../split_blocks/Cobalt Ore.png",
       "icon_path": "../split_blocks/Cobalt Ore.png"
@@ -802,7 +802,7 @@
       "id16": 124,
       "databaseID": 0,
       "name_en": "Cobalt Block",
-      "name_zh": "Cobalt Block",
+      "name_zh": "钴块",
       "icon_sprite": "Cobalt Block",
       "icon_atlas": "../split_blocks/Cobalt Block.png",
       "icon_path": "../split_blocks/Cobalt Block.png"
@@ -862,7 +862,7 @@
       "id16": 130,
       "databaseID": 0,
       "name_en": "Dream Bricks",
-      "name_zh": "Dream Bricks",
+      "name_zh": "梦境砖块",
       "icon_sprite": "Dream Bricks",
       "icon_atlas": "../split_blocks/Dream Bricks.png",
       "icon_path": "../split_blocks/Dream Bricks.png"
@@ -872,7 +872,7 @@
       "id16": 131,
       "databaseID": 0,
       "name_en": "Marble Bricks",
-      "name_zh": "Marble Bricks",
+      "name_zh": "大理石砖块",
       "icon_sprite": "Marble Bricks",
       "icon_atlas": "../split_blocks/Marble Bricks.png",
       "icon_path": "../split_blocks/Marble Bricks.png"
@@ -882,7 +882,7 @@
       "id16": 132,
       "databaseID": 0,
       "name_en": "Realm Spawner",
-      "name_zh": "Realm Spawner",
+      "name_zh": "领域刷怪箱",
       "icon_sprite": "Realm Spawner",
       "icon_atlas": "../split_blocks/Realm Spawner.png",
       "icon_path": "../split_blocks/Realm Spawner.png"
@@ -892,7 +892,7 @@
       "id16": 133,
       "databaseID": 0,
       "name_en": "Bronze",
-      "name_zh": "Bronze",
+      "name_zh": "青铜",
       "icon_sprite": "Bronze Block",
       "icon_atlas": "../split_blocks/Bronze Block.png",
       "icon_path": "../split_blocks/Bronze Block.png"
@@ -902,7 +902,7 @@
       "id16": 134,
       "databaseID": 0,
       "name_en": "Steel",
-      "name_zh": "Steel",
+      "name_zh": "钢铁",
       "icon_sprite": "Steel Block",
       "icon_atlas": "../split_blocks/Steel Block.png",
       "icon_path": "../split_blocks/Steel Block.png"
@@ -912,7 +912,7 @@
       "id16": 135,
       "databaseID": 0,
       "name_en": "Pyrite",
-      "name_zh": "Pyrite",
+      "name_zh": "黄铁",
       "icon_sprite": "Pyrite Block",
       "icon_atlas": "../split_blocks/Pyrite Block.png",
       "icon_path": "../split_blocks/Pyrite Block.png"
@@ -922,7 +922,7 @@
       "id16": 136,
       "databaseID": 0,
       "name_en": "Pyrite Ore",
-      "name_zh": "Pyrite Ore",
+      "name_zh": "黄铁矿",
       "icon_sprite": "Pyrite Ore",
       "icon_atlas": "../split_blocks/Pyrite Ore.png",
       "icon_path": "../split_blocks/Pyrite Ore.png"
@@ -932,7 +932,7 @@
       "id16": 137,
       "databaseID": 0,
       "name_en": "Broken Dreams",
-      "name_zh": "Broken Dreams",
+      "name_zh": "残梦",
       "icon_sprite": "Broken Dreams",
       "icon_atlas": "../split_blocks/Broken Dreams.png",
       "icon_path": "../split_blocks/Broken Dreams.png"
@@ -942,7 +942,7 @@
       "id16": 138,
       "databaseID": 0,
       "name_en": "Gravel",
-      "name_zh": "Gravel",
+      "name_zh": "沙砾",
       "icon_sprite": "Gravel",
       "icon_atlas": "../split_blocks/Gravel.png",
       "icon_path": "../split_blocks/Gravel.png"
@@ -952,7 +952,7 @@
       "id16": 139,
       "databaseID": 0,
       "name_en": "Fall Grass",
-      "name_zh": "Fall Grass",
+      "name_zh": "秋草",
       "icon_sprite": "Fall Grass",
       "icon_atlas": "../split_blocks/Fall Grass.png",
       "icon_path": "../split_blocks/Fall Grass.png"
@@ -962,7 +962,7 @@
       "id16": 140,
       "databaseID": 0,
       "name_en": "Alien Spawner",
-      "name_zh": "Alien Spawner",
+      "name_zh": "外星人刷怪箱",
       "icon_sprite": "Aien SpawnerA",
       "icon_atlas": "../split_blocks/Aien SpawnerA.png",
       "icon_path": "../split_blocks/Aien SpawnerA.png"
@@ -972,7 +972,7 @@
       "id16": 141,
       "databaseID": 0,
       "name_en": "Dream Pillar Top",
-      "name_zh": "Dream Pillar Top",
+      "name_zh": "梦境柱顶部",
       "icon_sprite": "Dream Pillar Top",
       "icon_atlas": "../split_blocks/Dream Pillar Top.png",
       "icon_path": "../split_blocks/Dream Pillar Top.png"
@@ -982,7 +982,7 @@
       "id16": 142,
       "databaseID": 0,
       "name_en": "Dream Pillar",
-      "name_zh": "Dream Pillar",
+      "name_zh": "梦境柱",
       "icon_sprite": "Dream Pillar",
       "icon_atlas": "../split_blocks/Dream Pillar.png",
       "icon_path": "../split_blocks/Dream Pillar.png"
@@ -992,7 +992,7 @@
       "id16": 143,
       "databaseID": 0,
       "name_en": "Dream Pillar Bottom",
-      "name_zh": "Dream Pillar Bottom",
+      "name_zh": "梦境柱底部",
       "icon_sprite": "Dream Pillar Bottom",
       "icon_atlas": "../split_blocks/Dream Pillar Bottom.png",
       "icon_path": "../split_blocks/Dream Pillar Bottom.png"
@@ -1002,7 +1002,7 @@
       "id16": 144,
       "databaseID": 0,
       "name_en": "Terrain Stasis Machine",
-      "name_zh": "Terrain Stasis Machine",
+      "name_zh": "地形停滞机",
       "icon_sprite": "Terrain Stasis Machine",
       "icon_atlas": "../split_blocks/Terrain Stasis Machine.png",
       "icon_path": "../split_blocks/Terrain Stasis Machine.png"
@@ -1012,7 +1012,7 @@
       "id16": 145,
       "databaseID": 0,
       "name_en": "Large Dream Bricks",
-      "name_zh": "Large Dream Bricks",
+      "name_zh": "大型梦境砖",
       "icon_sprite": "Large Dream Bricks",
       "icon_atlas": "../split_blocks/Large Dream Bricks.png",
       "icon_path": "../split_blocks/Large Dream Bricks.png"
@@ -1022,7 +1022,7 @@
       "id16": 146,
       "databaseID": 0,
       "name_en": "Unsettling Dream",
-      "name_zh": "Unsettling Dream",
+      "name_zh": "不安的梦境",
       "icon_sprite": "Unsettling Dream",
       "icon_atlas": "../split_blocks/Unsettling Dream.png",
       "icon_path": "../split_blocks/Unsettling Dream.png"
@@ -1032,7 +1032,7 @@
       "id16": 147,
       "databaseID": 0,
       "name_en": "Wool",
-      "name_zh": "Wool",
+      "name_zh": "羊毛",
       "icon_sprite": "Wool",
       "icon_atlas": "../split_blocks/Wool.png",
       "icon_path": "../split_blocks/Wool.png"
@@ -1042,7 +1042,7 @@
       "id16": 148,
       "databaseID": 0,
       "name_en": "CreativeEmeraldOre",
-      "name_zh": "Creative Emerald Ore",
+      "name_zh": "翡翠原矿",
       "icon_sprite": "CreativeEmeraldOre",
       "icon_atlas": "../split_blocks/CreativeEmeraldOre.png",
       "icon_path": "../split_blocks/CreativeEmeraldOre.png"
@@ -1052,7 +1052,7 @@
       "id16": 149,
       "databaseID": 0,
       "name_en": "CreativeSaphireOre",
-      "name_zh": "Creative Sapphire Ore",
+      "name_zh": "蓝宝石原矿",
       "icon_sprite": "CreativeSaphireOre",
       "icon_atlas": "../split_blocks/CreativeSaphireOre.png",
       "icon_path": "../split_blocks/CreativeSaphireOre.png"
@@ -1062,7 +1062,7 @@
       "id16": 150,
       "databaseID": 0,
       "name_en": "CreativeRubyOre",
-      "name_zh": "Creative Ruby Ore",
+      "name_zh": "红宝石原矿",
       "icon_sprite": "CreativeRubyOre",
       "icon_atlas": "../split_blocks/CreativeRubyOre.png",
       "icon_path": "../split_blocks/CreativeRubyOre.png"
@@ -1072,7 +1072,7 @@
       "id16": 151,
       "databaseID": 0,
       "name_en": "CreativeCoalOre",
-      "name_zh": "Creative Coal Ore",
+      "name_zh": "煤原矿",
       "icon_sprite": "CreativeCoalOre",
       "icon_atlas": "../split_blocks/CreativeCoalOre.png",
       "icon_path": "../split_blocks/CreativeCoalOre.png"
@@ -1082,7 +1082,7 @@
       "id16": 152,
       "databaseID": 0,
       "name_en": "CreativeApple",
-      "name_zh": "Creative Apple",
+      "name_zh": "苹果方块",
       "icon_sprite": "CreativeApple",
       "icon_atlas": "../split_blocks_transparent/CreativeApple.png",
       "icon_path": "../split_blocks_transparent/CreativeApple.png"
@@ -1092,7 +1092,7 @@
       "id16": 153,
       "databaseID": 0,
       "name_en": "CreativeCoconut",
-      "name_zh": "Creative Coconut",
+      "name_zh": "椰子方块",
       "icon_sprite": "CreativeCoconut",
       "icon_atlas": "../split_blocks/CreativeCoconut.png",
       "icon_path": "../split_blocks/CreativeCoconut.png"
@@ -1102,7 +1102,7 @@
       "id16": 154,
       "databaseID": 0,
       "name_en": "CreativeUnobtainium",
-      "name_zh": "Creative Unobtainium",
+      "name_zh": "难得素原矿",
       "icon_sprite": "CreativeUnobtainium",
       "icon_atlas": "../split_blocks/CreativeUnobtainium.png",
       "icon_path": "../split_blocks/CreativeUnobtainium.png"
@@ -1112,7 +1112,7 @@
       "id16": 155,
       "databaseID": 0,
       "name_en": "CreativeCryptonite",
-      "name_zh": "Creative Cryptonite",
+      "name_zh": "氪石原矿",
       "icon_sprite": "CreativeCryptonite",
       "icon_atlas": "../split_blocks/CreativeCryptonite.png",
       "icon_path": "../split_blocks/CreativeCryptonite.png"
@@ -1122,7 +1122,7 @@
       "id16": 156,
       "databaseID": 0,
       "name_en": "CreativeKlorium",
-      "name_zh": "Creative Klorium",
+      "name_zh": "辉石原矿",
       "icon_sprite": "CreativeKlorium",
       "icon_atlas": "../split_blocks/CreativeKlorium.png",
       "icon_path": "../split_blocks/CreativeKlorium.png"
@@ -1132,7 +1132,7 @@
       "id16": 157,
       "databaseID": 0,
       "name_en": "CreativeGoldOre",
-      "name_zh": "Creative Gold Ore",
+      "name_zh": "黄金原矿",
       "icon_sprite": "CreativeGoldOre",
       "icon_atlas": "../split_blocks/CreativeGoldOre.png",
       "icon_path": "../split_blocks/CreativeGoldOre.png"
@@ -1142,7 +1142,7 @@
       "id16": 158,
       "databaseID": 0,
       "name_en": "CreativeSulphureOre",
-      "name_zh": "Creative Sulphure Ore",
+      "name_zh": "硫磺原矿",
       "icon_sprite": "CreativeSulphureOre",
       "icon_atlas": "../split_blocks/CreativeSulphureOre.png",
       "icon_path": "../split_blocks/CreativeSulphureOre.png"
@@ -2302,7 +2302,7 @@
       "id16": 119,
       "databaseID": 1,
       "name_en": "Baby Ashkore Soul",
-      "name_zh": "艾希科尔宝宝之魂",
+      "name_zh": "阿什科尔宝宝之魂",
       "icon_sprite": "BabyAshkore",
       "icon_atlas": "../split_icons/BabyAshkore.png",
       "icon_path": "../split_icons/BabyAshkore.png"
@@ -2422,7 +2422,7 @@
       "id16": 131,
       "databaseID": 1,
       "name_en": "Wood Triangle",
-      "name_zh": "木质三角版",
+      "name_zh": "木质三角块",
       "icon_sprite": "WoodTriangle",
       "icon_atlas": "../split_icons/WoodTriangle.png",
       "icon_path": "../split_icons/WoodTriangle.png"
@@ -2482,7 +2482,7 @@
       "id16": 137,
       "databaseID": 1,
       "name_en": "Birch Triangle",
-      "name_zh": "桦木三角版",
+      "name_zh": "桦木三角块",
       "icon_sprite": "BirchTriangle",
       "icon_atlas": "../split_icons/BirchTriangle.png",
       "icon_path": "../split_icons/BirchTriangle.png"
@@ -2492,7 +2492,7 @@
       "id16": 138,
       "databaseID": 1,
       "name_en": "Palm Triangle",
-      "name_zh": "棕榈三角版",
+      "name_zh": "棕榈三角块",
       "icon_sprite": "PalmTriangle",
       "icon_atlas": "../split_icons/PalmTriangle.png",
       "icon_path": "../split_icons/PalmTriangle.png"
@@ -2502,7 +2502,7 @@
       "id16": 139,
       "databaseID": 1,
       "name_en": "Bricks Triangle",
-      "name_zh": "红砖三角版",
+      "name_zh": "红砖三角块",
       "icon_sprite": "BrickTriangle",
       "icon_atlas": "../split_icons/BrickTriangle.png",
       "icon_path": "../split_icons/BrickTriangle.png"
@@ -2512,7 +2512,7 @@
       "id16": 140,
       "databaseID": 1,
       "name_en": "Stone Triangle",
-      "name_zh": "石质三角版",
+      "name_zh": "石质三角块",
       "icon_sprite": "StoneTriangle",
       "icon_atlas": "../split_icons/StoneTriangle.png",
       "icon_path": "../split_icons/StoneTriangle.png"
@@ -2522,7 +2522,7 @@
       "id16": 141,
       "databaseID": 1,
       "name_en": "Old Stone Triangle",
-      "name_zh": "仿古石三角版",
+      "name_zh": "仿古石三角块",
       "icon_sprite": "OldStoneTriangle",
       "icon_atlas": "../split_icons/OldStoneTriangle.png",
       "icon_path": "../split_icons/OldStoneTriangle.png"
@@ -2532,7 +2532,7 @@
       "id16": 142,
       "databaseID": 1,
       "name_en": "Clear Planks Triangle",
-      "name_zh": "纯净木三角版",
+      "name_zh": "纯净木三角块",
       "icon_sprite": "ClearPlankTriangle",
       "icon_atlas": "../split_icons/ClearPlankTriangle.png",
       "icon_path": "../split_icons/ClearPlankTriangle.png"
@@ -2542,7 +2542,7 @@
       "id16": 143,
       "databaseID": 1,
       "name_en": "Marble Triangle",
-      "name_zh": "大理石三角版",
+      "name_zh": "大理石三角块",
       "icon_sprite": "MarbleTriangle",
       "icon_atlas": "../split_icons/MarbleTriangle.png",
       "icon_path": "../split_icons/MarbleTriangle.png"
@@ -2922,7 +2922,7 @@
       "id16": 181,
       "databaseID": 1,
       "name_en": "Iron Triangle",
-      "name_zh": "铁制三角版",
+      "name_zh": "铁制三角块",
       "icon_sprite": "IronTriangle",
       "icon_atlas": "../split_icons/IronTriangle.png",
       "icon_path": "../split_icons/IronTriangle.png"
@@ -2932,7 +2932,7 @@
       "id16": 182,
       "databaseID": 1,
       "name_en": "Gold Triangle",
-      "name_zh": "黄金三角版",
+      "name_zh": "黄金三角块",
       "icon_sprite": "GoldTriangle",
       "icon_atlas": "../split_icons/GoldTriangle.png",
       "icon_path": "../split_icons/GoldTriangle.png"
@@ -3492,7 +3492,7 @@
       "id16": 238,
       "databaseID": 1,
       "name_en": "Realm Crystal",
-      "name_zh": "Realm Crystal",
+      "name_zh": "领域水晶",
       "icon_sprite": "Realm Crystal",
       "icon_atlas": "../split_icons/Realm Crystal.png",
       "icon_path": "../split_icons/Realm Crystal.png"
@@ -3502,7 +3502,7 @@
       "id16": 239,
       "databaseID": 1,
       "name_en": "Pyrite Fence",
-      "name_zh": "Pyrite Fence",
+      "name_zh": "愚人金栅栏",
       "icon_sprite": "Pyrite Fence",
       "icon_atlas": "../split_icons/Pyrite Fence.png",
       "icon_path": "../split_icons/Pyrite Fence.png"
@@ -3512,7 +3512,7 @@
       "id16": 240,
       "databaseID": 1,
       "name_en": "Pyrite Triangle",
-      "name_zh": "Pyrite Triangle",
+      "name_zh": "愚人金三角块",
       "icon_sprite": "Pyrite Triangle",
       "icon_atlas": "../split_icons/Pyrite Triangle.png",
       "icon_path": "../split_icons/Pyrite Triangle.png"
@@ -3522,7 +3522,7 @@
       "id16": 241,
       "databaseID": 1,
       "name_en": "Pyrite Half",
-      "name_zh": "Pyrite Half",
+      "name_zh": "愚人金横半砖",
       "icon_sprite": "Pyrite Slab",
       "icon_atlas": "../split_icons/Pyrite Slab.png",
       "icon_path": "../split_icons/Pyrite Slab.png"
@@ -3532,7 +3532,7 @@
       "id16": 242,
       "databaseID": 1,
       "name_en": "Pyrite Vertical",
-      "name_zh": "Pyrite Vertical",
+      "name_zh": "愚人金竖半砖",
       "icon_sprite": "Verticle Pyrite",
       "icon_atlas": "../split_icons/Verticle Pyrite.png",
       "icon_path": "../split_icons/Verticle Pyrite.png"
@@ -3542,7 +3542,7 @@
       "id16": 243,
       "databaseID": 1,
       "name_en": "Steel Fence",
-      "name_zh": "Steel Fence",
+      "name_zh": "钢栅栏",
       "icon_sprite": "Steel Fence",
       "icon_atlas": "../split_icons/Steel Fence.png",
       "icon_path": "../split_icons/Steel Fence.png"
@@ -3552,7 +3552,7 @@
       "id16": 244,
       "databaseID": 1,
       "name_en": "Bronze Fence",
-      "name_zh": "Bronze Fence",
+      "name_zh": "青铜栅栏",
       "icon_sprite": "Bronze Fence",
       "icon_atlas": "../split_icons/Bronze Fence.png",
       "icon_path": "../split_icons/Bronze Fence.png"
@@ -3562,7 +3562,7 @@
       "id16": 245,
       "databaseID": 1,
       "name_en": "Steel Triangle",
-      "name_zh": "Steel Triangle",
+      "name_zh": "钢三角块",
       "icon_sprite": "Steel Triangle",
       "icon_atlas": "../split_icons/Steel Triangle.png",
       "icon_path": "../split_icons/Steel Triangle.png"
@@ -3572,7 +3572,7 @@
       "id16": 246,
       "databaseID": 1,
       "name_en": "Bronze Triangle",
-      "name_zh": "Bronze Triangle",
+      "name_zh": "青铜三角块",
       "icon_sprite": "Bronze Triangle",
       "icon_atlas": "../split_icons/Bronze Triangle.png",
       "icon_path": "../split_icons/Bronze Triangle.png"
@@ -3582,7 +3582,7 @@
       "id16": 247,
       "databaseID": 1,
       "name_en": "Steel Half",
-      "name_zh": "Steel Half",
+      "name_zh": "钢横半砖",
       "icon_sprite": "Steel Slab",
       "icon_atlas": "../split_icons/Steel Slab.png",
       "icon_path": "../split_icons/Steel Slab.png"
@@ -3592,7 +3592,7 @@
       "id16": 248,
       "databaseID": 1,
       "name_en": "Bronze Half",
-      "name_zh": "Bronze Half",
+      "name_zh": "青铜横半砖",
       "icon_sprite": "Bronze Slab",
       "icon_atlas": "../split_icons/Bronze Slab.png",
       "icon_path": "../split_icons/Bronze Slab.png"
@@ -3602,7 +3602,7 @@
       "id16": 249,
       "databaseID": 1,
       "name_en": "Steel Vertical",
-      "name_zh": "Steel Vertical",
+      "name_zh": "钢竖半砖",
       "icon_sprite": "Verticle Steel",
       "icon_atlas": "../split_icons/Verticle Steel.png",
       "icon_path": "../split_icons/Verticle Steel.png"
@@ -3612,7 +3612,7 @@
       "id16": 250,
       "databaseID": 1,
       "name_en": "Bronze Vertical",
-      "name_zh": "Bronze Vertical",
+      "name_zh": "青铜竖半砖",
       "icon_sprite": "Verticle Bronze",
       "icon_atlas": "../split_icons/Verticle Bronze.png",
       "icon_path": "../split_icons/Verticle Bronze.png"
@@ -3622,7 +3622,7 @@
       "id16": 251,
       "databaseID": 1,
       "name_en": "Dream Brick Stairs",
-      "name_zh": "Dream Brick Stairs",
+      "name_zh": "梦境砖楼梯",
       "icon_sprite": "Dream Brick Stairs",
       "icon_atlas": "../split_icons/Dream Brick Stairs.png",
       "icon_path": "../split_icons/Dream Brick Stairs.png"
@@ -3632,7 +3632,7 @@
       "id16": 252,
       "databaseID": 1,
       "name_en": "Dream Bricks Triangle",
-      "name_zh": "Dream Bricks Triangle",
+      "name_zh": "梦境砖三角块",
       "icon_sprite": "Dream Brick Triangle",
       "icon_atlas": "../split_icons/Dream Brick Triangle.png",
       "icon_path": "../split_icons/Dream Brick Triangle.png"
@@ -3642,7 +3642,7 @@
       "id16": 253,
       "databaseID": 1,
       "name_en": "Dream Bricks Half",
-      "name_zh": "Dream Bricks Half",
+      "name_zh": "梦境砖横半砖",
       "icon_sprite": "Dream Brick Half",
       "icon_atlas": "../split_icons/Dream Brick Half.png",
       "icon_path": "../split_icons/Dream Brick Half.png"
@@ -3652,7 +3652,7 @@
       "id16": 254,
       "databaseID": 1,
       "name_en": "Dream Bricks Vertical",
-      "name_zh": "Dream Bricks Vertical",
+      "name_zh": "梦境砖竖半砖",
       "icon_sprite": "Dream Brick Vertical",
       "icon_atlas": "../split_icons/Dream Brick Vertical.png",
       "icon_path": "../split_icons/Dream Brick Vertical.png"
@@ -3662,7 +3662,7 @@
       "id16": 255,
       "databaseID": 1,
       "name_en": "Dream Bricks Fence",
-      "name_zh": "Dream Bricks Fence",
+      "name_zh": "梦境砖栅栏",
       "icon_sprite": "Dream Brick Fence",
       "icon_atlas": "../split_icons/Dream Brick Fence.png",
       "icon_path": "../split_icons/Dream Brick Fence.png"
@@ -3672,7 +3672,7 @@
       "id16": 256,
       "databaseID": 1,
       "name_en": "Ember Sword",
-      "name_zh": "Ember Sword",
+      "name_zh": "余烬之剑",
       "icon_sprite": "Ember Sword",
       "icon_atlas": "../split_icons/Ember Sword.png",
       "icon_path": "../split_icons/Ember Sword.png"
@@ -3682,7 +3682,7 @@
       "id16": 257,
       "databaseID": 1,
       "name_en": "Gale Sword",
-      "name_zh": "Gale Sword",
+      "name_zh": "疾风之剑",
       "icon_sprite": "Gale Sword",
       "icon_atlas": "../split_icons/Gale Sword.png",
       "icon_path": "../split_icons/Gale Sword.png"
@@ -3692,7 +3692,7 @@
       "id16": 258,
       "databaseID": 1,
       "name_en": "Lucid Dream",
-      "name_zh": "Lucid Dream",
+      "name_zh": "梦境支配者",
       "icon_sprite": "Lucid Dream",
       "icon_atlas": "../split_icons/Lucid Dream.png",
       "icon_path": "../split_icons/Lucid Dream.png"
@@ -3702,7 +3702,7 @@
       "id16": 259,
       "databaseID": 1,
       "name_en": "Elongata Soul",
-      "name_zh": "Elongata Soul",
+      "name_zh": "异形奇花之魂",
       "icon_sprite": "Elongata",
       "icon_atlas": "../split_icons/Elongata.png",
       "icon_path": "../split_icons/Elongata.png"
@@ -3712,7 +3712,7 @@
       "id16": 260,
       "databaseID": 1,
       "name_en": "Manticore Soul",
-      "name_zh": "Manticore Soul",
+      "name_zh": "蝎狮之魂",
       "icon_sprite": "Manticore",
       "icon_atlas": "../split_icons/Manticore.png",
       "icon_path": "../split_icons/Manticore.png"
@@ -3722,7 +3722,7 @@
       "id16": 261,
       "databaseID": 1,
       "name_en": "Undead Dragon Soul",
-      "name_zh": "Undead Dragon Soul",
+      "name_zh": "亡灵龙之魂",
       "icon_sprite": "Undead Dragon",
       "icon_atlas": "../split_icons/Undead Dragon.png",
       "icon_path": "../split_icons/Undead Dragon.png"
@@ -3732,7 +3732,7 @@
       "id16": 262,
       "databaseID": 1,
       "name_en": "Pegasus Soul",
-      "name_zh": "Pegasus Soul",
+      "name_zh": "天马之魂",
       "icon_sprite": "Pegasus",
       "icon_atlas": "../split_icons/Pegasus.png",
       "icon_path": "../split_icons/Pegasus.png"
@@ -3742,7 +3742,7 @@
       "id16": 263,
       "databaseID": 1,
       "name_en": "SandboxSwitch",
-      "name_zh": "World Switch",
+      "name_zh": "沙盒开关",
       "icon_sprite": "HardcoreSwitch",
       "icon_atlas": "../split_icons/HardcoreSwitch.png",
       "icon_path": "../split_icons/HardcoreSwitch.png"
@@ -3856,6 +3856,76 @@
       "icon_sprite": "Large Dream Brick Stairs",
       "icon_atlas": "../split_icons/Large Dream Brick Stairs.png",
       "icon_path": "../split_icons/Large Dream Brick Stairs.png"
+    },
+    {
+      "id": 65811,
+      "id16": 275,
+      "databaseID": 1,
+      "name_en": "Star Beacon",
+      "name_zh": "Star Beacon",
+      "icon_sprite": "Star Beacon",
+      "icon_atlas": "../split_icons/Star Beacon.png",
+      "icon_path": "../split_icons/Star Beacon.png"
+    },
+    {
+      "id": 65812,
+      "id16": 276,
+      "databaseID": 1,
+      "name_en": "Christmas Present",
+      "name_zh": "Christmas Present",
+      "icon_sprite": "PresentBox",
+      "icon_atlas": "../split_icons/PresentBox.png",
+      "icon_path": "../split_icons/PresentBox.png"
+    },
+    {
+      "id": 65813,
+      "id16": 277,
+      "databaseID": 1,
+      "name_en": "Tall Christmas Present",
+      "name_zh": "Tall Christmas Present",
+      "icon_sprite": "TallPresentBox",
+      "icon_atlas": "../split_icons/TallPresentBox.png",
+      "icon_path": "../split_icons/TallPresentBox.png"
+    },
+    {
+      "id": 65814,
+      "id16": 278,
+      "databaseID": 1,
+      "name_en": "Christmas Wreath",
+      "name_zh": "Christmas Wreath",
+      "icon_sprite": "Wreath",
+      "icon_atlas": "../split_icons/Wreath.png",
+      "icon_path": "../split_icons/Wreath.png"
+    },
+    {
+      "id": 65817,
+      "id16": 281,
+      "databaseID": 1,
+      "name_en": "Lantern Block",
+      "name_zh": "Lantern Block",
+      "icon_sprite": "Lantern",
+      "icon_atlas": "../split_icons/Lantern.png",
+      "icon_path": "../split_icons/Lantern.png"
+    },
+    {
+      "id": 65818,
+      "id16": 282,
+      "databaseID": 1,
+      "name_en": "Ice Staff",
+      "name_zh": "Ice Staff",
+      "icon_sprite": "Ice Staff",
+      "icon_atlas": "../split_icons/Ice Staff.png",
+      "icon_path": "../split_icons/Ice Staff.png"
+    },
+    {
+      "id": 65819,
+      "id16": 283,
+      "databaseID": 1,
+      "name_en": "Narwhal Soul",
+      "name_zh": "Narwhal Soul",
+      "icon_sprite": "Narwhal",
+      "icon_atlas": "../split_icons/Narwhal.png",
+      "icon_path": "../split_icons/Narwhal.png"
     },
     {
       "id": 131076,
@@ -5122,7 +5192,7 @@
       "id16": 134,
       "databaseID": 2,
       "name_en": "Record Dark Boss",
-      "name_zh": "Record Dark Boss",
+      "name_zh": "黑暗魔王唱片",
       "icon_sprite": "Record",
       "icon_atlas": "../split_icons/Record.png",
       "icon_path": "../split_icons/Record.png"
@@ -5482,7 +5552,7 @@
       "id16": 170,
       "databaseID": 2,
       "name_en": "Amethyst Shard",
-      "name_zh": "Amethyst Shard",
+      "name_zh": "紫水晶碎片",
       "icon_sprite": "Amethyst Shard",
       "icon_atlas": "../split_icons/Amethyst Shard.png",
       "icon_path": "../split_icons/Amethyst Shard.png"
@@ -5492,7 +5562,7 @@
       "id16": 171,
       "databaseID": 2,
       "name_en": "Fake Coin",
-      "name_zh": "Fake Coin",
+      "name_zh": "假币",
       "icon_sprite": "Fake Coin",
       "icon_atlas": "../split_icons/Fake Coin.png",
       "icon_path": "../split_icons/Fake Coin.png"
@@ -5502,7 +5572,7 @@
       "id16": 172,
       "databaseID": 2,
       "name_en": "Fools Gold",
-      "name_zh": "Fools Gold",
+      "name_zh": "愚人金",
       "icon_sprite": "PyriteOre",
       "icon_atlas": "../split_icons/PyriteOre.png",
       "icon_path": "../split_icons/PyriteOre.png"
@@ -5512,7 +5582,7 @@
       "id16": 173,
       "databaseID": 2,
       "name_en": "Cobalt",
-      "name_zh": "Cobalt",
+      "name_zh": "钴",
       "icon_sprite": "Cobalt Ore",
       "icon_atlas": "../split_icons/Cobalt Ore.png",
       "icon_path": "../split_icons/Cobalt Ore.png"
@@ -5522,7 +5592,7 @@
       "id16": 174,
       "databaseID": 2,
       "name_en": "Ammonite Shell",
-      "name_zh": "Ammonite Shell",
+      "name_zh": "菊石壳",
       "icon_sprite": "Ammonite Shell",
       "icon_atlas": "../split_icons/Ammonite Shell.png",
       "icon_path": "../split_icons/Ammonite Shell.png"
@@ -5532,7 +5602,7 @@
       "id16": 175,
       "databaseID": 2,
       "name_en": "Honey",
-      "name_zh": "Honey",
+      "name_zh": "蜂蜜",
       "icon_sprite": "Honey",
       "icon_atlas": "../split_icons/Honey.png",
       "icon_path": "../split_icons/Honey.png"
@@ -5542,7 +5612,7 @@
       "id16": 176,
       "databaseID": 2,
       "name_en": "Blubber",
-      "name_zh": "Blubber",
+      "name_zh": "鲸脂",
       "icon_sprite": "Blubber",
       "icon_atlas": "../split_icons/Blubber.png",
       "icon_path": "../split_icons/Blubber.png"
@@ -5552,17 +5622,17 @@
       "id16": 177,
       "databaseID": 2,
       "name_en": "Muktuk",
-      "name_zh": "Muktuk",
+      "name_zh": "熟鲸皮脂",
       "icon_sprite": "Muktuk ",
-      "icon_atlas": "../split_icons/Muktuk .png",
-      "icon_path": "../split_icons/Muktuk .png"
+      "icon_atlas": "../split_icons/Muktuk.png",
+      "icon_path": "../split_icons/Muktuk.png"
     },
     {
       "id": 131250,
       "id16": 178,
       "databaseID": 2,
       "name_en": "Burning Ember",
-      "name_zh": "Burning Ember",
+      "name_zh": "灼热余烬",
       "icon_sprite": "Burning Ember",
       "icon_atlas": "../split_icons/Burning Ember.png",
       "icon_path": "../split_icons/Burning Ember.png"
@@ -5572,10 +5642,20 @@
       "id16": 179,
       "databaseID": 2,
       "name_en": "Gust",
-      "name_zh": "Gust",
+      "name_zh": "迅风",
       "icon_sprite": "Gust",
       "icon_atlas": "../split_icons/Gust.png",
       "icon_path": "../split_icons/Gust.png"
+    },
+    {
+      "id": 131252,
+      "id16": 180,
+      "databaseID": 2,
+      "name_en": "Ice Arrow",
+      "name_zh": "Ice Arrow",
+      "icon_sprite": "Ice Arrow",
+      "icon_atlas": "../split_icons/Ice Arrow.png",
+      "icon_path": "../split_icons/Ice Arrow.png"
     },
     {
       "id": 262154,
@@ -6372,7 +6452,7 @@
       "id16": 126,
       "databaseID": 4,
       "name_en": "Jungle Flowers",
-      "name_zh": "Jungle Flowers",
+      "name_zh": "丛林花",
       "icon_sprite": "Jungle Flower",
       "icon_atlas": "../split_blocks_transparent/Jungle Flower.png",
       "icon_path": "../split_blocks_transparent/Jungle Flower.png"
@@ -6392,7 +6472,7 @@
       "id16": 128,
       "databaseID": 4,
       "name_en": "Swamp Grass 3D",
-      "name_zh": "Swamp Grass 3D",
+      "name_zh": "沼泽草 3D",
       "icon_sprite": "Swamp Grass 3D",
       "icon_atlas": "../split_blocks_transparent/Swamp Grass 3D.png",
       "icon_path": "../split_blocks_transparent/Swamp Grass 3D.png"
@@ -6402,7 +6482,7 @@
       "id16": 129,
       "databaseID": 4,
       "name_en": "Toadstool",
-      "name_zh": "Toadstool",
+      "name_zh": "毒蘑菇",
       "icon_sprite": "Toadstool",
       "icon_atlas": "../split_blocks_transparent/Toadstool.png",
       "icon_path": "../split_blocks_transparent/Toadstool.png"
@@ -6412,7 +6492,7 @@
       "id16": 130,
       "databaseID": 4,
       "name_en": "Ink Cap",
-      "name_zh": "Ink Cap",
+      "name_zh": "墨帽菇",
       "icon_sprite": "Ink Cap",
       "icon_atlas": "../split_blocks_transparent/Ink Cap.png",
       "icon_path": "../split_blocks_transparent/Ink Cap.png"
@@ -6422,7 +6502,7 @@
       "id16": 131,
       "databaseID": 4,
       "name_en": "Morel",
-      "name_zh": "Morel",
+      "name_zh": "羊肚菌",
       "icon_sprite": "Morel",
       "icon_atlas": "../split_blocks_transparent/Morel.png",
       "icon_path": "../split_blocks_transparent/Morel.png"
@@ -6432,7 +6512,7 @@
       "id16": 132,
       "databaseID": 4,
       "name_en": "Bug Spawner",
-      "name_zh": "Bug Spawner",
+      "name_zh": "虫子刷怪箱",
       "icon_sprite": "Bug Spawner",
       "icon_atlas": "../split_blocks_transparent/Bug Spawner.png",
       "icon_path": "../split_blocks_transparent/Bug Spawner.png"
@@ -6442,7 +6522,7 @@
       "id16": 133,
       "databaseID": 4,
       "name_en": "Primula Flower",
-      "name_zh": "Primula Flower",
+      "name_zh": "报春花",
       "icon_sprite": "Primula Flower",
       "icon_atlas": "../split_blocks_transparent/Primula Flower.png",
       "icon_path": "../split_blocks_transparent/Primula Flower.png"
@@ -6452,7 +6532,7 @@
       "id16": 134,
       "databaseID": 4,
       "name_en": "Tulip Flower",
-      "name_zh": "Tulip Flower",
+      "name_zh": "郁金香",
       "icon_sprite": "Tulip Flower",
       "icon_atlas": "../split_blocks_transparent/Tulip Flower.png",
       "icon_path": "../split_blocks_transparent/Tulip Flower.png"
@@ -6462,7 +6542,7 @@
       "id16": 135,
       "databaseID": 4,
       "name_en": "Jungle Bouquet",
-      "name_zh": "Jungle Bouquet",
+      "name_zh": "丛林花束",
       "icon_sprite": "Jungle Flowers",
       "icon_atlas": "../split_blocks_transparent/Jungle Flowers.png",
       "icon_path": "../split_blocks_transparent/Jungle Flowers.png"
@@ -6472,7 +6552,7 @@
       "id16": 136,
       "databaseID": 4,
       "name_en": "Mythic Flower",
-      "name_zh": "Mythic Flower",
+      "name_zh": "神话之花",
       "icon_sprite": "Mythic Flower",
       "icon_atlas": "../split_blocks_transparent/Mythic Flower.png",
       "icon_path": "../split_blocks_transparent/Mythic Flower.png"
@@ -6482,7 +6562,7 @@
       "id16": 137,
       "databaseID": 4,
       "name_en": "Clovers",
-      "name_zh": "Clovers",
+      "name_zh": "四叶草",
       "icon_sprite": "Clovers",
       "icon_atlas": "../split_blocks_transparent/Clovers.png",
       "icon_path": "../split_blocks_transparent/Clovers.png"
@@ -6502,7 +6582,7 @@
       "id16": 139,
       "databaseID": 4,
       "name_en": "Glowing Mushroom",
-      "name_zh": "Glowing Mushroom",
+      "name_zh": "发光蘑菇",
       "icon_sprite": "Glowing Shroom",
       "icon_atlas": "../split_blocks_transparent/Glowing Shroom.png",
       "icon_path": "../split_blocks_transparent/Glowing Shroom.png"
@@ -6512,7 +6592,7 @@
       "id16": 140,
       "databaseID": 4,
       "name_en": "Reeds",
-      "name_zh": "Reeds",
+      "name_zh": "芦苇",
       "icon_sprite": "Reeds",
       "icon_atlas": "../split_blocks_transparent/Reeds.png",
       "icon_path": "../split_blocks_transparent/Reeds.png"
@@ -6522,7 +6602,7 @@
       "id16": 141,
       "databaseID": 4,
       "name_en": "Amethyst",
-      "name_zh": "Amethyst",
+      "name_zh": "紫水晶",
       "icon_sprite": "Amethyst",
       "icon_atlas": "../split_blocks_transparent/Amethyst.png",
       "icon_path": "../split_blocks_transparent/Amethyst.png"
@@ -6532,7 +6612,7 @@
       "id16": 142,
       "databaseID": 4,
       "name_en": "Amethyst Antique",
-      "name_zh": "Amethyst Antique",
+      "name_zh": "远古紫水晶",
       "icon_sprite": "Amethyst Antique",
       "icon_atlas": "../split_blocks_transparent/Amethyst Antique.png",
       "icon_path": "../split_blocks_transparent/Amethyst Antique.png"
@@ -6542,7 +6622,7 @@
       "id16": 143,
       "databaseID": 4,
       "name_en": "Klorium Antique",
-      "name_zh": "Klorium Antique",
+      "name_zh": "远古天堂矿",
       "icon_sprite": "Klorium Antique",
       "icon_atlas": "../split_blocks_transparent/Klorium Antique.png",
       "icon_path": "../split_blocks_transparent/Klorium Antique.png"
@@ -6552,7 +6632,7 @@
       "id16": 144,
       "databaseID": 4,
       "name_en": "Black Crystal Antique",
-      "name_zh": "Black Crystal Antique",
+      "name_zh": "远古黑水晶",
       "icon_sprite": "Black Crystal Antique",
       "icon_atlas": "../split_blocks_transparent/Black Crystal Antique.png",
       "icon_path": "../split_blocks_transparent/Black Crystal Antique.png"
@@ -6562,7 +6642,7 @@
       "id16": 145,
       "databaseID": 4,
       "name_en": "Cobalt Antique",
-      "name_zh": "Cobalt Antique",
+      "name_zh": "远古钴",
       "icon_sprite": "Cobalt Antique",
       "icon_atlas": "../split_blocks_transparent/Cobalt Antique.png",
       "icon_path": "../split_blocks_transparent/Cobalt Antique.png"
@@ -6572,7 +6652,7 @@
       "id16": 146,
       "databaseID": 4,
       "name_en": "Green Crystal Antique",
-      "name_zh": "Green Crystal Antique",
+      "name_zh": "远古绿水晶",
       "icon_sprite": "Green Crystal Antique",
       "icon_atlas": "../split_blocks_transparent/Green Crystal Antique.png",
       "icon_path": "../split_blocks_transparent/Green Crystal Antique.png"
@@ -6582,7 +6662,7 @@
       "id16": 147,
       "databaseID": 4,
       "name_en": "Cryptonite Antique",
-      "name_zh": "Cryptonite Antique",
+      "name_zh": "远古氪石",
       "icon_sprite": "Cryptonite Antique",
       "icon_atlas": "../split_blocks_transparent/Cryptonite Antique.png",
       "icon_path": "../split_blocks_transparent/Cryptonite Antique.png"
@@ -6592,7 +6672,7 @@
       "id16": 148,
       "databaseID": 4,
       "name_en": "Red Crystal Antique",
-      "name_zh": "Red Crystal Antique",
+      "name_zh": "远古红水晶",
       "icon_sprite": "Red Crystal Antique",
       "icon_atlas": "../split_blocks_transparent/Red Crystal Antique.png",
       "icon_path": "../split_blocks_transparent/Red Crystal Antique.png"
@@ -6602,7 +6682,7 @@
       "id16": 149,
       "databaseID": 4,
       "name_en": "Blue Crystal Antique",
-      "name_zh": "Blue Crystal Antique",
+      "name_zh": "远古蓝水晶",
       "icon_sprite": "Blue Crystal Antique",
       "icon_atlas": "../split_blocks_transparent/Blue Crystal Antique.png",
       "icon_path": "../split_blocks_transparent/Blue Crystal Antique.png"
@@ -6612,7 +6692,7 @@
       "id16": 150,
       "databaseID": 4,
       "name_en": "Yellow Crystal Antique",
-      "name_zh": "Yellow Crystal Antique",
+      "name_zh": "远古黄水晶块",
       "icon_sprite": "Yellow Crystal Antique",
       "icon_atlas": "../split_blocks_transparent/Yellow Crystal Antique.png",
       "icon_path": "../split_blocks_transparent/Yellow Crystal Antique.png"
@@ -6622,7 +6702,7 @@
       "id16": 151,
       "databaseID": 4,
       "name_en": "Unobtainium Antique",
-      "name_zh": "Unobtainium Antique",
+      "name_zh": "远古难得素块",
       "icon_sprite": "Unobtainium Antique",
       "icon_atlas": "../split_blocks_transparent/Unobtainium Antique.png",
       "icon_path": "../split_blocks_transparent/Unobtainium Antique.png"
@@ -6632,7 +6712,7 @@
       "id16": 152,
       "databaseID": 4,
       "name_en": "Fading Dream",
-      "name_zh": "Fading Dream",
+      "name_zh": "消逝之梦",
       "icon_sprite": "Fading Dream",
       "icon_atlas": "../split_blocks_transparent/Fading Dream.png",
       "icon_path": "../split_blocks_transparent/Fading Dream.png"
@@ -6642,10 +6722,30 @@
       "id16": 153,
       "databaseID": 4,
       "name_en": "Cat Tails",
-      "name_zh": "Cat Tails",
+      "name_zh": "猫尾草",
       "icon_sprite": "Cattail",
       "icon_atlas": "../split_blocks_transparent/Cattail.png",
       "icon_path": "../split_blocks_transparent/Cattail.png"
+    },
+    {
+      "id": 262298,
+      "id16": 154,
+      "databaseID": 4,
+      "name_en": "Oak Nest",
+      "name_zh": "Oak Nest",
+      "icon_sprite": "Oak Nest",
+      "icon_atlas": "../split_blocks_transparent/Oak Nest.png",
+      "icon_path": "../split_blocks_transparent/Oak Nest.png"
+    },
+    {
+      "id": 262299,
+      "id16": 155,
+      "databaseID": 4,
+      "name_en": "Fall Nest",
+      "name_zh": "Fall Nest",
+      "icon_sprite": "Fall Nest",
+      "icon_atlas": "../split_blocks_transparent/Fall Nest.png",
+      "icon_path": "../split_blocks_transparent/Fall Nest.png"
     }
   ]
 }

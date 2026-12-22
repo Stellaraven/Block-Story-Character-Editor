@@ -30,7 +30,7 @@
           <!-- 物品图标 -->
           <div class="item-icon-wrapper">
             <img
-              v-if="!element.imageError"
+              v-if="!failedIconIds.has(element.id)"
               :src="getItemIcon(element)"
               class="item-icon"
               alt=""
@@ -59,10 +59,10 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue';
+import { ref, reactive, computed } from 'vue';
 import { Search } from '@element-plus/icons-vue';
 import { useInventoryDrag } from '../../composables/useInventoryDrag';
-import itemsDatabase from '../../assets/Items/items_database.json';
+import { ITEMS } from '../../data/gameData';
 import { convertIconPath } from '../../utils/assetPath';
 
 const { startCatalogDrag, endDrag } = useInventoryDrag();
@@ -70,49 +70,25 @@ const { startCatalogDrag, endDrag } = useInventoryDrag();
 // 搜索关键词
 const searchQuery = ref('');
 
-// 物品列表 (按 ID 排序)
-const allItems = ref([]);
-const totalItems = computed(() => allItems.value.length);
+// 记录加载失败的物品图标 ID（不直接修改只读的编译期物品列表）
+const failedIconIds = reactive(new Set());
+
+// 编译期已按 ID 排序的全量物品列表
+const totalItems = ITEMS.length;
 
 // 筛选后的物品列表
 const filteredItems = computed(() => {
   if (!searchQuery.value.trim()) {
-    return allItems.value;
+    return ITEMS;
   }
 
   const query = searchQuery.value.toLowerCase();
-  return allItems.value.filter(item => {
+  return ITEMS.filter(item => {
     const matchZh = item.name_zh.toLowerCase().includes(query);
     const matchEn = item.name_en.toLowerCase().includes(query);
     return matchZh || matchEn;
   });
 });
-
-// 加载物品数据库
-onMounted(() => {
-  loadItemsDatabase();
-});
-
-function loadItemsDatabase() {
-  try {
-    // 从 items_database.json 加载数据
-    const items = itemsDatabase.items || [];
-
-    // 按 ID 排序
-    const sortedItems = items
-      .map(item => ({
-        ...item,
-        imageError: false // 添加图片错误标记
-      }))
-      .sort((a, b) => a.id - b.id);
-
-    allItems.value = sortedItems;
-
-    console.log(`已加载 ${sortedItems.length} 个物品`);
-  } catch (error) {
-    console.error('加载物品数据库失败:', error);
-  }
-}
 
 // 获取物品图标路径 - 使用统一的资源路径工具函数
 function getItemIcon(item) {
@@ -122,7 +98,7 @@ function getItemIcon(item) {
 
 // 处理图片加载错误
 function handleImageError(item) {
-  item.imageError = true;
+  failedIconIds.add(item.id);
 }
 
 // 搜索处理

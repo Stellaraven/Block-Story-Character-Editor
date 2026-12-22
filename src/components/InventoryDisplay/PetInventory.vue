@@ -41,7 +41,7 @@
 <script setup>
 import { computed, ref, watch, onUnmounted } from 'vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
-import { getUIAssetPath } from '../../utils/assetPath';
+import { getPetIconPath } from '../../utils/pets';
 import {
   useInventoryDrag,
   readSlotFromSave,
@@ -86,10 +86,10 @@ watch(
   }
 );
 
-// 宠物图标路径
+// 宠物图标路径（自动支持 ui/ 头像与 split_icons/ 导出图标）
 const petIcon = computed(() => {
   if (iconError.value) return null;
-  return getUIAssetPath(`${props.petName}.png`);
+  return getPetIconPath(props.petName);
 });
 
 // 原始存档槽位列表
