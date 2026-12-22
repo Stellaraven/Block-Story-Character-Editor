@@ -12,6 +12,8 @@ use commands::{
     import_save_file,
     import_save_file_content,
     import_saves_from_folder,
+    export_single_save_to_folder,
+    export_saves_to_folder,
     export_decrypted_json,
 };
 
@@ -31,6 +33,8 @@ pub fn run() {
             import_save_file,
             import_save_file_content,
             import_saves_from_folder,
+            export_single_save_to_folder,
+            export_saves_to_folder,
             export_decrypted_json,
         ])
         .run(tauri::generate_context!())

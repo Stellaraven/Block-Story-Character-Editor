@@ -12,6 +12,12 @@ use crate::crypto;
 /// 当前游戏版本已取消角色存档加密，暂时禁用；后续若游戏恢复加密，改为 `true` 即可重新启用。
 pub(crate) const ENCRYPTION_ENABLED: bool = false;
 
+/// 编辑器 .chr 存档缓存目录（相对进程工作目录）
+const DUMPED_CHR_DIR: &str = "Dumpedchr";
+
+/// 编辑器导出的可读 .json 存档目录（相对进程工作目录）
+const DUMPED_JSON_DIR: &str = "Dumpedjson";
+
 /// 存档文件信息
 #[derive(Debug, Serialize, Deserialize)]
 pub struct SaveFileInfo {
@@ -33,23 +39,23 @@ pub struct LoadedSave {
     pub data: IndexMap<String, serde_json::Value>,
 }
 
-/// 扫描 EncryptedFile 文件夹中的所有 .chr 文件
+/// 扫描 Dumpedchr 文件夹中的所有 .chr 文件
 #[tauri::command]
 pub async fn scan_encrypted_folder() -> Result<Vec<SaveFileInfo>, String> {
-    let encrypted_folder = PathBuf::from("EncryptedFile");
+    let chr_folder = PathBuf::from(DUMPED_CHR_DIR);
 
     // 检查文件夹是否存在
-    if !encrypted_folder.exists() {
+    if !chr_folder.exists() {
         // 如果不存在，创建文件夹
-        fs::create_dir_all(&encrypted_folder)
-            .map_err(|e| format!("创建 EncryptedFile 文件夹失败: {}", e))?;
+        fs::create_dir_all(&chr_folder)
+            .map_err(|e| format!("创建 {} 文件夹失败: {}", DUMPED_CHR_DIR, e))?;
         return Ok(Vec::new());
     }
 
     let mut save_files = Vec::new();
 
     // 读取文件夹内容
-    let entries = fs::read_dir(&encrypted_folder)
+    let entries = fs::read_dir(&chr_folder)
         .map_err(|e| format!("读取文件夹失败: {}", e))?;
 
     for entry in entries {
@@ -165,7 +171,7 @@ pub(crate) fn decode_save_text(
 /// 读取存档文件：自动识别明文 / 加密格式，并解析为保序 JSON
 #[tauri::command]
 pub async fn decrypt_save_file(filename: String) -> Result<LoadedSave, String> {
-    let file_path = PathBuf::from("EncryptedFile").join(&filename);
+    let file_path = PathBuf::from(DUMPED_CHR_DIR).join(&filename);
 
     println!("正在读取存档文件: {:?}", file_path);
 
@@ -426,7 +432,7 @@ mod tests {
 
         // 用仓库里的真实加密存档做只读校验（目录/文件不存在时跳过）
         let mut sample = None;
-        if let Ok(entries) = fs::read_dir("EncryptedFile") {
+        if let Ok(entries) = fs::read_dir(DUMPED_CHR_DIR) {
             for entry in entries.flatten() {
                 let path = entry.path();
                 if path.extension().and_then(|s| s.to_str()) == Some("chr") {
@@ -448,7 +454,7 @@ mod tests {
     #[test]
     fn test_end_to_end_plain_and_encrypted_save_files() {
         // 走真实的文件读写路径：验证保存行为与 ENCRYPTION_ENABLED 开关一致
-        let dir = PathBuf::from("EncryptedFile");
+        let dir = PathBuf::from(DUMPED_CHR_DIR);
         if fs::create_dir_all(&dir).is_err() {
             return;
         }
@@ -616,9 +622,89 @@ mod tests {
     }
 
     #[test]
+    fn test_export_chr_files_between_dirs() {
+        let base = std::env::temp_dir().join(format!(
+            "bs_export_chr_test_{}",
+            std::process::id()
+        ));
+        let src = base.join("Dumpedchr");
+        let dst = base.join("Target");
+        let _ = fs::remove_dir_all(&base);
+        fs::create_dir_all(&src).unwrap();
+        fs::create_dir_all(&dst).unwrap();
+
+        fs::write(src.join("alpha.chr"), r#"{"a":1}"#).unwrap();
+        fs::write(src.join("beta.CHR"), r#"{"b":2}"#).unwrap();
+        fs::write(src.join("notes.txt"), "ignored").unwrap();
+
+        // 首次导出：应只导出 2 个 .chr 文件，忽略 .txt
+        let exported = export_chr_files_between_dirs(&src, &dst, false).unwrap();
+        assert_eq!(exported, vec!["alpha.chr".to_string(), "beta.CHR".to_string()]);
+        assert_eq!(fs::read_to_string(dst.join("alpha.chr")).unwrap(), r#"{"a":1}"#);
+        assert_eq!(fs::read_to_string(dst.join("beta.CHR")).unwrap(), r#"{"b":2}"#);
+        assert!(!dst.join("notes.txt").exists());
+
+        // 同名冲突且 overwrite=false：应返回冲突错误且不改写原文件内容
+        fs::write(src.join("alpha.chr"), r#"{"a":999}"#).unwrap();
+        let err = export_chr_files_between_dirs(&src, &dst, false).unwrap_err();
+        assert!(err.contains("已存在"), "冲突错误应包含提示，实际: {}", err);
+        assert_eq!(fs::read_to_string(dst.join("alpha.chr")).unwrap(), r#"{"a":1}"#);
+
+        // overwrite=true：应覆盖成功
+        let overwritten = export_chr_files_between_dirs(&src, &dst, true).unwrap();
+        assert_eq!(overwritten.len(), 2);
+        assert_eq!(fs::read_to_string(dst.join("alpha.chr")).unwrap(), r#"{"a":999}"#);
+
+        // 目标目录与源目录相同：应拒绝导出
+        let same_err = export_chr_files_between_dirs(&src, &src, true).unwrap_err();
+        assert!(same_err.contains("不能与存档缓存目录相同"));
+
+        let _ = fs::remove_dir_all(&base);
+    }
+
+    #[test]
+    fn test_export_single_chr_between_dirs() {
+        let base = std::env::temp_dir().join(format!(
+            "bs_export_single_chr_test_{}",
+            std::process::id()
+        ));
+        let src = base.join("Dumpedchr");
+        let dst = base.join("Target");
+        let _ = fs::remove_dir_all(&base);
+        fs::create_dir_all(&src).unwrap();
+        fs::create_dir_all(&dst).unwrap();
+
+        fs::write(src.join("alpha.chr"), r#"{"a":1}"#).unwrap();
+        fs::write(src.join("beta.chr"), r#"{"b":2}"#).unwrap();
+
+        // 仅导出指定的单个存档
+        let exported = export_single_chr_between_dirs(&src, "alpha.chr", &dst, false).unwrap();
+        assert_eq!(exported, "alpha.chr");
+        assert_eq!(fs::read_to_string(dst.join("alpha.chr")).unwrap(), r#"{"a":1}"#);
+        assert!(!dst.join("beta.chr").exists());
+
+        // 同名冲突且 overwrite=false 时拒绝覆盖
+        fs::write(src.join("alpha.chr"), r#"{"a":42}"#).unwrap();
+        let conflict = export_single_chr_between_dirs(&src, "alpha.chr", &dst, false).unwrap_err();
+        assert!(conflict.contains("已存在"));
+        assert_eq!(fs::read_to_string(dst.join("alpha.chr")).unwrap(), r#"{"a":1}"#);
+
+        // overwrite=true 时成功覆盖
+        export_single_chr_between_dirs(&src, "alpha.chr", &dst, true).unwrap();
+        assert_eq!(fs::read_to_string(dst.join("alpha.chr")).unwrap(), r#"{"a":42}"#);
+
+        // 拒绝非法文件名与同目录导出
+        assert!(export_single_chr_between_dirs(&src, "../alpha.chr", &dst, true).is_err());
+        assert!(export_single_chr_between_dirs(&src, "alpha.chr", &src, true).is_err());
+        assert!(export_single_chr_between_dirs(&src, "missing.chr", &dst, true).is_err());
+
+        let _ = fs::remove_dir_all(&base);
+    }
+
+    #[test]
     fn test_native_save_order_is_never_reordered() {
         // 验证即使前端传入的 data 已被 BTreeMap 按字典序打乱，保存后仍严格维持原文件条目顺序
-        let dir = PathBuf::from("EncryptedFile");
+        let dir = PathBuf::from(DUMPED_CHR_DIR);
         if fs::create_dir_all(&dir).is_err() {
             return;
         }
@@ -832,7 +918,7 @@ pub async fn encrypt_and_save(
 
     // 导出的文件后缀必须是 .chr
     let filename = ensure_chr_extension(&filename);
-    let file_path = PathBuf::from("EncryptedFile").join(&filename);
+    let file_path = PathBuf::from(DUMPED_CHR_DIR).join(&filename);
 
     // 禁用条目重排：按原存档文件的原生顺序还原条目位置
     let ordered_data = restore_native_key_order(data, Some(&file_path), key_order.as_deref());
@@ -936,7 +1022,7 @@ pub async fn import_save_file(source_path: String, overwrite: bool) -> Result<St
         .ok_or("无法获取文件名".to_string())?;
 
     // 目标路径
-    let target_folder = PathBuf::from("EncryptedFile");
+    let target_folder = PathBuf::from(DUMPED_CHR_DIR);
 
     // 确保目标文件夹存在
     if !target_folder.exists() {
@@ -972,7 +1058,7 @@ pub async fn import_save_file_content(
     }
 
     // 目标路径
-    let target_folder = PathBuf::from("EncryptedFile");
+    let target_folder = PathBuf::from(DUMPED_CHR_DIR);
 
     // 确保目标文件夹存在
     if !target_folder.exists() {
@@ -1039,6 +1125,172 @@ pub async fn import_saves_from_folder(folder_path: String, overwrite: bool) -> R
     }
 
     Ok(imported_files)
+}
+
+/// 校验导出源目录与目标目录是否有效且不指向同一目录
+fn validate_export_dirs(source_dir: &Path, target_dir: &Path) -> Result<(), String> {
+    if !source_dir.exists() || !source_dir.is_dir() {
+        return Err(format!(
+            "存档缓存目录 {} 不存在，请先导入存档",
+            DUMPED_CHR_DIR
+        ));
+    }
+
+    if !target_dir.exists() || !target_dir.is_dir() {
+        return Err(format!(
+            "目标文件夹不存在或无效: {}",
+            target_dir.to_string_lossy()
+        ));
+    }
+
+    if let (Ok(src_canon), Ok(dst_canon)) = (fs::canonicalize(source_dir), fs::canonicalize(target_dir)) {
+        if src_canon == dst_canon {
+            return Err("目标文件夹不能与存档缓存目录相同".to_string());
+        }
+    }
+
+    Ok(())
+}
+
+/// 将源目录中的单个 .chr 存档文件复制到目标文件夹（支持冲突检测与覆盖控制）
+fn export_single_chr_between_dirs(
+    source_dir: &Path,
+    filename: &str,
+    target_dir: &Path,
+    overwrite: bool,
+) -> Result<String, String> {
+    validate_export_dirs(source_dir, target_dir)?;
+
+    let clean_name = filename.trim();
+    let is_plain_filename = Path::new(clean_name)
+        .file_name()
+        .and_then(|s| s.to_str())
+        .map(|s| s == clean_name)
+        .unwrap_or(false);
+    let is_chr = Path::new(clean_name)
+        .extension()
+        .and_then(|s| s.to_str())
+        .map(|ext| ext.eq_ignore_ascii_case("chr"))
+        .unwrap_or(false);
+
+    if !is_plain_filename || !is_chr {
+        return Err(format!("无效的存档文件名: {}", filename));
+    }
+
+    let source_path = source_dir.join(clean_name);
+    if !source_path.exists() || !source_path.is_file() {
+        return Err(format!("存档 '{}' 不存在于 {} 目录中", clean_name, DUMPED_CHR_DIR));
+    }
+
+    let target_path = target_dir.join(clean_name);
+    if target_path.exists() && !overwrite {
+        return Err(format!("目标文件夹中已存在同名存档: {}", clean_name));
+    }
+
+    fs::copy(&source_path, &target_path)
+        .map_err(|e| format!("导出存档 '{}' 失败: {}", clean_name, e))?;
+
+    Ok(clean_name.to_string())
+}
+
+/// 将源目录内所有 .chr 文件批量复制到目标文件夹（支持冲突检测与覆盖控制）
+fn export_chr_files_between_dirs(
+    source_dir: &Path,
+    target_dir: &Path,
+    overwrite: bool,
+) -> Result<Vec<String>, String> {
+    validate_export_dirs(source_dir, target_dir)?;
+
+    let mut chr_entries: Vec<(PathBuf, String)> = Vec::new();
+    let entries = fs::read_dir(source_dir)
+        .map_err(|e| format!("读取存档缓存目录失败: {}", e))?;
+
+    for entry in entries {
+        let entry = entry.map_err(|e| format!("读取文件条目失败: {}", e))?;
+        let path = entry.path();
+        if !path.is_file() {
+            continue;
+        }
+        let is_chr = path
+            .extension()
+            .and_then(|s| s.to_str())
+            .map(|ext| ext.eq_ignore_ascii_case("chr"))
+            .unwrap_or(false);
+        if !is_chr {
+            continue;
+        }
+        if let Some(filename) = path.file_name().and_then(|s| s.to_str()).map(str::to_string) {
+            chr_entries.push((path, filename));
+        }
+    }
+
+    if chr_entries.is_empty() {
+        return Err(format!(
+            "{} 目录中没有可导出的 .chr 存档文件",
+            DUMPED_CHR_DIR
+        ));
+    }
+
+    // 固定按文件名排序，保证提示信息与返回值稳定
+    chr_entries.sort_by(|a, b| a.1.cmp(&b.1));
+
+    // 先检查全部冲突，避免部分覆盖后才失败
+    if !overwrite {
+        let conflicts: Vec<&str> = chr_entries
+            .iter()
+            .filter(|(_, name)| target_dir.join(name).exists())
+            .map(|(_, name)| name.as_str())
+            .collect();
+
+        if !conflicts.is_empty() {
+            return Err(format!(
+                "目标文件夹中已存在同名存档: {}",
+                conflicts.join(", ")
+            ));
+        }
+    }
+
+    let mut exported_files = Vec::with_capacity(chr_entries.len());
+    for (src_path, filename) in chr_entries {
+        let dst_path = target_dir.join(&filename);
+        fs::copy(&src_path, &dst_path)
+            .map_err(|e| format!("导出存档 '{}' 失败: {}", filename, e))?;
+        exported_files.push(filename);
+    }
+
+    Ok(exported_files)
+}
+
+/// 单独导出 Dumpedchr 目录中的指定 .chr 存档文件到用户选择的文件夹
+#[tauri::command]
+pub async fn export_single_save_to_folder(
+    filename: String,
+    target_folder: String,
+    overwrite: bool,
+) -> Result<String, String> {
+    println!(
+        "export_single_save_to_folder 调用: filename={}, target_folder={}, overwrite={}",
+        filename, target_folder, overwrite
+    );
+    export_single_chr_between_dirs(
+        Path::new(DUMPED_CHR_DIR),
+        &filename,
+        Path::new(&target_folder),
+        overwrite,
+    )
+}
+
+/// 批量导出 Dumpedchr 目录中的所有 .chr 存档文件到用户指定的目标文件夹
+#[tauri::command]
+pub async fn export_saves_to_folder(
+    target_folder: String,
+    overwrite: bool,
+) -> Result<Vec<String>, String> {
+    println!(
+        "export_saves_to_folder 调用: target_folder={}, overwrite={}",
+        target_folder, overwrite
+    );
+    export_chr_files_between_dirs(Path::new(DUMPED_CHR_DIR), Path::new(&target_folder), overwrite)
 }
 
 /// 成就条目结构
@@ -1137,7 +1389,7 @@ fn collect_travel_achievements(
     result
 }
 
-/// 导出存档 JSON 到 DecryptedFile 目录
+/// 导出存档 JSON 到 Dumpedjson 目录
 /// 保持原生存档条目顺序（禁止重排），每个条目一行，冒号后无空格，行首无缩进
 #[tauri::command]
 pub async fn export_decrypted_json(
@@ -1151,7 +1403,7 @@ pub async fn export_decrypted_json(
     println!("导出文件: {}", filename);
 
     // 锚定原 .chr 文件的原生条目顺序，避免经 Tauri IPC 后被字典序重排
-    let source_chr_path = PathBuf::from("EncryptedFile").join(ensure_chr_extension(&filename));
+    let source_chr_path = PathBuf::from(DUMPED_CHR_DIR).join(ensure_chr_extension(&filename));
     let ordered_data = restore_native_key_order(data, Some(&source_chr_path), key_order.as_deref());
 
     // 目标路径（替换扩展名为.json）
@@ -1161,12 +1413,12 @@ pub async fn export_decrypted_json(
         format!("{}.json", filename)
     };
 
-    let target_folder = PathBuf::from("DecryptedFile");
+    let target_folder = PathBuf::from(DUMPED_JSON_DIR);
 
     // 确保目标文件夹存在
     if !target_folder.exists() {
         fs::create_dir_all(&target_folder)
-            .map_err(|e| format!("创建 DecryptedFile 文件夹失败: {}", e))?;
+            .map_err(|e| format!("创建 {} 文件夹失败: {}", DUMPED_JSON_DIR, e))?;
     }
 
     let target_path = target_folder.join(&output_filename);

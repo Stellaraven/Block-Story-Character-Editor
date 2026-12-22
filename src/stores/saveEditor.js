@@ -1,5 +1,5 @@
 // stores/saveEditor.js
-import { defineStore } from 'pinia';
+import { defineStore, acceptHMRUpdate } from 'pinia';
 import { invoke } from '@tauri-apps/api/core';
 import { ElMessage } from 'element-plus';
 import { ITEMS, GAME_DATA_META } from '../data/gameData';
@@ -252,7 +252,7 @@ export const useSaveEditorStore = defineStore('saveEditor', {
       }
     },
 
-    // 导出解密后的JSON到DecryptedFile目录
+    // 导出存档 JSON 到 Dumpedjson 目录
     async exportDecryptedJson() {
       if (!this.decryptedData || !this.currentSaveFile) {
         ElMessage.warning('请先加载存档');
@@ -278,3 +278,8 @@ export const useSaveEditorStore = defineStore('saveEditor', {
     }
   }
 });
+
+// 支持 Vite 开发模式热更新时同步新增的 state / getter / action
+if (import.meta.hot) {
+  import.meta.hot.accept(acceptHMRUpdate(useSaveEditorStore, import.meta.hot));
+}

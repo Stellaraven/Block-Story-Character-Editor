@@ -3,7 +3,7 @@ use std::fs;
 
 fn main() {
     // 读取和解密 test_for_item.chr
-    let file_path = "EncryptedFile/test_for_item.chr";
+    let file_path = "Dumpedchr/test_for_item.chr";
     println!("正在读取文件: {}", file_path);
 
     let encrypted_content = fs::read_to_string(file_path).expect("读取文件失败");

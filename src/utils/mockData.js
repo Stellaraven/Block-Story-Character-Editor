@@ -3,19 +3,19 @@
 export const mockSaveList = [
   {
     filename: 'test_save_survival.chr',
-    path: 'EncryptedFile/test_save_survival.chr',
+    path: 'Dumpedchr/test_save_survival.chr',
     last_modified: Math.floor(Date.now() / 1000) - 3600,
     file_size: 125840
   },
   {
     filename: 'test_save_creative.chr',
-    path: 'EncryptedFile/test_save_creative.chr',
+    path: 'Dumpedchr/test_save_creative.chr',
     last_modified: Math.floor(Date.now() / 1000) - 7200,
     file_size: 98320
   },
   {
     filename: 'backup_20241210.chr',
-    path: 'EncryptedFile/backup_20241210.chr',
+    path: 'Dumpedchr/backup_20241210.chr',
     last_modified: Math.floor(Date.now() / 1000) - 86400,
     file_size: 134567
   }

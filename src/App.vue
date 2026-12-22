@@ -7,19 +7,24 @@
       </el-button>
 
       <el-button
+        type="primary"
+        :disabled="!store.currentSaveFile"
+        :title="
+          store.currentSaveFile
+            ? `单独导出 ${store.currentSaveFile}`
+            : '请先在左侧存档列表中双击打开一个存档'
+        "
+        @click="exportCurrentSave"
+      >
+        导出存档
+      </el-button>
+
+      <el-button
         type="info"
         :disabled="!store.currentSaveFile"
         @click="handleExportJson"
       >
         导出JSON
-      </el-button>
-
-      <el-button
-        type="warning"
-        :disabled="!store.currentSaveFile"
-        @click="handleResetDaily"
-      >
-        重置每日任务
       </el-button>
 
       <div
@@ -35,11 +40,11 @@
       </div>
 
       <el-button
-        type="success"
-        :disabled="!store.currentSaveFile"
-        @click="handleSave"
+        type="primary"
+        :disabled="store.saveList.length === 0"
+        @click="exportAllSaves"
       >
-        保存修改
+        导出所有存档
       </el-button>
 
       <el-button
@@ -74,9 +79,29 @@
 
       <!-- 中间和右侧区域 -->
       <div class="content-wrapper">
-        <!-- 难度选项卡 -->
+        <!-- 难度选项卡与右侧操作按钮 -->
         <div class="difficulty-tabs-bar">
-          <difficulty-tabs />
+          <div class="difficulty-tabs-left">
+            <difficulty-tabs />
+          </div>
+
+          <div class="difficulty-bar-actions">
+            <el-button
+              type="warning"
+              :disabled="!store.currentSaveFile"
+              @click="handleResetDaily"
+            >
+              重置每日任务
+            </el-button>
+
+            <el-button
+              type="success"
+              :disabled="!store.currentSaveFile"
+              @click="handleSave"
+            >
+              保存修改
+            </el-button>
+          </div>
         </div>
 
         <!-- 下方内容区 -->
@@ -128,25 +153,27 @@ onMounted(async () => {
   await store.loadSaveList();
 });
 
+// 弹出文件夹选择框（默认定位到游戏存档路径）
+async function pickSaveFolder(title) {
+  let defaultPath = null;
+  try {
+    defaultPath = await invoke('get_default_save_path');
+  } catch (err) {
+    console.log('无法获取默认存档路径:', err);
+  }
+
+  return await open({
+    directory: true,
+    multiple: false,
+    defaultPath,
+    title
+  });
+}
+
 // 导入存档
 async function importSave() {
   try {
-    // 获取默认存档路径
-    let defaultPath;
-    try {
-      defaultPath = await invoke('get_default_save_path');
-    } catch (err) {
-      console.log('无法获取默认存档路径:', err);
-      defaultPath = null;
-    }
-
-    // 弹出文件夹选择对话框
-    const folderPath = await open({
-      directory: true,
-      multiple: false,
-      defaultPath: defaultPath,
-      title: '选择存档文件夹'
-    });
+    const folderPath = await pickSaveFolder('选择存档文件夹');
 
     if (!folderPath) {
       return; // 用户取消
@@ -225,6 +252,126 @@ async function handleResetDaily() {
 // 保存修改
 async function handleSave() {
   await store.saveSave({ encrypt: saveEncrypted.value });
+}
+
+// 单独导出当前已打开的 .chr 存档到目标文件夹
+async function exportCurrentSave() {
+  const targetFile = store.currentSaveFile;
+  if (!targetFile) {
+    ElMessage.warning('请先在左侧存档列表中双击打开一个存档');
+    return;
+  }
+
+  try {
+    const folderPath = await pickSaveFolder(`选择导出 "${targetFile}" 的目标文件夹`);
+    if (!folderPath) {
+      return;
+    }
+
+    store.isLoading = true;
+    try {
+      try {
+        await invoke('export_single_save_to_folder', {
+          filename: targetFile,
+          targetFolder: folderPath,
+          overwrite: false
+        });
+      } catch (error) {
+        if (error.toString().includes('已存在')) {
+          try {
+            await ElMessageBox.confirm(
+              `${error}\n\n是否覆盖目标文件夹中已存在的同名存档？`,
+              '文件冲突',
+              {
+                confirmButtonText: '覆盖',
+                cancelButtonText: '取消',
+                type: 'warning'
+              }
+            );
+
+            await invoke('export_single_save_to_folder', {
+              filename: targetFile,
+              targetFolder: folderPath,
+              overwrite: true
+            });
+          } catch {
+            ElMessage.info('已取消导出');
+            return;
+          }
+        } else {
+          throw error;
+        }
+      }
+
+      ElMessage.success(`成功导出存档 "${targetFile}" 到: ${folderPath}`);
+    } catch (error) {
+      ElMessage.error(`导出存档失败: ${error}`);
+    } finally {
+      store.isLoading = false;
+    }
+  } catch (error) {
+    console.error('单独导出存档错误:', error);
+    ElMessage.error(`导出存档失败: ${error}`);
+  }
+}
+
+// 批量导出 Dumpedchr 内所有 .chr 存档到指定文件夹
+async function exportAllSaves() {
+  try {
+    const folderPath = await pickSaveFolder('选择导出所有存档的目标文件夹');
+
+    if (!folderPath) {
+      return;
+    }
+
+    store.isLoading = true;
+    try {
+      let exportedFiles;
+      try {
+        exportedFiles = await invoke('export_saves_to_folder', {
+          targetFolder: folderPath,
+          overwrite: false
+        });
+      } catch (error) {
+        if (error.toString().includes('已存在')) {
+          try {
+            await ElMessageBox.confirm(
+              `${error}\n\n是否覆盖目标文件夹中已存在的同名存档？`,
+              '文件冲突',
+              {
+                confirmButtonText: '覆盖',
+                cancelButtonText: '取消',
+                type: 'warning'
+              }
+            );
+
+            exportedFiles = await invoke('export_saves_to_folder', {
+              targetFolder: folderPath,
+              overwrite: true
+            });
+          } catch {
+            ElMessage.info('已取消导出');
+            return;
+          }
+        } else {
+          throw error;
+        }
+      }
+
+      if (exportedFiles && exportedFiles.length > 0) {
+        ElMessage.success(`成功导出 ${exportedFiles.length} 个存档到: ${folderPath}`);
+      } else {
+        ElMessage.warning('没有可导出的 .chr 存档文件');
+      }
+    } catch (error) {
+      ElMessage.error(`导出存档失败: ${error}`);
+    } finally {
+      store.isLoading = false;
+    }
+  } catch (error) {
+    console.error('导出所有存档错误:', error);
+    ElMessage.error(`导出存档失败: ${error}`);
+  }
 }
 
 // 打开GitHub仓库
@@ -308,6 +455,24 @@ async function openGitHub() {
   height: 48px;
   background: white;
   border-bottom: 1px solid #dcdfe6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 16px;
+  gap: 12px;
+}
+
+.difficulty-tabs-left {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+
+.difficulty-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
 .content-areas {

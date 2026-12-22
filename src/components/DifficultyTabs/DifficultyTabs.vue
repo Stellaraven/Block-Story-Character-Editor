@@ -53,15 +53,17 @@ function handleTabChange(newMode) {
   padding: 0 16px;
   display: flex;
   align-items: center;
+  gap: 16px;
 }
 
 .empty-hint {
   color: #909399;
   font-size: 14px;
+  white-space: nowrap;
 }
 
 :deep(.el-tabs) {
-  width: 100%;
+  flex: 0 0 auto;
 }
 
 :deep(.el-tabs__header) {

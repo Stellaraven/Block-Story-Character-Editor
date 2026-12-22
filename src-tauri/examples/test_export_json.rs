@@ -9,7 +9,7 @@ fn main() {
     println!("=== 测试导出 JSON 保持顺序 ===\n");
 
     // 1. 读取并解密
-    let file_path = "EncryptedFile/Stellaraven.chr";
+    let file_path = "Dumpedchr/Stellaraven.chr";
     println!("正在解密文件: {}", file_path);
 
     let encrypted_content = fs::read_to_string(file_path).expect("读取文件失败");
@@ -43,7 +43,7 @@ fn main() {
     lines.push("}".to_string());
 
     // 5. 写入文件（使用 Windows 换行符）
-    let output_path = "DecryptedFile/Stellaraven.json";
+    let output_path = "Dumpedjson/Stellaraven.json";
     let content = lines.join("\r\n");
     fs::write(output_path, &content).expect("写入文件失败");
 

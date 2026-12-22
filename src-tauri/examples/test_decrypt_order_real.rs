@@ -8,7 +8,7 @@ fn main() {
     println!("=== 测试 IndexMap 键顺序保持 ===\n");
 
     // 读取加密文件
-    let file_path = "EncryptedFile/test_for_item.chr";
+    let file_path = "Dumpedchr/test_for_item.chr";
     println!("正在解密文件: {}", file_path);
 
     let encrypted_content = fs::read_to_string(file_path).expect("读取文件失败");
