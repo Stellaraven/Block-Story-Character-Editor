@@ -70,6 +70,51 @@ function stripChineseSoulSuffix(name) {
 }
 
 /**
+ * 规范化多语言译名字典（保留游戏导出的全部语言键值，并保证 zh-CN / en-US 基础回退完整）
+ */
+function normalizeLocaleMap(rawMap, fallbackZh, fallbackEn) {
+  const result = {};
+  if (rawMap && typeof rawMap === 'object') {
+    for (const [lang, value] of Object.entries(rawMap)) {
+      if (typeof value === 'string' && value.trim()) {
+        result[lang] = value.trim();
+      }
+    }
+  }
+  const en = String(fallbackEn || '').trim();
+  const zh = String(fallbackZh || '').trim();
+  if (!result['en-US'] && en) {
+    result['en-US'] = en;
+  }
+  if (!result['zh-CN'] && (zh || en)) {
+    result['zh-CN'] = zh || en;
+  }
+  return result;
+}
+
+/**
+ * 去掉多语言宠物召唤物“之魂/Soul”词缀
+ */
+function stripLocalizedSoulAffix(name, localeCode) {
+  const raw = String(name || '').trim();
+  if (!raw) return '';
+  if (localeCode === 'zh-CN' || localeCode === 'zh-TW') {
+    return stripChineseSoulSuffix(raw);
+  }
+  if (localeCode === 'ja-JP') {
+    for (const suffix of ['の魂', 'ソウル']) {
+      if (raw.endsWith(suffix)) return raw.slice(0, -suffix.length).trim();
+    }
+    return raw;
+  }
+  if (localeCode === 'ru-RU') {
+    if (/^Душа\s+/i.test(raw)) return raw.replace(/^Душа\s+/i, '').trim();
+    return raw;
+  }
+  return stripEnglishSoulSuffix(raw);
+}
+
+/**
  * 安全读取 JSON 文件（文件不存在时返回 null）
  */
 function readJsonIfExists(filePath) {
@@ -149,12 +194,17 @@ export function compileGameData(projectRoot) {
       missingIconCount++;
     }
 
+    const nameEn = String(raw.name_en);
+    const nameZh = String(raw.name_zh || raw.names?.['zh-CN'] || nameEn);
+    const names = normalizeLocaleMap(raw.names, nameZh, nameEn);
+
     const item = {
       id,
       id16: Number.isFinite(Number(raw.id16)) ? Number(raw.id16) : id & 0xffff,
       databaseID: Number.isFinite(Number(raw.databaseID)) ? Number(raw.databaseID) : (id >> 16) & 0xffff,
-      name_en: String(raw.name_en),
-      name_zh: String(raw.name_zh || raw.name_en),
+      name_en: nameEn,
+      name_zh: nameZh,
+      names,
       icon_sprite: String(raw.icon_sprite || ''),
       icon_path: normalizedPath,
     };
@@ -194,8 +244,9 @@ export function compileGameData(projectRoot) {
     if (!Number.isFinite(mobId)) continue;
 
     const mobType = String(raw.mob_type || `Mob_${mobId}`);
-    const displayEn = String(raw.display_name_en || mobType);
-    const displayZh = String(raw.display_name_zh || displayEn);
+    const displayEn = String(raw.display_name_en || raw.display_names?.['en-US'] || mobType);
+    const displayZh = String(raw.display_name_zh || raw.display_names?.['zh-CN'] || displayEn);
+    const displayNames = normalizeLocaleMap(raw.display_names, displayZh, displayEn);
 
     const entry = {
       data: Number.isFinite(Number(raw.data)) ? Number(raw.data) : mobId,
@@ -203,6 +254,7 @@ export function compileGameData(projectRoot) {
       mob_type: mobType,
       display_name_en: displayEn,
       display_name_zh: displayZh,
+      display_names: displayNames,
     };
 
     if (!mobsById.has(mobId)) {
@@ -288,12 +340,34 @@ export function compileGameData(projectRoot) {
     const { normalizedPath: iconPath } = normalizeAndVerifyIconPath(rawIconPath, itemsDir);
     const hasUiIcon = fs.existsSync(path.join(uiDir, `${name}.png`));
 
+    const matchedMob = mobsByCompactType.get(normalizeCompactKey(name).toLowerCase());
+    const mergedPetNames = normalizeLocaleMap(entry.names, displayName, nameEn);
+    // 补充从怪物表或召唤物多语言名称中推导的译名（确保新增/旧版宠物在所有语言下都能正常显示）
+    if (matchedMob?.display_names) {
+      for (const [lang, val] of Object.entries(matchedMob.display_names)) {
+        if (!mergedPetNames[lang] && val) {
+          mergedPetNames[lang] = val;
+        }
+      }
+    }
+    if (soulItem?.names) {
+      for (const [lang, val] of Object.entries(soulItem.names)) {
+        if (!mergedPetNames[lang] && val) {
+          const stripped = stripLocalizedSoulAffix(val, lang);
+          if (stripped) mergedPetNames[lang] = stripped;
+        }
+      }
+    }
+    mergedPetNames['zh-CN'] = displayName;
+    mergedPetNames['en-US'] = nameEn;
+
     const petRecord = {
       typeId: Number.isFinite(Number(entry.type_id)) ? Number(entry.type_id) : pets.length,
       enumName: String(entry.enum_name || name),
       name,
       nameEn,
       displayName,
+      names: mergedPetNames,
       soulItemName: String(entry.soul_item_name || soulItem?.name_en || ''),
       iconSprite: String(entry.icon_sprite || soulItem?.icon_sprite || name),
       iconPath,

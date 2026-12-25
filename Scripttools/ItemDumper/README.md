@@ -1,11 +1,11 @@
 # BlockStory Item Dumper（BepInEx 5 Mono 运行时导出插件）
 
-用于在 **Unity 6000.5+ Mono** 版本游戏中直接从运行时内存导出最新版原始数据表：
-- `items_database.json`（完整物品 ID、中英文名称、图标路径、`is_spawner` / `is_pet` 标记）
+用于在 **Unity 6000.5+ Mono** 版本游戏中直接从运行时内存导出最新版原始数据表（内置游戏五语言 i18n：`zh-CN` / `zh-TW` / `en-US` / `ja-JP` / `ru-RU`）：
+- `items_database.json`（完整物品 ID、多语言名称 `names`、`name_en`/`name_zh`、图标路径、`is_spawner` / `is_pet` 标记）
 - `split_icons/`、`split_blocks/`、`split_blocks_transparent/`（按 `UIAtlas` 坐标精确切分的 PNG 图标）
-- `antique_spawner_mob_mapping.json`（完整 `MOBTypes` 怪物 ID 与中英文名称映射）
-- `pets_database.json`（完整 `PetNames.Type` 宠物存档键名、召唤物与图标路径映射）
-- `achievements_database.json`（完整成就分类、条件、奖励及中英文译名，建议在生存/故事/硬核模式下导出，避免创造模式自动销毁 `AchievementManager`）
+- `antique_spawner_mob_mapping.json`（完整 `MOBTypes` 怪物 ID 与五语言名称映射 `display_names`）
+- `pets_database.json`（完整 `PetNames.Type` 宠物存档键名、五语言名称 `names`、召唤物与图标路径映射）
+- `achievements_database.json`（完整成就分类、条件、奖励及五语言标题/描述 `titles` / `descriptions`，建议在生存/故事/硬核模式下导出，避免创造模式自动销毁 `AchievementManager`）
 - `dump_report.txt`（导出汇总与缺失检查报告）
 
 > **编译期自动接入机制：** 同步原始数据表后，无需手动修改前端组件、宠物数组或复制宠物图标。执行 `pnpm dev` / `pnpm build` / `pnpm tauri build` 时，`vite/gameDataPlugin.js` 会在编译期自动将上述原始表生成为虚拟模块 `virtual:game-data`（并由 `src/data/gameData.js` 统一提供 O(1) 索引），自动接入新增物品、怪物 ID、刷怪箱、宠物及成就。

@@ -74,15 +74,15 @@
             class="mob-btn"
             :class="{ active: currentMobId === mob.mob_id }"
             @click="selectMob(mob)"
-            :title="`${mob.display_name_zh} / ${mob.display_name_en}`"
+            :title="`${getLocalizedMobName(mob)} / ${mob.display_name_en}`"
           >
             <div class="mob-btn-content">
               <span class="mob-type">{{ mob.mob_type }}</span>
               <span class="mob-separator">;</span>
               <span class="mob-name-en">{{ mob.display_name_en }}</span>
-              <template v-if="isZh && mob.display_name_zh !== mob.display_name_en">
+              <template v-if="getMobNonEnglishName(mob)">
                 <span class="mob-separator">;</span>
-                <span class="mob-name-zh">{{ mob.display_name_zh }}</span>
+                <span class="mob-name-zh">{{ getMobNonEnglishName(mob) }}</span>
               </template>
               <span class="mob-separator">;</span>
               <span class="mob-id">{{ mob.mob_id }}</span>
@@ -103,7 +103,7 @@ import { MOBS, SPAWNER_BLOCKS, getMobById } from '../../data/gameData';
 import { convertIconPath } from '../../utils/assetPath';
 
 const { isDragging, startCatalogDrag, endDrag } = useInventoryDrag();
-const { t, isZh } = useI18n();
+const { t, pickFromLocaleMap, pickNonEnglishName, collectLocaleSearchTexts } = useI18n();
 
 // 刷怪箱方块数据（由编译期原始数据表自动构建）
 const spawnerBlocks = ref(
@@ -136,31 +136,36 @@ const currentMob = computed(() => {
 // 搜索关键词
 const searchQuery = ref('');
 
-// 筛选后的怪物列表
+// 筛选后的怪物列表（支持跨五种语言全文检索）
 const filteredMobs = computed(() => {
-  if (!searchQuery.value.trim()) {
+  const query = searchQuery.value.trim().toLowerCase();
+  if (!query) {
     return MOBS;
   }
 
-  const query = searchQuery.value.toLowerCase();
   const results = MOBS.filter(mob => {
-    const matchType = mob.mob_type.toLowerCase().includes(query);
-    const matchZh = mob.display_name_zh.toLowerCase().includes(query);
-    const matchEn = mob.display_name_en.toLowerCase().includes(query);
-    const matchId = mob.mob_id.toString().includes(query);
-    return matchType || matchZh || matchEn || matchId;
+    const candidates = collectLocaleSearchTexts(
+      mob.display_names,
+      mob.mob_type,
+      mob.display_name_zh,
+      mob.display_name_en,
+      String(mob.mob_id)
+    );
+    return candidates.some(text => text.includes(query));
   });
 
   // 按匹配度排序：完全匹配 > 开头匹配 > 包含匹配
   return results.sort((a, b) => {
     const getMatchScore = (mob) => {
-      const type = mob.mob_type.toLowerCase();
-      const zh = mob.display_name_zh.toLowerCase();
-      const en = mob.display_name_en.toLowerCase();
-      const id = mob.mob_id.toString();
-
-      if (zh === query || en === query || type === query || id === query) return 3;
-      if (zh.startsWith(query) || en.startsWith(query) || type.startsWith(query) || id.startsWith(query)) return 2;
+      const candidates = collectLocaleSearchTexts(
+        mob.display_names,
+        mob.mob_type,
+        mob.display_name_zh,
+        mob.display_name_en,
+        String(mob.mob_id)
+      );
+      if (candidates.some(text => text === query)) return 3;
+      if (candidates.some(text => text.startsWith(query))) return 2;
       return 1;
     };
 
@@ -185,14 +190,20 @@ const getItemIcon = (item) => {
 // 按当前语言返回怪物显示名
 const getLocalizedMobName = (mob) => {
   if (!mob) return '';
-  return isZh.value ? (mob.display_name_zh || mob.display_name_en) : (mob.display_name_en || mob.display_name_zh);
+  return pickFromLocaleMap(mob.display_names, mob.display_name_zh, mob.display_name_en);
 };
 
-// 格式化刷怪箱名称（替换 {0} 占位符并适配中英文）
+// 怪物按钮中的非英文译名（与英文不同时显示）
+const getMobNonEnglishName = (mob) => {
+  const local = pickNonEnglishName(mob.display_names, mob.display_name_zh, mob.display_name_en);
+  return local && local !== mob.display_name_en ? local : '';
+};
+
+// 格式化刷怪箱名称（替换 {0} 占位符并适配五种语言）
 const formatSpawnerName = (spawner, mob) => {
   if (!spawner) return '';
   const mobName = getLocalizedMobName(mob);
-  const template = isZh.value ? (spawner.name_zh || spawner.name_en) : spawner.name_en;
+  const template = pickFromLocaleMap(spawner.names, spawner.name_zh, spawner.name_en);
   if (!template) return '';
   return template.includes('{0}') ? template.replace('{0}', mobName) : `${template} (${mobName})`;
 };

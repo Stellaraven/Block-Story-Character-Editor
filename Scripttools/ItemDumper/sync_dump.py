@@ -58,42 +58,72 @@ def normalize_icon_paths(new_db: dict, dump_dir: Path) -> int:
     return fixed
 
 
-def preserve_old_translations(new_db: dict, old_db: dict) -> int:
-    """若新版物品中文名回退为英文，但旧版存在中文翻译，则沿用旧版中文名"""
-    old_zh_by_en = {}
-    for item in old_db.get("items", []):
-        en = item.get("name_en", "")
-        zh = item.get("name_zh", "")
-        if en and zh and zh != en:
-            old_zh_by_en[en] = zh
-
+def preserve_locale_map(new_map: dict, old_map: dict, fallback_en: str) -> int:
+    """若新版多语言字典某语言回退为英文或缺失，但旧版存在非英文译名，则沿用旧版译名"""
+    if not isinstance(old_map, dict):
+        return 0
     restored = 0
-    for item in new_db.get("items", []):
-        en = item.get("name_en", "")
-        zh = item.get("name_zh", "")
-        if (not zh or zh == en) and en in old_zh_by_en:
-            item["name_zh"] = old_zh_by_en[en]
+    for lang, old_val in old_map.items():
+        if lang == "en-US" or not old_val or old_val == fallback_en:
+            continue
+        cur_val = new_map.get(lang, "")
+        if not cur_val or cur_val == fallback_en:
+            new_map[lang] = old_val
             restored += 1
     return restored
 
 
+def preserve_old_translations(new_db: dict, old_db: dict) -> int:
+    """若新版物品译名回退为英文，但旧版存在翻译，则沿用旧版译名（兼容 name_zh 与多语言 names）"""
+    old_by_en = {item.get("name_en", ""): item for item in old_db.get("items", []) if item.get("name_en")}
+
+    restored = 0
+    for item in new_db.get("items", []):
+        en = item.get("name_en", "")
+        old_item = old_by_en.get(en)
+        if not old_item:
+            continue
+
+        old_zh = old_item.get("name_zh", "")
+        zh = item.get("name_zh", "")
+        if old_zh and old_zh != en and (not zh or zh == en):
+            item["name_zh"] = old_zh
+            restored += 1
+
+        if isinstance(item.get("names"), dict):
+            old_names = dict(old_item.get("names") or {})
+            if old_zh and old_zh != en and "zh-CN" not in old_names:
+                old_names["zh-CN"] = old_zh
+            restored += preserve_locale_map(item["names"], old_names, en)
+            if item["names"].get("zh-CN"):
+                item["name_zh"] = item["names"]["zh-CN"]
+    return restored
+
+
 def preserve_old_mob_translations(new_mobs: dict, old_mobs: dict) -> int:
-    old_zh_by_type = {}
-    for entry in old_mobs.get("mappings", []):
-        mtype = entry.get("mob_type", "")
-        en = entry.get("display_name_en", "")
-        zh = entry.get("display_name_zh", "")
-        if mtype and zh and zh != en:
-            old_zh_by_type[mtype] = zh
+    old_by_type = {entry.get("mob_type", ""): entry for entry in old_mobs.get("mappings", []) if entry.get("mob_type")}
 
     restored = 0
     for entry in new_mobs.get("mappings", []):
         mtype = entry.get("mob_type", "")
+        old_entry = old_by_type.get(mtype)
+        if not old_entry:
+            continue
+
         en = entry.get("display_name_en", "")
+        old_zh = old_entry.get("display_name_zh", "")
         zh = entry.get("display_name_zh", "")
-        if (not zh or zh == en) and mtype in old_zh_by_type:
-            entry["display_name_zh"] = old_zh_by_type[mtype]
+        if old_zh and old_zh != en and (not zh or zh == en):
+            entry["display_name_zh"] = old_zh
             restored += 1
+
+        if isinstance(entry.get("display_names"), dict):
+            old_names = dict(old_entry.get("display_names") or {})
+            if old_zh and old_zh != en and "zh-CN" not in old_names:
+                old_names["zh-CN"] = old_zh
+            restored += preserve_locale_map(entry["display_names"], old_names, en)
+            if entry["display_names"].get("zh-CN"):
+                entry["display_name_zh"] = entry["display_names"]["zh-CN"]
     return restored
 
 
@@ -167,20 +197,28 @@ def diff_mobs(old_mobs: dict, new_mobs: dict) -> None:
 
 
 def preserve_old_achievement_translations(new_ach: dict, old_ach: dict) -> int:
-    old_cn_by_title = {}
-    for entry in old_ach.get("achievements", []):
-        title = entry.get("title", "")
-        title_cn = entry.get("title_cn", "")
-        if title and title_cn and title_cn != title:
-            old_cn_by_title[title] = title_cn
+    old_by_title = {entry.get("title", ""): entry for entry in old_ach.get("achievements", []) if entry.get("title")}
 
     restored = 0
     for entry in new_ach.get("achievements", []):
         title = entry.get("title", "")
+        old_entry = old_by_title.get(title)
+        if not old_entry:
+            continue
+
+        old_cn = old_entry.get("title_cn", "")
         title_cn = entry.get("title_cn", "")
-        if (not title_cn or title_cn == title) and title in old_cn_by_title:
-            entry["title_cn"] = old_cn_by_title[title]
+        if old_cn and old_cn != title and (not title_cn or title_cn == title):
+            entry["title_cn"] = old_cn
             restored += 1
+
+        if isinstance(entry.get("titles"), dict):
+            old_titles = dict(old_entry.get("titles") or {})
+            if old_cn and old_cn != title and "zh-CN" not in old_titles:
+                old_titles["zh-CN"] = old_cn
+            restored += preserve_locale_map(entry["titles"], old_titles, title)
+            if entry["titles"].get("zh-CN"):
+                entry["title_cn"] = entry["titles"]["zh-CN"]
     return restored
 
 
@@ -207,23 +245,29 @@ def diff_achievements(old_ach: dict, new_ach: dict) -> None:
 
 
 def preserve_old_pet_translations(new_pets: dict, old_pets: dict) -> int:
-    """若新版宠物中文名回退为英文或内部名，则沿用旧版已有中文显示名"""
-    old_zh_by_name = {}
-    for entry in old_pets.get("pets", []):
-        name = entry.get("name", "")
-        en = entry.get("name_en", "")
-        zh = entry.get("name_zh", "")
-        if name and zh and zh != name and zh != en:
-            old_zh_by_name[name] = zh
+    """优先保留人工润色过的旧版宠物译名，并补全多语言 names 字典"""
+    old_by_name = {entry.get("name", ""): entry for entry in old_pets.get("pets", []) if entry.get("name")}
 
     restored = 0
     for entry in new_pets.get("pets", []):
         name = entry.get("name", "")
+        old_entry = old_by_name.get(name)
+        if not old_entry:
+            continue
+
+        en = entry.get("name_en", "") or name
+        old_zh = old_entry.get("name_zh", "")
         zh = entry.get("name_zh", "")
         # 优先保留人工润色过的旧版中文宠物名（如 Drako -> 小黑龙）
-        if name in old_zh_by_name and zh != old_zh_by_name[name]:
-            entry["name_zh"] = old_zh_by_name[name]
+        if old_zh and old_zh != name and old_zh != en and zh != old_zh:
+            entry["name_zh"] = old_zh
             restored += 1
+
+        if isinstance(entry.get("names"), dict):
+            old_names = dict(old_entry.get("names") or {})
+            if old_zh and old_zh != name and old_zh != en:
+                entry["names"]["zh-CN"] = old_zh
+            restored += preserve_locale_map(entry["names"], old_names, en)
     return restored
 
 

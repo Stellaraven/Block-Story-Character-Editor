@@ -86,41 +86,41 @@ import { loadEditableAchievements } from '../../utils/achievements';
 import AchievementProgressSlider from './AchievementProgressSlider.vue';
 
 const store = useSaveEditorStore();
-const { t, isZh } = useI18n();
+const { t, pickFromLocaleMap, collectLocaleSearchTexts } = useI18n();
 const achievements = ref([]);
 const searchQuery = ref('');
 
 const isCreativeMode = computed(() => store.activeMode === 'creative');
 
 function getAchievementTitle(achievement) {
-  return isZh.value
-    ? (achievement.title || achievement.title_en)
-    : (achievement.title_en || achievement.title);
+  return pickFromLocaleMap(achievement.titles, achievement.title, achievement.title_en);
 }
 
 function getAchievementDescription(achievement) {
-  if (isZh.value) {
-    return achievement.description || achievement.description_en || getAchievementTitle(achievement);
-  }
-  return achievement.description_en || achievement.description || getAchievementTitle(achievement);
+  return (
+    pickFromLocaleMap(
+      achievement.descriptions,
+      achievement.description,
+      achievement.description_en
+    ) || getAchievementTitle(achievement)
+  );
 }
 
-// 按中英文标题及成就描述过滤
+// 按五种语言标题及成就描述跨语言检索
 const filteredAchievements = computed(() => {
   const query = searchQuery.value.trim().toLowerCase();
   if (!query) return achievements.value;
 
   return achievements.value.filter(achievement => {
-    const titleZh = (achievement.title || '').toLowerCase();
-    const titleEn = (achievement.title_en || '').toLowerCase();
-    const desc = (achievement.description || '').toLowerCase();
-    const descEn = (achievement.description_en || '').toLowerCase();
-    return (
-      titleZh.includes(query) ||
-      titleEn.includes(query) ||
-      desc.includes(query) ||
-      descEn.includes(query)
-    );
+    const candidates = [
+      ...collectLocaleSearchTexts(achievement.titles, achievement.title, achievement.title_en),
+      ...collectLocaleSearchTexts(
+        achievement.descriptions,
+        achievement.description,
+        achievement.description_en
+      ),
+    ];
+    return candidates.some(text => text.includes(query));
   });
 });
 

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BlockStoryItemDumper")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e81e575cde70e1904404969240733ac59ed2160d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9e6743b1dd276194dd4670451c2e49cd1ae0aec2")]
 [assembly: System.Reflection.AssemblyProductAttribute("BlockStoryItemDumper")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BlockStoryItemDumper")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

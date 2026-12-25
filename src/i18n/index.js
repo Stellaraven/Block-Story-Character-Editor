@@ -153,6 +153,10 @@ export function isZhLocale(localeCode = currentLocale.value) {
   return Boolean(LOCALE_META_MAP.get(localeCode)?.isZh);
 }
 
+export function isEnLocale(localeCode = currentLocale.value) {
+  return String(localeCode || '').toLowerCase().startsWith('en');
+}
+
 /**
  * 根据当前界面语言选择双语游戏数据文本（中英文数据表通用）
  */
@@ -164,6 +168,76 @@ export function pickLocalizedText(zhText, enText, localeCode = currentLocale.val
 }
 
 /**
+ * 从游戏导出的多语言字典中按当前语言取译名（支持 zh-CN / zh-TW / en-US / ja-JP / ru-RU 及未来扩展语言）
+ */
+export function pickFromLocaleMap(localeMap, fallbackZh, fallbackEn, localeCode = currentLocale.value) {
+  if (localeMap && typeof localeMap === 'object') {
+    const exact = localeMap[localeCode];
+    if (typeof exact === 'string' && exact.trim()) {
+      return exact.trim();
+    }
+    // 繁体中文缺失时优先回退简体中文，而非直接回退英文
+    if (localeCode === 'zh-TW' && typeof localeMap['zh-CN'] === 'string' && localeMap['zh-CN'].trim()) {
+      return localeMap['zh-CN'].trim();
+    }
+  }
+  return pickLocalizedText(fallbackZh, fallbackEn, localeCode);
+}
+
+/**
+ * 物品浏览器顶部非英文译名解析：
+ * - 英文界面下返回空字符串（仅在底部白色小字幕位置显示英文 ID）
+ * - 所有非英文界面（简中/繁中/日文/俄文及未来语言）统一返回对应译名，放置在与中文相同的顶部位置
+ */
+export function pickNonEnglishName(localeMap, fallbackZh, fallbackEn, localeCode = currentLocale.value) {
+  if (isEnLocale(localeCode)) {
+    return '';
+  }
+
+  if (localeMap && typeof localeMap === 'object') {
+    const exact = localeMap[localeCode];
+    if (typeof exact === 'string' && exact.trim()) {
+      // 若其他非中文语言尚未重新导出或游戏无该语言翻译且与英文相同，简中仍沿用旧行为，其余语言避免重复显示两行英文
+      if (localeCode === 'zh-CN' || exact.trim() !== String(fallbackEn || '').trim()) {
+        return exact.trim();
+      }
+    }
+    if (localeCode === 'zh-TW') {
+      const zhCn = localeMap['zh-CN'] || fallbackZh;
+      if (typeof zhCn === 'string' && zhCn.trim()) {
+        return zhCn.trim();
+      }
+    }
+  }
+
+  if (localeCode === 'zh-CN' || localeCode === 'zh-TW') {
+    return String(fallbackZh || '').trim();
+  }
+
+  return '';
+}
+
+/**
+ * 收集某实体在多语言字典中的全部非空文本，用于跨语言搜索匹配
+ */
+export function collectLocaleSearchTexts(localeMap, ...extras) {
+  const texts = [];
+  if (localeMap && typeof localeMap === 'object') {
+    for (const val of Object.values(localeMap)) {
+      if (typeof val === 'string' && val.trim()) {
+        texts.push(val.toLowerCase());
+      }
+    }
+  }
+  for (const extra of extras) {
+    if (typeof extra === 'string' && extra.trim()) {
+      texts.push(extra.toLowerCase());
+    }
+  }
+  return texts;
+}
+
+/**
  * Vue 组合式接口
  */
 export function useI18n() {
@@ -172,16 +246,21 @@ export function useI18n() {
   );
   const elementLocale = computed(() => localeMeta.value.elementLocale);
   const isZh = computed(() => localeMeta.value.isZh);
+  const isEn = computed(() => isEnLocale(currentLocale.value));
 
   return {
     locale: currentLocale,
     localeMeta,
     elementLocale,
     isZh,
+    isEn,
     availableLocales: AVAILABLE_LOCALES,
     setLocale,
     t,
     pickLocalizedText,
+    pickFromLocaleMap,
+    pickNonEnglishName,
+    collectLocaleSearchTexts,
   };
 }
 

@@ -40,17 +40,19 @@
             <div v-else class="item-placeholder">?</div>
           </div>
 
-          <!-- 物品名称（随语言自动切换主副显示语言） -->
-          <div class="item-names">
-            <div class="item-name-primary" :title="getPrimaryItemName(element)">
-              {{ getPrimaryItemName(element) }}
+          <!-- 物品名称：非英文译名统一位于顶部（同中文位，黑字加粗），英文 ID 始终保持底部白色小字幕 -->
+          <div class="item-names" :title="getItemHoverTitle(element)">
+            <div
+              v-if="getLocalizedItemName(element)"
+              class="item-name-local"
+            >
+              {{ getLocalizedItemName(element) }}
             </div>
             <div
-              v-if="getSecondaryItemName(element)"
-              class="item-name-secondary"
-              :title="getSecondaryItemName(element)"
+              class="item-name-en"
+              :class="{ 'is-only-line': !getLocalizedItemName(element) }"
             >
-              {{ getSecondaryItemName(element) }}
+              {{ element.name_en }}
             </div>
           </div>
         </div>
@@ -75,17 +77,18 @@ import { ITEMS } from '../../data/gameData';
 import { convertIconPath } from '../../utils/assetPath';
 
 const { startCatalogDrag, endDrag } = useInventoryDrag();
-const { t, isZh } = useI18n();
+const { t, pickNonEnglishName, collectLocaleSearchTexts } = useI18n();
 
-function getPrimaryItemName(item) {
-  return isZh.value ? (item.name_zh || item.name_en) : item.name_en;
+function getLocalizedItemName(item) {
+  return pickNonEnglishName(item.names, item.name_zh, item.name_en);
 }
 
-function getSecondaryItemName(item) {
-  if (isZh.value) {
-    return item.name_en;
+function getItemHoverTitle(item) {
+  const local = getLocalizedItemName(item);
+  if (local && local !== item.name_en) {
+    return `${local}\n${item.name_en}`;
   }
-  return item.name_zh && item.name_zh !== item.name_en ? item.name_zh : '';
+  return item.name_en;
 }
 
 // 搜索关键词
@@ -97,17 +100,16 @@ const failedIconIds = reactive(new Set());
 // 编译期已按 ID 排序的全量物品列表
 const totalItems = ITEMS.length;
 
-// 筛选后的物品列表
+// 筛选后的物品列表（支持跨五种语言全文检索）
 const filteredItems = computed(() => {
-  if (!searchQuery.value.trim()) {
+  const query = searchQuery.value.trim().toLowerCase();
+  if (!query) {
     return ITEMS;
   }
 
-  const query = searchQuery.value.toLowerCase();
   return ITEMS.filter(item => {
-    const matchZh = item.name_zh.toLowerCase().includes(query);
-    const matchEn = item.name_en.toLowerCase().includes(query);
-    return matchZh || matchEn;
+    const candidates = collectLocaleSearchTexts(item.names, item.name_zh, item.name_en);
+    return candidates.some(text => text.includes(query));
   });
 });
 
@@ -177,12 +179,12 @@ function handleDragStart(event, item) {
 
 .items-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  min-height: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  align-content: start;
 }
 
-/* 单个物品单元格 */
+/* 单个物品单元格（固定高度与防溢出，确保任何语言长文本都不会撑破格子或挤压图标框） */
 .item-cell {
   background: url('../../assets/ui/txtbox.png') center/cover;
   border: 2px solid rgba(102, 126, 234, 0.2);
@@ -190,14 +192,16 @@ function handleDragStart(event, item) {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
+  padding: 6px 4px;
   cursor: move;
   transition: all 0.3s;
   box-shadow: 0 3px 8px rgb(0, 0, 0);
-  width: 72px;  /* 固定宽度为 64 像素 */
-  min-width: 72px;
-  max-width: 72px;
-  max-height: 128px;
+  width: 100%;
+  min-width: 0;
+  height: 132px;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .item-cell:hover {
@@ -206,10 +210,11 @@ function handleDragStart(event, item) {
   box-shadow: 0 6px 16px rgba(102, 126, 234, 0.3);
 }
 
-/* 物品图标容器 */
+/* 物品图标容器（flex-shrink: 0 严格锁定尺寸，绝不被文本压缩缩小） */
 .item-icon-wrapper {
-  width: 80px;
-  height: 80px;
+  width: 68px;
+  height: 68px;
+  flex: 0 0 68px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -218,59 +223,84 @@ function handleDragStart(event, item) {
 }
 
 .item-icon {
-  width: 70%;
-  height: 70%;
+  width: 72%;
+  height: 72%;
   object-fit: contain;
 }
 
 .item-placeholder {
-  font-size: 32px;
+  font-size: 28px;
   font-weight: bold;
   color: rgba(150, 150, 150, 0.5);
   user-select: none;
 }
 
-/* 物品名称 */
+/* 物品名称区域（严格限制在单元格剩余高度内） */
 .item-names {
   width: 100%;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
   text-align: center;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 2px;
 }
 
-.item-name-primary {
-  font-size: 12px;
+/* 顶部非英文译名（简中/繁中/日文/俄文等统一位于中文位，最多两行省略） */
+.item-name-local {
+  width: 100%;
+  font-size: 11px;
   font-weight: bold;
   color: #000000;
   line-height: 1.2;
+  max-height: 2.4em;
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
-  overflow-wrap: break-word;
-  word-break: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   cursor: help;
   transition: color 0.2s;
 }
 
-.item-name-primary:hover {
+.item-name-local:hover {
   color: #3cff00;
 }
 
-.item-name-secondary {
-  font-size: 12px;
+/* 底部英文 ID（保持添加 i18n 前的白色小字幕样式） */
+.item-name-en {
+  width: 100%;
+  font-size: 10px;
   color: #ffffff;
-  line-height: 1.1;
+  line-height: 1.15;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  flex-shrink: 0;
   cursor: help;
   transition: color 0.2s;
 }
 
-.item-name-secondary:hover {
+/* 英文界面无顶部非英文行时，白色小字幕允许最多两行展示完整英文 ID */
+.item-name-en.is-only-line {
+  font-size: 11px;
+  line-height: 1.2;
+  max-height: 2.4em;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.item-name-en:hover {
   color: #51ff00;
 }
 

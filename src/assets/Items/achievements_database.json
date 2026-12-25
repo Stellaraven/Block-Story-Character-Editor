@@ -1,5 +1,12 @@
 {
   "meta": {
+    "locales": [
+      "zh-CN",
+      "zh-TW",
+      "en-US",
+      "ja-JP",
+      "ru-RU"
+    ],
     "total_count": 106,
     "categories": {
       "0": {
@@ -27,6 +34,13 @@
       "id": "Player_001",
       "title": "Apprentice Blockster",
       "title_cn": "学徒方块",
+      "titles": {
+        "zh-CN": "学徒方块",
+        "zh-TW": "學徒方塊",
+        "en-US": "Apprentice Blockster",
+        "ja-JP": "駆け出しのブロックスター",
+        "ru-RU": "Ученик блокстера"
+      },
       "category": "Player",
       "category_id": 0,
       "hidden": false,
@@ -38,17 +52,31 @@
         "parameters": {
           "level": "25"
         },
-        "description_en": "Reach Level 25"
+        "description_en": "Reach Level 25",
+        "descriptions": {
+          "zh-CN": "达到等级 25",
+          "zh-TW": "達到等級 25",
+          "en-US": "Reach Level 25",
+          "ja-JP": "レベル 25 に到達",
+          "ru-RU": "Достичь уровня 25"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Diamond x5",
+          "description": "钻石 x5",
           "parameters": {
             "item": "Diamond",
             "count": "5"
           },
-          "description_en": "Diamond x5"
+          "description_en": "Diamond x5",
+          "descriptions": {
+            "zh-CN": "钻石 x5",
+            "zh-TW": "鉆石 x5",
+            "en-US": "Diamond x5",
+            "ja-JP": "ダイヤモンド x5",
+            "ru-RU": "Диаманты x5"
+          }
         }
       ]
     },
@@ -56,6 +84,13 @@
       "id": "Player_002",
       "title": "Journeyman Blockster",
       "title_cn": "熟练方块",
+      "titles": {
+        "zh-CN": "熟练方块",
+        "zh-TW": "熟練方塊",
+        "en-US": "Journeyman Blockster",
+        "ja-JP": "熟練のブロックスター",
+        "ru-RU": "Подмастерье блокстера"
+      },
       "category": "Player",
       "category_id": 0,
       "hidden": false,
@@ -67,17 +102,31 @@
         "parameters": {
           "level": "50"
         },
-        "description_en": "Reach Level 50"
+        "description_en": "Reach Level 50",
+        "descriptions": {
+          "zh-CN": "达到等级 50",
+          "zh-TW": "達到等級 50",
+          "en-US": "Reach Level 50",
+          "ja-JP": "レベル 50 に到達",
+          "ru-RU": "Достичь уровня 50"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Diamond x10",
+          "description": "钻石 x10",
           "parameters": {
             "item": "Diamond",
             "count": "10"
           },
-          "description_en": "Diamond x10"
+          "description_en": "Diamond x10",
+          "descriptions": {
+            "zh-CN": "钻石 x10",
+            "zh-TW": "鉆石 x10",
+            "en-US": "Diamond x10",
+            "ja-JP": "ダイヤモンド x10",
+            "ru-RU": "Диаманты x10"
+          }
         }
       ]
     },
@@ -85,6 +134,13 @@
       "id": "Player_003",
       "title": "Heroic Blockster",
       "title_cn": "英雄方块",
+      "titles": {
+        "zh-CN": "英雄方块",
+        "zh-TW": "英雄方塊",
+        "en-US": "Heroic Blockster",
+        "ja-JP": "勇ましいブロックスター",
+        "ru-RU": "Героический блокстер"
+      },
       "category": "Player",
       "category_id": 0,
       "hidden": false,
@@ -96,17 +152,31 @@
         "parameters": {
           "level": "100"
         },
-        "description_en": "Reach Level 100"
+        "description_en": "Reach Level 100",
+        "descriptions": {
+          "zh-CN": "达到等级 100",
+          "zh-TW": "達到等級 100",
+          "en-US": "Reach Level 100",
+          "ja-JP": "レベル 100 に到達",
+          "ru-RU": "Достичь уровня 100"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Diamond x25",
+          "description": "钻石 x25",
           "parameters": {
             "item": "Diamond",
             "count": "25"
           },
-          "description_en": "Diamond x25"
+          "description_en": "Diamond x25",
+          "descriptions": {
+            "zh-CN": "钻石 x25",
+            "zh-TW": "鉆石 x25",
+            "en-US": "Diamond x25",
+            "ja-JP": "ダイヤモンド x25",
+            "ru-RU": "Диаманты x25"
+          }
         }
       ]
     },
@@ -114,6 +184,13 @@
       "id": "Player_004",
       "title": "Legendary Blockster",
       "title_cn": "传奇方块",
+      "titles": {
+        "zh-CN": "传奇方块",
+        "zh-TW": "傳奇方塊",
+        "en-US": "Legendary Blockster",
+        "ja-JP": "伝説のブロックスター",
+        "ru-RU": "Легендарный блокстер"
+      },
       "category": "Player",
       "category_id": 0,
       "hidden": false,
@@ -125,17 +202,31 @@
         "parameters": {
           "level": "200"
         },
-        "description_en": "Reach Level 200"
+        "description_en": "Reach Level 200",
+        "descriptions": {
+          "zh-CN": "达到等级 200",
+          "zh-TW": "達到等級 200",
+          "en-US": "Reach Level 200",
+          "ja-JP": "レベル 200 に到達",
+          "ru-RU": "Достичь уровня 200"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Diamond x50",
+          "description": "钻石 x50",
           "parameters": {
             "item": "Diamond",
             "count": "50"
           },
-          "description_en": "Diamond x50"
+          "description_en": "Diamond x50",
+          "descriptions": {
+            "zh-CN": "钻石 x50",
+            "zh-TW": "鉆石 x50",
+            "en-US": "Diamond x50",
+            "ja-JP": "ダイヤモンド x50",
+            "ru-RU": "Диаманты x50"
+          }
         }
       ]
     },
@@ -143,6 +234,13 @@
       "id": "Player_005",
       "title": "Heroic Pathfinder",
       "title_cn": "英雄开拓者",
+      "titles": {
+        "zh-CN": "英雄开拓者",
+        "zh-TW": "英雄開拓者",
+        "en-US": "Heroic Pathfinder",
+        "ja-JP": "はんぱない採掘者",
+        "ru-RU": "Героический следопыт"
+      },
       "category": "Player",
       "category_id": 0,
       "hidden": false,
@@ -155,17 +253,31 @@
           "type": "Walk",
           "distance": "100000"
         },
-        "description_en": "Walk 100000 meters"
+        "description_en": "Walk 100000 meters",
+        "descriptions": {
+          "zh-CN": "步行 100000 米 (100.0公里)",
+          "zh-TW": "步行 100000 公尺 (100.0公里)",
+          "en-US": "Walk 100000 meters",
+          "ja-JP": "徒歩で 100000 m 移動",
+          "ru-RU": "Пройти пешком 100000 м"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Diamond x25",
+          "description": "钻石 x25",
           "parameters": {
             "item": "Diamond",
             "count": "25"
           },
-          "description_en": "Diamond x25"
+          "description_en": "Diamond x25",
+          "descriptions": {
+            "zh-CN": "钻石 x25",
+            "zh-TW": "鉆石 x25",
+            "en-US": "Diamond x25",
+            "ja-JP": "ダイヤモンド x25",
+            "ru-RU": "Диаманты x25"
+          }
         }
       ]
     },
@@ -173,6 +285,13 @@
       "id": "Player_006",
       "title": "Legendary Discoverer",
       "title_cn": "传奇探索者",
+      "titles": {
+        "zh-CN": "传奇探索者",
+        "zh-TW": "傳奇探索者",
+        "en-US": "Legendary Discoverer",
+        "ja-JP": "神にひとしい採掘者",
+        "ru-RU": "Легендарный первооткрыватель"
+      },
       "category": "Player",
       "category_id": 0,
       "hidden": false,
@@ -185,17 +304,31 @@
           "type": "Mount",
           "distance": "10000"
         },
-        "description_en": "Mount 10000 meters"
+        "description_en": "Mount 10000 meters",
+        "descriptions": {
+          "zh-CN": "骑乘移动 10000 米 (10.0公里)",
+          "zh-TW": "騎乘移動 10000 公尺 (10.0公里)",
+          "en-US": "Mount 10000 meters",
+          "ja-JP": "騎乗で 10000 m 移動",
+          "ru-RU": "Проехать верхом 10000 м"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Snowman",
+          "description": "解锁配方: 雪人",
           "parameters": {
             "recipe": "Snowman",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Snowman"
+          "description_en": "Unlock recipe: Snowman",
+          "descriptions": {
+            "zh-CN": "解锁配方: 雪人",
+            "zh-TW": "解鎖配方: 雪人",
+            "en-US": "Unlock recipe: Snowman",
+            "ja-JP": "レシピ解放: 雪だるま",
+            "ru-RU": "Открыть рецепт: Снеговик"
+          }
         }
       ]
     },
@@ -203,6 +336,13 @@
       "id": "Player_007",
       "title": "Stunt Tester",
       "title_cn": "特技测试员",
+      "titles": {
+        "zh-CN": "特技测试员",
+        "zh-TW": "特技測試員",
+        "en-US": "Stunt Tester",
+        "ja-JP": "スタント・テスター",
+        "ru-RU": "Каскадёр-испытатель"
+      },
       "category": "Player",
       "category_id": 0,
       "hidden": false,
@@ -215,17 +355,31 @@
           "type": "Vehicle",
           "distance": "10000"
         },
-        "description_en": "Vehicle 10000 meters"
+        "description_en": "Vehicle 10000 meters",
+        "descriptions": {
+          "zh-CN": "驾驶载具移动 10000 米 (10.0公里)",
+          "zh-TW": "駕駛載具移動 10000 公尺 (10.0公里)",
+          "en-US": "Vehicle 10000 meters",
+          "ja-JP": "乗り物で 10000 m 移動",
+          "ru-RU": "Проехать на транспорте 10000 м"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Locomotive",
+          "description": "解锁配方: 火车头",
           "parameters": {
             "recipe": "Locomotive",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Locomotive"
+          "description_en": "Unlock recipe: Locomotive",
+          "descriptions": {
+            "zh-CN": "解锁配方: 火车头",
+            "zh-TW": "解鎖配方: 火車頭",
+            "en-US": "Unlock recipe: Locomotive",
+            "ja-JP": "レシピ解放: 機関車",
+            "ru-RU": "Открыть рецепт: Тепловоз"
+          }
         }
       ]
     },
@@ -233,6 +387,13 @@
       "id": "Player_008",
       "title": "Heroic Explorer",
       "title_cn": "英勇探索者",
+      "titles": {
+        "zh-CN": "英勇探索者",
+        "zh-TW": "英勇探索者",
+        "en-US": "Heroic Explorer",
+        "ja-JP": "勇ましいブロックスター",
+        "ru-RU": "Героический исследователь"
+      },
       "category": "Player",
       "category_id": 0,
       "hidden": true,
@@ -245,17 +406,31 @@
           "type": "Vehicle",
           "distance": "75000"
         },
-        "description_en": "Vehicle 75000 meters"
+        "description_en": "Vehicle 75000 meters",
+        "descriptions": {
+          "zh-CN": "驾驶载具移动 75000 米 (75.0公里)",
+          "zh-TW": "駕駛載具移動 75000 公尺 (75.0公里)",
+          "en-US": "Vehicle 75000 meters",
+          "ja-JP": "乗り物で 75000 m 移動",
+          "ru-RU": "Проехать на транспорте 75000 м"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Airplane",
+          "description": "解锁配方: 飞机",
           "parameters": {
             "recipe": "Airplane",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Airplane"
+          "description_en": "Unlock recipe: Airplane",
+          "descriptions": {
+            "zh-CN": "解锁配方: 飞机",
+            "zh-TW": "解鎖配方: 飛機",
+            "en-US": "Unlock recipe: Airplane",
+            "ja-JP": "レシピ解放: 飛行機",
+            "ru-RU": "Открыть рецепт: Самолёт"
+          }
         }
       ]
     },
@@ -263,6 +438,13 @@
       "id": "Player_009",
       "title": "Community Service",
       "title_cn": "社区服务",
+      "titles": {
+        "zh-CN": "社区服务",
+        "zh-TW": "社區服務",
+        "en-US": "Community Service",
+        "ja-JP": "コミュニティサービス",
+        "ru-RU": "Общественно-полезная деятельность"
+      },
       "category": "Player",
       "category_id": 0,
       "hidden": false,
@@ -274,17 +456,31 @@
         "parameters": {
           "count": "200"
         },
-        "description_en": "Complete 200 daily quests"
+        "description_en": "Complete 200 daily quests",
+        "descriptions": {
+          "zh-CN": "完成 200 个每日任务",
+          "zh-TW": "完成 200 個每日任務",
+          "en-US": "Complete 200 daily quests",
+          "ja-JP": "デイリークエストを 200 回クリア",
+          "ru-RU": "Выполнить ежедневных заданий: 200"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Rockets",
+          "description": "解锁配方: 火箭",
           "parameters": {
             "recipe": "Rockets",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Rockets"
+          "description_en": "Unlock recipe: Rockets",
+          "descriptions": {
+            "zh-CN": "解锁配方: 火箭",
+            "zh-TW": "解鎖配方: 火箭",
+            "en-US": "Unlock recipe: Rockets",
+            "ja-JP": "レシピ解放: ロケット",
+            "ru-RU": "Открыть рецепт: Ракеты"
+          }
         }
       ]
     },
@@ -292,6 +488,13 @@
       "id": "Player_010",
       "title": "Grand Giveaway",
       "title_cn": "大赠品",
+      "titles": {
+        "zh-CN": "大赠品",
+        "zh-TW": "大贈品",
+        "en-US": "Grand Giveaway",
+        "ja-JP": "壮大な景品",
+        "ru-RU": "Большой приз"
+      },
       "category": "Player",
       "category_id": 0,
       "hidden": false,
@@ -303,17 +506,31 @@
         "parameters": {
           "count": "20"
         },
-        "description_en": "Receive 20 consecutive daily gifts"
+        "description_en": "Receive 20 consecutive daily gifts",
+        "descriptions": {
+          "zh-CN": "连续领取 20 天每日礼物",
+          "zh-TW": "連續領取 20 天每日禮物",
+          "en-US": "Receive 20 consecutive daily gifts",
+          "ja-JP": "デイリーギフトを 20 日連続で受け取る",
+          "ru-RU": "Получить ежедневных подарков подряд: 20"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Baby Ashkore Soul",
+          "description": "解锁配方: 阿什科尔宝宝之魂",
           "parameters": {
             "recipe": "Baby Ashkore Soul",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Baby Ashkore Soul"
+          "description_en": "Unlock recipe: Baby Ashkore Soul",
+          "descriptions": {
+            "zh-CN": "解锁配方: 阿什科尔宝宝之魂",
+            "zh-TW": "解鎖配方: 阿什科爾寶寶之魂",
+            "en-US": "Unlock recipe: Baby Ashkore Soul",
+            "ja-JP": "レシピ解放: ベイビーアッシュコアソウル",
+            "ru-RU": "Открыть рецепт: Душа Ашкора"
+          }
         }
       ]
     },
@@ -321,6 +538,13 @@
       "id": "Player_011",
       "title": "Loyal Breaker",
       "title_cn": "Loyal Breaker",
+      "titles": {
+        "zh-CN": "Loyal Breaker",
+        "zh-TW": "Loyal Breaker",
+        "en-US": "Loyal Breaker",
+        "ja-JP": "Loyal Breaker",
+        "ru-RU": "Loyal Breaker"
+      },
       "category": "Player",
       "category_id": 0,
       "hidden": false,
@@ -332,17 +556,31 @@
         "parameters": {
           "count": "30"
         },
-        "description_en": "Receive 30 consecutive daily gifts"
+        "description_en": "Receive 30 consecutive daily gifts",
+        "descriptions": {
+          "zh-CN": "连续领取 30 天每日礼物",
+          "zh-TW": "連續領取 30 天每日禮物",
+          "en-US": "Receive 30 consecutive daily gifts",
+          "ja-JP": "デイリーギフトを 30 日連続で受け取る",
+          "ru-RU": "Получить ежедневных подарков подряд: 30"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: World Breaker",
+          "description": "解锁配方: 世界破坏者",
           "parameters": {
             "recipe": "World Breaker",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: World Breaker"
+          "description_en": "Unlock recipe: World Breaker",
+          "descriptions": {
+            "zh-CN": "解锁配方: 世界破坏者",
+            "zh-TW": "解鎖配方: 世界崩解者",
+            "en-US": "Unlock recipe: World Breaker",
+            "ja-JP": "レシピ解放: World Breaker",
+            "ru-RU": "Открыть рецепт: Разрушитель миров"
+          }
         }
       ]
     },
@@ -350,6 +588,13 @@
       "id": "Creative_001",
       "title": "Apprentice Miner",
       "title_cn": "学徒矿工",
+      "titles": {
+        "zh-CN": "学徒矿工",
+        "zh-TW": "學徒礦工",
+        "en-US": "Apprentice Miner",
+        "ja-JP": "見習い採掘者",
+        "ru-RU": "Ученик рудокопа"
+      },
       "category": "Creative",
       "category_id": 1,
       "hidden": false,
@@ -361,17 +606,31 @@
         "parameters": {
           "count": "100"
         },
-        "description_en": "Break 100 blocks"
+        "description_en": "Break 100 blocks",
+        "descriptions": {
+          "zh-CN": "破坏 100 个方块",
+          "zh-TW": "破壞 100 個方塊",
+          "en-US": "Break 100 blocks",
+          "ja-JP": "ブロックを 100 個破壊",
+          "ru-RU": "Сломать блоков: 100"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Diamond x5",
+          "description": "钻石 x5",
           "parameters": {
             "item": "Diamond",
             "count": "5"
           },
-          "description_en": "Diamond x5"
+          "description_en": "Diamond x5",
+          "descriptions": {
+            "zh-CN": "钻石 x5",
+            "zh-TW": "鉆石 x5",
+            "en-US": "Diamond x5",
+            "ja-JP": "ダイヤモンド x5",
+            "ru-RU": "Диаманты x5"
+          }
         }
       ]
     },
@@ -379,6 +638,13 @@
       "id": "Creative_002",
       "title": "Journeyman Miner",
       "title_cn": "熟练矿工",
+      "titles": {
+        "zh-CN": "熟练矿工",
+        "zh-TW": "熟練礦工",
+        "en-US": "Journeyman Miner",
+        "ja-JP": "熟練の採掘者",
+        "ru-RU": "Наёмный шахтёр"
+      },
       "category": "Creative",
       "category_id": 1,
       "hidden": false,
@@ -390,17 +656,31 @@
         "parameters": {
           "count": "1000"
         },
-        "description_en": "Break 1000 blocks"
+        "description_en": "Break 1000 blocks",
+        "descriptions": {
+          "zh-CN": "破坏 1000 个方块",
+          "zh-TW": "破壞 1000 個方塊",
+          "en-US": "Break 1000 blocks",
+          "ja-JP": "ブロックを 1000 個破壊",
+          "ru-RU": "Сломать блоков: 1000"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Diamond x10",
+          "description": "钻石 x10",
           "parameters": {
             "item": "Diamond",
             "count": "10"
           },
-          "description_en": "Diamond x10"
+          "description_en": "Diamond x10",
+          "descriptions": {
+            "zh-CN": "钻石 x10",
+            "zh-TW": "鉆石 x10",
+            "en-US": "Diamond x10",
+            "ja-JP": "ダイヤモンド x10",
+            "ru-RU": "Диаманты x10"
+          }
         }
       ]
     },
@@ -408,6 +688,13 @@
       "id": "Creative_003",
       "title": "Heroic Miner",
       "title_cn": "英雄矿工",
+      "titles": {
+        "zh-CN": "英雄矿工",
+        "zh-TW": "英雄礦工",
+        "en-US": "Heroic Miner",
+        "ja-JP": "はんぱない採掘者",
+        "ru-RU": "Героический рудокоп"
+      },
       "category": "Creative",
       "category_id": 1,
       "hidden": false,
@@ -419,17 +706,31 @@
         "parameters": {
           "count": "10000"
         },
-        "description_en": "Break 10000 blocks"
+        "description_en": "Break 10000 blocks",
+        "descriptions": {
+          "zh-CN": "破坏 10000 个方块",
+          "zh-TW": "破壞 10000 個方塊",
+          "en-US": "Break 10000 blocks",
+          "ja-JP": "ブロックを 10000 個破壊",
+          "ru-RU": "Сломать блоков: 10000"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Diamond x25",
+          "description": "钻石 x25",
           "parameters": {
             "item": "Diamond",
             "count": "25"
           },
-          "description_en": "Diamond x25"
+          "description_en": "Diamond x25",
+          "descriptions": {
+            "zh-CN": "钻石 x25",
+            "zh-TW": "鉆石 x25",
+            "en-US": "Diamond x25",
+            "ja-JP": "ダイヤモンド x25",
+            "ru-RU": "Диаманты x25"
+          }
         }
       ]
     },
@@ -437,6 +738,13 @@
       "id": "Creative_004",
       "title": "Legendary Miner",
       "title_cn": "传奇矿工",
+      "titles": {
+        "zh-CN": "传奇矿工",
+        "zh-TW": "傳奇礦工",
+        "en-US": "Legendary Miner",
+        "ja-JP": "神にひとしい採掘者",
+        "ru-RU": "Легендарный рудокоп"
+      },
       "category": "Creative",
       "category_id": 1,
       "hidden": false,
@@ -448,17 +756,31 @@
         "parameters": {
           "count": "100000"
         },
-        "description_en": "Break 100000 blocks"
+        "description_en": "Break 100000 blocks",
+        "descriptions": {
+          "zh-CN": "破坏 100000 个方块",
+          "zh-TW": "破壞 100000 個方塊",
+          "en-US": "Break 100000 blocks",
+          "ja-JP": "ブロックを 100000 個破壊",
+          "ru-RU": "Сломать блоков: 100000"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Miner Helmet",
+          "description": "解锁配方: 矿工头盔",
           "parameters": {
             "recipe": "Miner Helmet",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Miner Helmet"
+          "description_en": "Unlock recipe: Miner Helmet",
+          "descriptions": {
+            "zh-CN": "解锁配方: 矿工头盔",
+            "zh-TW": "解鎖配方: 礦工頭盔",
+            "en-US": "Unlock recipe: Miner Helmet",
+            "ja-JP": "レシピ解放: 鉱夫帽",
+            "ru-RU": "Открыть рецепт: Каска шахтёра"
+          }
         }
       ]
     },
@@ -466,6 +788,13 @@
       "id": "Creative_005",
       "title": "Stone Miner",
       "title_cn": "石头矿工",
+      "titles": {
+        "zh-CN": "石头矿工",
+        "zh-TW": "石頭礦工",
+        "en-US": "Stone Miner",
+        "ja-JP": "石つるはしの使い手",
+        "ru-RU": "Каменщик"
+      },
       "category": "Creative",
       "category_id": 1,
       "hidden": false,
@@ -473,29 +802,50 @@
       "npc": null,
       "requirement": {
         "type": "breakblock",
-        "description": "使用 Dig 破坏 250 个方块",
+        "description": "使用 石镐 破坏 250 个方块",
         "parameters": {
           "count": "250",
           "tool": "Dig"
         },
-        "description_en": "Break 250 blocks with Dig"
+        "description_en": "Break 250 blocks with Stone Pick Axe",
+        "descriptions": {
+          "zh-CN": "使用 石镐 破坏 250 个方块",
+          "zh-TW": "使用 石鎬 破壞 250 個方塊",
+          "en-US": "Break 250 blocks with Stone Pick Axe",
+          "ja-JP": "石のつるはし でブロックを 250 個破壊",
+          "ru-RU": "Сломать блоков (Каменная кирка): 250"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Gold Ore x25",
+          "description": "金矿石 x25",
           "parameters": {
             "item": "Gold Ore",
             "count": "25"
           },
-          "description_en": "Gold Ore x25"
+          "description_en": "Gold Ore x25",
+          "descriptions": {
+            "zh-CN": "金矿石 x25",
+            "zh-TW": "金礦 x25",
+            "en-US": "Gold Ore x25",
+            "ja-JP": "金鉱石 x25",
+            "ru-RU": "Золотая руда x25"
+          }
         }
       ]
     },
     {
       "id": "Creative_006",
       "title": "Stone Chopper",
-      "title_cn": "石头刀",
+      "title_cn": "碎石者",
+      "titles": {
+        "zh-CN": "碎石者",
+        "zh-TW": "石頭刀",
+        "en-US": "Stone Chopper",
+        "ja-JP": "斧の使い手",
+        "ru-RU": "Каменный нож"
+      },
       "category": "Creative",
       "category_id": 1,
       "hidden": false,
@@ -503,22 +853,36 @@
       "npc": null,
       "requirement": {
         "type": "breakblock",
-        "description": "使用 Axe 破坏 250 个方块",
+        "description": "使用 石斧 破坏 250 个方块",
         "parameters": {
           "count": "250",
           "tool": "Axe"
         },
-        "description_en": "Break 250 blocks with Axe"
+        "description_en": "Break 250 blocks with Axe",
+        "descriptions": {
+          "zh-CN": "使用 石斧 破坏 250 个方块",
+          "zh-TW": "使用 石斧 破壞 250 個方塊",
+          "en-US": "Break 250 blocks with Axe",
+          "ja-JP": "斧 でブロックを 250 個破壊",
+          "ru-RU": "Сломать блоков (Топор): 250"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Apple x25",
+          "description": "苹果 x25",
           "parameters": {
             "item": "Apple",
             "count": "25"
           },
-          "description_en": "Apple x25"
+          "description_en": "Apple x25",
+          "descriptions": {
+            "zh-CN": "苹果 x25",
+            "zh-TW": "蘋果 x25",
+            "en-US": "Apple x25",
+            "ja-JP": "リンゴ x25",
+            "ru-RU": "Яблоко x25"
+          }
         }
       ]
     },
@@ -526,6 +890,13 @@
       "id": "Creative_007",
       "title": "Stone Breaker",
       "title_cn": "破石者",
+      "titles": {
+        "zh-CN": "破石者",
+        "zh-TW": "破石者",
+        "en-US": "Stone Breaker",
+        "ja-JP": "ハンマーの使い手",
+        "ru-RU": "Камнедробилка"
+      },
       "category": "Creative",
       "category_id": 1,
       "hidden": false,
@@ -533,22 +904,36 @@
       "npc": null,
       "requirement": {
         "type": "breakblock",
-        "description": "使用 Hammer 破坏 250 个方块",
+        "description": "使用 石锤 破坏 250 个方块",
         "parameters": {
           "count": "250",
           "tool": "Hammer"
         },
-        "description_en": "Break 250 blocks with Hammer"
+        "description_en": "Break 250 blocks with Hammer",
+        "descriptions": {
+          "zh-CN": "使用 石锤 破坏 250 个方块",
+          "zh-TW": "使用 石錘 破壞 250 個方塊",
+          "en-US": "Break 250 blocks with Hammer",
+          "ja-JP": "ハンマー でブロックを 250 個破壊",
+          "ru-RU": "Сломать блоков (Молот): 250"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Iron Ore x25",
+          "description": "铁矿石 x25",
           "parameters": {
             "item": "Iron Ore",
             "count": "25"
           },
-          "description_en": "Iron Ore x25"
+          "description_en": "Iron Ore x25",
+          "descriptions": {
+            "zh-CN": "铁矿石 x25",
+            "zh-TW": "鐵礦 x25",
+            "en-US": "Iron Ore x25",
+            "ja-JP": "鉄鉱石 x25",
+            "ru-RU": "Железная руда x25"
+          }
         }
       ]
     },
@@ -556,6 +941,13 @@
       "id": "Creative_008",
       "title": "Stone Digger",
       "title_cn": "掘石者",
+      "titles": {
+        "zh-CN": "掘石者",
+        "zh-TW": "掘石者",
+        "en-US": "Stone Digger",
+        "ja-JP": "シャベルの使い手",
+        "ru-RU": "Каменная лопата"
+      },
       "category": "Creative",
       "category_id": 1,
       "hidden": false,
@@ -563,22 +955,36 @@
       "npc": null,
       "requirement": {
         "type": "breakblock",
-        "description": "使用 Shovel 破坏 250 个方块",
+        "description": "使用 石铲 破坏 250 个方块",
         "parameters": {
           "count": "250",
           "tool": "Shovel"
         },
-        "description_en": "Break 250 blocks with Shovel"
+        "description_en": "Break 250 blocks with Shovel",
+        "descriptions": {
+          "zh-CN": "使用 石铲 破坏 250 个方块",
+          "zh-TW": "使用 石鏟 破壞 250 個方塊",
+          "en-US": "Break 250 blocks with Shovel",
+          "ja-JP": "シャベル でブロックを 250 個破壊",
+          "ru-RU": "Сломать блоков (Лопата): 250"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Coal Ore x25",
+          "description": "煤炭矿石 x25",
           "parameters": {
             "item": "Coal Ore",
             "count": "25"
           },
-          "description_en": "Coal Ore x25"
+          "description_en": "Coal Ore x25",
+          "descriptions": {
+            "zh-CN": "煤炭矿石 x25",
+            "zh-TW": "煤炭礦石 x25",
+            "en-US": "Coal Ore x25",
+            "ja-JP": "石炭鉱石 x25",
+            "ru-RU": "Угольная руда x25"
+          }
         }
       ]
     },
@@ -586,6 +992,13 @@
       "id": "Creative_009",
       "title": "Iron Miner",
       "title_cn": "钢铁矿工",
+      "titles": {
+        "zh-CN": "钢铁矿工",
+        "zh-TW": "鋼鐵礦工",
+        "en-US": "Iron Miner",
+        "ja-JP": "鉄つるはしの使い手",
+        "ru-RU": "Рудокоп"
+      },
       "category": "Creative",
       "category_id": 1,
       "hidden": false,
@@ -593,22 +1006,36 @@
       "npc": null,
       "requirement": {
         "type": "breakblock",
-        "description": "使用 Iron Dig 破坏 250 个方块",
+        "description": "使用 铁镐 破坏 250 个方块",
         "parameters": {
           "count": "250",
           "tool": "Iron Dig"
         },
-        "description_en": "Break 250 blocks with Iron Dig"
+        "description_en": "Break 250 blocks with Iron Pick Axe",
+        "descriptions": {
+          "zh-CN": "使用 铁镐 破坏 250 个方块",
+          "zh-TW": "使用 鐵鎬 破壞 250 個方塊",
+          "en-US": "Break 250 blocks with Iron Pick Axe",
+          "ja-JP": "鉄のつるはし でブロックを 250 個破壊",
+          "ru-RU": "Сломать блоков (Железная кирка): 250"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Goblin PickAxe",
+          "description": "解锁配方: 哥布林地精镐",
           "parameters": {
             "recipe": "Goblin PickAxe",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Goblin PickAxe"
+          "description_en": "Unlock recipe: Goblin PickAxe",
+          "descriptions": {
+            "zh-CN": "解锁配方: 哥布林地精镐",
+            "zh-TW": "解鎖配方: 哥布林地精鎬",
+            "en-US": "Unlock recipe: Goblin PickAxe",
+            "ja-JP": "レシピ解放: ゴブリンのつるはし",
+            "ru-RU": "Открыть рецепт: Кирка Гоблина"
+          }
         }
       ]
     },
@@ -616,6 +1043,13 @@
       "id": "Creative_010",
       "title": "Goblin Miner",
       "title_cn": "哥布林矿工",
+      "titles": {
+        "zh-CN": "哥布林矿工",
+        "zh-TW": "哥布林礦工",
+        "en-US": "Goblin Miner",
+        "ja-JP": "ゴブリンつるはしの使い手",
+        "ru-RU": "Гоблин-рудокоп"
+      },
       "category": "Creative",
       "category_id": 1,
       "hidden": false,
@@ -623,22 +1057,36 @@
       "npc": null,
       "requirement": {
         "type": "breakblock",
-        "description": "使用 Goblin PickAxe 破坏 500 个方块",
+        "description": "使用 哥布林地精镐 破坏 500 个方块",
         "parameters": {
           "count": "500",
           "tool": "Goblin PickAxe"
         },
-        "description_en": "Break 500 blocks with Goblin PickAxe"
+        "description_en": "Break 500 blocks with Goblin PickAxe",
+        "descriptions": {
+          "zh-CN": "使用 哥布林地精镐 破坏 500 个方块",
+          "zh-TW": "使用 哥布林地精鎬 破壞 500 個方塊",
+          "en-US": "Break 500 blocks with Goblin PickAxe",
+          "ja-JP": "ゴブリンのつるはし でブロックを 500 個破壊",
+          "ru-RU": "Сломать блоков (Кирка Гоблина): 500"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Crystal Sword",
+          "description": "解锁配方: 水晶剑",
           "parameters": {
             "recipe": "Crystal Sword",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Crystal Sword"
+          "description_en": "Unlock recipe: Crystal Sword",
+          "descriptions": {
+            "zh-CN": "解锁配方: 水晶剑",
+            "zh-TW": "解鎖配方: 水晶劍",
+            "en-US": "Unlock recipe: Crystal Sword",
+            "ja-JP": "レシピ解放: クリスタルソード",
+            "ru-RU": "Открыть рецепт: Кристаллический меч"
+          }
         }
       ]
     },
@@ -646,6 +1094,13 @@
       "id": "Creative_011",
       "title": "Multi Miner",
       "title_cn": "多重矿工",
+      "titles": {
+        "zh-CN": "多重矿工",
+        "zh-TW": "多重礦工",
+        "en-US": "Multi Miner",
+        "ja-JP": "Multi Miner",
+        "ru-RU": "Мульти шахтер"
+      },
       "category": "Creative",
       "category_id": 1,
       "hidden": false,
@@ -653,22 +1108,36 @@
       "npc": null,
       "requirement": {
         "type": "breakblock",
-        "description": "使用 Multitool 破坏 2500 个方块",
+        "description": "使用 多功能工具 破坏 2500 个方块",
         "parameters": {
           "count": "2500",
           "tool": "Multitool"
         },
-        "description_en": "Break 2500 blocks with Multitool"
+        "description_en": "Break 2500 blocks with Multitool",
+        "descriptions": {
+          "zh-CN": "使用 多功能工具 破坏 2500 个方块",
+          "zh-TW": "使用 多功能工具 破壞 2500 個方塊",
+          "en-US": "Break 2500 blocks with Multitool",
+          "ja-JP": "マルチツール でブロックを 2500 個破壊",
+          "ru-RU": "Сломать блоков (Мульти инструмент): 2500"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Diamond x25",
+          "description": "钻石 x25",
           "parameters": {
             "item": "Diamond",
             "count": "25"
           },
-          "description_en": "Diamond x25"
+          "description_en": "Diamond x25",
+          "descriptions": {
+            "zh-CN": "钻石 x25",
+            "zh-TW": "鉆石 x25",
+            "en-US": "Diamond x25",
+            "ja-JP": "ダイヤモンド x25",
+            "ru-RU": "Диаманты x25"
+          }
         }
       ]
     },
@@ -676,6 +1145,13 @@
       "id": "Combat_001",
       "title": "Professional Hunter",
       "title_cn": "专业猎人",
+      "titles": {
+        "zh-CN": "专业猎人",
+        "zh-TW": "專業獵人",
+        "en-US": "Professional Hunter",
+        "ja-JP": "プロハンター",
+        "ru-RU": "Опытный охотник"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -683,23 +1159,37 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "使用 Bow 击杀 100 个 任意敌人",
+        "description": "使用 弓 击杀 100 个 任意敌人",
         "parameters": {
           "enemy": "Any",
           "count": "100",
           "item": "Bow"
         },
-        "description_en": "Kill 100 Any with Bow"
+        "description_en": "Kill 100 Any with Bow",
+        "descriptions": {
+          "zh-CN": "使用 弓 击杀 100 个 任意敌人",
+          "zh-TW": "使用 弓 擊殺 100 個 任意敵人",
+          "en-US": "Kill 100 Any with Bow",
+          "ja-JP": "弓 で 任意の敵 を 100 体倒す",
+          "ru-RU": "Убить любых врагов с помощью Лук: 100"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Fire Arrow",
+          "description": "解锁配方: 火焰箭",
           "parameters": {
             "recipe": "Fire Arrow",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Fire Arrow"
+          "description_en": "Unlock recipe: Fire Arrow",
+          "descriptions": {
+            "zh-CN": "解锁配方: 火焰箭",
+            "zh-TW": "解鎖配方: 火焰箭",
+            "en-US": "Unlock recipe: Fire Arrow",
+            "ja-JP": "レシピ解放: 火の矢",
+            "ru-RU": "Открыть рецепт: Огненная стрела"
+          }
         }
       ]
     },
@@ -707,6 +1197,13 @@
       "id": "Combat_002",
       "title": "Arachnophobia",
       "title_cn": "蜘蛛恐惧症",
+      "titles": {
+        "zh-CN": "蜘蛛恐惧症",
+        "zh-TW": "蜘蛛恐懼癥",
+        "en-US": "Arachnophobia",
+        "ja-JP": "クモ恐怖症",
+        "ru-RU": "Арахнофобия"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -714,22 +1211,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 100 个 Spider",
+        "description": "击杀 100 个 蜘蛛",
         "parameters": {
           "enemy": "Spider",
           "count": "100"
         },
-        "description_en": "Kill 100 Spider"
+        "description_en": "Kill 100 Spider",
+        "descriptions": {
+          "zh-CN": "击杀 100 个 蜘蛛",
+          "zh-TW": "擊殺 100 個 蜘蛛",
+          "en-US": "Kill 100 Spider",
+          "ja-JP": "スパイダー を 100 体倒す",
+          "ru-RU": "Убить Паук: 100"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Poisoned Arrow",
+          "description": "解锁配方: 毒箭",
           "parameters": {
             "recipe": "Poisoned Arrow",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Poisoned Arrow"
+          "description_en": "Unlock recipe: Poisoned Arrow",
+          "descriptions": {
+            "zh-CN": "解锁配方: 毒箭",
+            "zh-TW": "解鎖配方: 毒箭",
+            "en-US": "Unlock recipe: Poisoned Arrow",
+            "ja-JP": "レシピ解放: 毒矢",
+            "ru-RU": "Открыть рецепт: Отравленная стрела"
+          }
         }
       ]
     },
@@ -737,6 +1248,13 @@
       "id": "Combat_003",
       "title": "Mr Jingles",
       "title_cn": "吉格勒斯先生",
+      "titles": {
+        "zh-CN": "吉格勒斯先生",
+        "zh-TW": "吉格勒斯先生",
+        "en-US": "Mr Jingles",
+        "ja-JP": "Mr Jingles",
+        "ru-RU": "Мистер Джинглс"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -744,22 +1262,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 50 个 Rat",
+        "description": "击杀 50 个 老鼠",
         "parameters": {
           "enemy": "Rat",
           "count": "50"
         },
-        "description_en": "Kill 50 Rat"
+        "description_en": "Kill 50 Rat",
+        "descriptions": {
+          "zh-CN": "击杀 50 个 老鼠",
+          "zh-TW": "擊殺 50 個 老鼠",
+          "en-US": "Kill 50 Rat",
+          "ja-JP": "ネズミ を 50 体倒す",
+          "ru-RU": "Убить Крыса: 50"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Diamond x10",
+          "description": "钻石 x10",
           "parameters": {
             "item": "Diamond",
             "count": "10"
           },
-          "description_en": "Diamond x10"
+          "description_en": "Diamond x10",
+          "descriptions": {
+            "zh-CN": "钻石 x10",
+            "zh-TW": "鉆石 x10",
+            "en-US": "Diamond x10",
+            "ja-JP": "ダイヤモンド x10",
+            "ru-RU": "Диаманты x10"
+          }
         }
       ]
     },
@@ -767,6 +1299,13 @@
       "id": "Combat_004",
       "title": "Necrophobia",
       "title_cn": "亡灵恐惧症",
+      "titles": {
+        "zh-CN": "亡灵恐惧症",
+        "zh-TW": "蜘蛛恐懼癥",
+        "en-US": "Necrophobia",
+        "ja-JP": "死体恐怖症",
+        "ru-RU": "Некрофобия"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -774,22 +1313,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 100 个 SkeletonDark",
+        "description": "击杀 100 个 黑暗骑士",
         "parameters": {
           "enemy": "SkeletonDark",
           "count": "100"
         },
-        "description_en": "Kill 100 SkeletonDark"
+        "description_en": "Kill 100 Dark Knight",
+        "descriptions": {
+          "zh-CN": "击杀 100 个 黑暗骑士",
+          "zh-TW": "擊殺 100 個 黑暗騎士",
+          "en-US": "Kill 100 Dark Knight",
+          "ja-JP": "ダークナイト を 100 体倒す",
+          "ru-RU": "Убить Тёмный рыцарь: 100"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Skeletone Helmet",
+          "description": "解锁配方: 骷髅头盔",
           "parameters": {
             "recipe": "Skeletone Helmet",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Skeletone Helmet"
+          "description_en": "Unlock recipe: Skeleton Helmet",
+          "descriptions": {
+            "zh-CN": "解锁配方: 骷髅头盔",
+            "zh-TW": "解鎖配方: 骷髏頭盔",
+            "en-US": "Unlock recipe: Skeleton Helmet",
+            "ja-JP": "レシピ解放: 骸骨の兜",
+            "ru-RU": "Открыть рецепт: Шлем скелета"
+          }
         }
       ]
     },
@@ -797,6 +1350,13 @@
       "id": "Combat_005",
       "title": "Angelic Avenger",
       "title_cn": "天使复仇者",
+      "titles": {
+        "zh-CN": "天使复仇者",
+        "zh-TW": "天使復仇者",
+        "en-US": "Angelic Avenger",
+        "ja-JP": "美しき復讐者",
+        "ru-RU": "Ангельский мститель"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -804,23 +1364,37 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "使用 Angelic Swords 击杀 200 个 任意敌人",
+        "description": "使用 天使双剑 击杀 200 个 任意敌人",
         "parameters": {
           "enemy": "Any",
           "count": "200",
           "item": "Angelic Swords"
         },
-        "description_en": "Kill 200 Any with Angelic Swords"
+        "description_en": "Kill 200 Any with Angelic Swords",
+        "descriptions": {
+          "zh-CN": "使用 天使双剑 击杀 200 个 任意敌人",
+          "zh-TW": "使用 天使雙劍 擊殺 200 個 任意敵人",
+          "en-US": "Kill 200 Any with Angelic Swords",
+          "ja-JP": "エンジェリックソード で 任意の敵 を 200 体倒す",
+          "ru-RU": "Убить любых врагов с помощью Ангельские мечи: 200"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Battle Axe",
+          "description": "解锁配方: 战斧",
           "parameters": {
             "recipe": "Battle Axe",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Battle Axe"
+          "description_en": "Unlock recipe: Battle Axe",
+          "descriptions": {
+            "zh-CN": "解锁配方: 战斧",
+            "zh-TW": "解鎖配方: 戰斧",
+            "en-US": "Unlock recipe: Battle Axe",
+            "ja-JP": "レシピ解放: バトルアックス",
+            "ru-RU": "Открыть рецепт: Боевой топор"
+          }
         }
       ]
     },
@@ -828,6 +1402,13 @@
       "id": "Combat_006",
       "title": "Ice Sculpturing",
       "title_cn": "冰雕",
+      "titles": {
+        "zh-CN": "冰雕",
+        "zh-TW": "冰雕",
+        "en-US": "Ice Sculpturing",
+        "ja-JP": "氷の彫刻",
+        "ru-RU": "Ледяная скульптура"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -835,23 +1416,37 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "使用 Battle Axe 击杀 50 个 IceElemental",
+        "description": "使用 战斧 击杀 50 个 冰元素",
         "parameters": {
           "enemy": "IceElemental",
           "count": "50",
           "item": "Battle Axe"
         },
-        "description_en": "Kill 50 IceElemental with Battle Axe"
+        "description_en": "Kill 50 Ice Elemental with Battle Axe",
+        "descriptions": {
+          "zh-CN": "使用 战斧 击杀 50 个 冰元素",
+          "zh-TW": "使用 戰斧 擊殺 50 個 冰元素",
+          "en-US": "Kill 50 Ice Elemental with Battle Axe",
+          "ja-JP": "バトルアックス で アイスエレメンタル を 50 体倒す",
+          "ru-RU": "Убить Ледяной элементаль с помощью Боевой топор: 50"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Ice Axe",
+          "description": "解锁配方: 寒冰战斧",
           "parameters": {
             "recipe": "Ice Axe",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Ice Axe"
+          "description_en": "Unlock recipe: Ice Axe",
+          "descriptions": {
+            "zh-CN": "解锁配方: 寒冰战斧",
+            "zh-TW": "解鎖配方: 寒冰戰斧",
+            "en-US": "Unlock recipe: Ice Axe",
+            "ja-JP": "レシピ解放: フリーズアックス",
+            "ru-RU": "Открыть рецепт: Ледяной топор"
+          }
         }
       ]
     },
@@ -859,6 +1454,13 @@
       "id": "Combat_007",
       "title": "Fire Extinguisher",
       "title_cn": "灭火器",
+      "titles": {
+        "zh-CN": "灭火器",
+        "zh-TW": "滅火器",
+        "en-US": "Fire Extinguisher",
+        "ja-JP": "消火器",
+        "ru-RU": "Огнетушитель"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -866,23 +1468,37 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "使用 Ice Axe 击杀 50 个 Barlog",
+        "description": "使用 寒冰战斧 击杀 50 个 炎魔",
         "parameters": {
           "enemy": "Barlog",
           "count": "50",
           "item": "Ice Axe"
         },
-        "description_en": "Kill 50 Barlog with Ice Axe"
+        "description_en": "Kill 50 Barlog with Ice Axe",
+        "descriptions": {
+          "zh-CN": "使用 寒冰战斧 击杀 50 个 炎魔",
+          "zh-TW": "使用 寒冰戰斧 擊殺 50 個 炎魔",
+          "en-US": "Kill 50 Barlog with Ice Axe",
+          "ja-JP": "フリーズアックス で バルログ を 50 体倒す",
+          "ru-RU": "Убить Барлог с помощью Ледяной топор: 50"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Fire Axe",
+          "description": "解锁配方: 火焰战斧",
           "parameters": {
             "recipe": "Fire Axe",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Fire Axe"
+          "description_en": "Unlock recipe: Fire Axe",
+          "descriptions": {
+            "zh-CN": "解锁配方: 火焰战斧",
+            "zh-TW": "解鎖配方: 火焰戰斧",
+            "en-US": "Unlock recipe: Fire Axe",
+            "ja-JP": "レシピ解放: フレイムアックス",
+            "ru-RU": "Открыть рецепт: Огненный топор"
+          }
         }
       ]
     },
@@ -890,6 +1506,13 @@
       "id": "Combat_008",
       "title": "Storm Chaser",
       "title_cn": "逐风者",
+      "titles": {
+        "zh-CN": "逐风者",
+        "zh-TW": "逐風者",
+        "en-US": "Storm Chaser",
+        "ja-JP": "Storm Chaser",
+        "ru-RU": "Охотник за штормами"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -897,22 +1520,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 50 个 Stormbringer",
+        "description": "击杀 50 个 风暴使者",
         "parameters": {
           "enemy": "Stormbringer",
           "count": "50"
         },
-        "description_en": "Kill 50 Stormbringer"
+        "description_en": "Kill 50 Stormbringer",
+        "descriptions": {
+          "zh-CN": "击杀 50 个 风暴使者",
+          "zh-TW": "擊殺 50 個 風暴使者",
+          "en-US": "Kill 50 Stormbringer",
+          "ja-JP": "ストームブリンガー を 50 体倒す",
+          "ru-RU": "Убить Буревестник: 50"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Electrite x10",
+          "description": "雷晶 x10",
           "parameters": {
             "item": "Electrite",
             "count": "10"
           },
-          "description_en": "Electrite x10"
+          "description_en": "Electrite x10",
+          "descriptions": {
+            "zh-CN": "雷晶 x10",
+            "zh-TW": "雷晶 x10",
+            "en-US": "Electrite x10",
+            "ja-JP": "エレクトライト x10",
+            "ru-RU": "Электрит x10"
+          }
         }
       ]
     },
@@ -920,6 +1557,13 @@
       "id": "Combat_009",
       "title": "Scorched Fate",
       "title_cn": "焦灼的命运",
+      "titles": {
+        "zh-CN": "焦灼的命运",
+        "zh-TW": "焦灼的命運",
+        "en-US": "Scorched Fate",
+        "ja-JP": "焦げつく運命",
+        "ru-RU": "Пепел судьбы"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -927,23 +1571,37 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "使用 Fire Axe 击杀 50 个 SnowBigWorm",
+        "description": "使用 火焰战斧 击杀 50 个 冰雪巨型蠕虫",
         "parameters": {
           "enemy": "SnowBigWorm",
           "count": "50",
           "item": "Fire Axe"
         },
-        "description_en": "Kill 50 SnowBigWorm with Fire Axe"
+        "description_en": "Kill 50 Big Snow Worm with Fire Axe",
+        "descriptions": {
+          "zh-CN": "使用 火焰战斧 击杀 50 个 冰雪巨型蠕虫",
+          "zh-TW": "使用 火焰戰斧 擊殺 50 個 冰雪巨型蠕蟲",
+          "en-US": "Kill 50 Big Snow Worm with Fire Axe",
+          "ja-JP": "フレイムアックス で 巨大雪ミミズ を 50 体倒す",
+          "ru-RU": "Убить Большой снежный червь с помощью Огненный топор: 50"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Dark Axe",
+          "description": "解锁配方: 黑暗战斧",
           "parameters": {
             "recipe": "Dark Axe",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Dark Axe"
+          "description_en": "Unlock recipe: Dark Axe",
+          "descriptions": {
+            "zh-CN": "解锁配方: 黑暗战斧",
+            "zh-TW": "解鎖配方: 黑暗戰斧",
+            "en-US": "Unlock recipe: Dark Axe",
+            "ja-JP": "レシピ解放: ダークアックス",
+            "ru-RU": "Открыть рецепт: Топор тёмных сил"
+          }
         }
       ]
     },
@@ -951,6 +1609,13 @@
       "id": "Combat_010",
       "title": "3...2...1...Ignition",
       "title_cn": "3...2...1...点火",
+      "titles": {
+        "zh-CN": "3...2...1...点火",
+        "zh-TW": "3...2...1...點火",
+        "en-US": "3...2...1...Ignition",
+        "ja-JP": "３，２，１…点火！",
+        "ru-RU": "3...2...1...Запуск"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -958,23 +1623,37 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "使用 Rockets 击杀 500 个 任意敌人",
+        "description": "使用 火箭 击杀 500 个 任意敌人",
         "parameters": {
           "enemy": "Any",
           "count": "500",
           "item": "Rockets"
         },
-        "description_en": "Kill 500 Any with Rockets"
+        "description_en": "Kill 500 Any with Rockets",
+        "descriptions": {
+          "zh-CN": "使用 火箭 击杀 500 个 任意敌人",
+          "zh-TW": "使用 火箭 擊殺 500 個 任意敵人",
+          "en-US": "Kill 500 Any with Rockets",
+          "ja-JP": "ロケット で 任意の敵 を 500 体倒す",
+          "ru-RU": "Убить любых врагов с помощью Ракеты: 500"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Rockets x2500",
+          "description": "火箭 x2500",
           "parameters": {
             "item": "Rockets",
             "count": "2500"
           },
-          "description_en": "Rockets x2500"
+          "description_en": "Rockets x2500",
+          "descriptions": {
+            "zh-CN": "火箭 x2500",
+            "zh-TW": "火箭 x2500",
+            "en-US": "Rockets x2500",
+            "ja-JP": "ロケット x2500",
+            "ru-RU": "Ракеты x2500"
+          }
         }
       ]
     },
@@ -982,6 +1661,13 @@
       "id": "Combat_011",
       "title": "Necromancy",
       "title_cn": "回魂术",
+      "titles": {
+        "zh-CN": "回魂术",
+        "zh-TW": "回魂術",
+        "en-US": "Necromancy",
+        "ja-JP": "死霊魔術",
+        "ru-RU": "Некромант"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -989,22 +1675,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 100 个 SkeletonMage",
+        "description": "击杀 100 个 黑暗法师",
         "parameters": {
           "enemy": "SkeletonMage",
           "count": "100"
         },
-        "description_en": "Kill 100 SkeletonMage"
+        "description_en": "Kill 100 Dark Mage",
+        "descriptions": {
+          "zh-CN": "击杀 100 个 黑暗法师",
+          "zh-TW": "擊殺 100 個 黑暗法師",
+          "en-US": "Kill 100 Dark Mage",
+          "ja-JP": "ダークメイジ を 100 体倒す",
+          "ru-RU": "Убить Тёмный маг: 100"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Magic",
+          "description": "解锁配方: 黑暗法杖",
           "parameters": {
             "recipe": "Magic",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Magic"
+          "description_en": "Unlock recipe: Dark Magic",
+          "descriptions": {
+            "zh-CN": "解锁配方: 黑暗法杖",
+            "zh-TW": "解鎖配方: 黑暗法杖",
+            "en-US": "Unlock recipe: Dark Magic",
+            "ja-JP": "レシピ解放: ダークマジック",
+            "ru-RU": "Открыть рецепт: Магия Тьмы"
+          }
         }
       ]
     },
@@ -1012,6 +1712,13 @@
       "id": "Combat_012",
       "title": "Thalassophobia",
       "title_cn": "恐海症",
+      "titles": {
+        "zh-CN": "恐海症",
+        "zh-TW": "恐海癥",
+        "en-US": "Thalassophobia",
+        "ja-JP": "海洋恐怖症",
+        "ru-RU": "Селахофобия"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1019,22 +1726,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 25 个 Megalodon",
+        "description": "击杀 25 个 巨齿鲨",
         "parameters": {
           "enemy": "Megalodon",
           "count": "25"
         },
-        "description_en": "Kill 25 Megalodon"
+        "description_en": "Kill 25 Megalodon",
+        "descriptions": {
+          "zh-CN": "击杀 25 个 巨齿鲨",
+          "zh-TW": "擊殺 25 個 巨齒鯊",
+          "en-US": "Kill 25 Megalodon",
+          "ja-JP": "メガロドン を 25 体倒す",
+          "ru-RU": "Убить Мегалодон: 25"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Trident",
+          "description": "解锁配方: 三叉戟",
           "parameters": {
             "recipe": "Trident",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Trident"
+          "description_en": "Unlock recipe: Trident",
+          "descriptions": {
+            "zh-CN": "解锁配方: 三叉戟",
+            "zh-TW": "解鎖配方: 三叉戟",
+            "en-US": "Unlock recipe: Trident",
+            "ja-JP": "レシピ解放: トライデント",
+            "ru-RU": "Открыть рецепт: Трезубец"
+          }
         }
       ]
     },
@@ -1042,6 +1763,13 @@
       "id": "Combat_013",
       "title": "Ice Dragon Slayer",
       "title_cn": "冰龙杀手",
+      "titles": {
+        "zh-CN": "冰龙杀手",
+        "zh-TW": "冰龍殺手",
+        "en-US": "Ice Dragon Slayer",
+        "ja-JP": "Ice Dragon Slayer",
+        "ru-RU": "Убийца ледяных драконов"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1049,12 +1777,19 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 15 个 IceDragon",
+        "description": "击杀 15 个 冰龙",
         "parameters": {
           "enemy": "IceDragon",
           "count": "15"
         },
-        "description_en": "Kill 15 IceDragon"
+        "description_en": "Kill 15 Ice Dragon",
+        "descriptions": {
+          "zh-CN": "击杀 15 个 冰龙",
+          "zh-TW": "擊殺 15 個 冰龍",
+          "en-US": "Kill 15 Ice Dragon",
+          "ja-JP": "アイスドラゴン を 15 体倒す",
+          "ru-RU": "Убить Ледяной дракон: 15"
+        }
       },
       "rewards": [
         {
@@ -1063,7 +1798,14 @@
           "parameters": {
             "exp": "250"
           },
-          "description_en": "Experience +250"
+          "description_en": "Experience +250",
+          "descriptions": {
+            "zh-CN": "经验值 +250",
+            "zh-TW": "經驗值 +250",
+            "en-US": "Experience +250",
+            "ja-JP": "経験値 +250",
+            "ru-RU": "Опыт +250"
+          }
         }
       ]
     },
@@ -1071,6 +1813,13 @@
       "id": "Combat_014",
       "title": "Dragon Slayer",
       "title_cn": "屠龙者",
+      "titles": {
+        "zh-CN": "屠龙者",
+        "zh-TW": "屠龍者",
+        "en-US": "Dragon Slayer",
+        "ja-JP": "ドラゴンスレイヤー",
+        "ru-RU": "Убийца драконов"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1078,22 +1827,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 25 个 Dragon",
+        "description": "击杀 25 个 火龙",
         "parameters": {
           "enemy": "Dragon",
           "count": "25"
         },
-        "description_en": "Kill 25 Dragon"
+        "description_en": "Kill 25 Dragon",
+        "descriptions": {
+          "zh-CN": "击杀 25 个 火龙",
+          "zh-TW": "擊殺 25 個 火龍",
+          "en-US": "Kill 25 Dragon",
+          "ja-JP": "ドラゴン を 25 体倒す",
+          "ru-RU": "Убить Дракон: 25"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Tentackle Magic",
+          "description": "解锁配方: 触须法杖",
           "parameters": {
             "recipe": "Tentackle Magic",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Tentackle Magic"
+          "description_en": "Unlock recipe: Tentacle Magic",
+          "descriptions": {
+            "zh-CN": "解锁配方: 触须法杖",
+            "zh-TW": "解鎖配方: 觸須法杖",
+            "en-US": "Unlock recipe: Tentacle Magic",
+            "ja-JP": "レシピ解放: テンタクルマジック",
+            "ru-RU": "Открыть рецепт: Магия тентаклей"
+          }
         }
       ]
     },
@@ -1101,6 +1864,13 @@
       "id": "Combat_015",
       "title": "Itsy Bitsy Spider",
       "title_cn": "水管小蜘蛛",
+      "titles": {
+        "zh-CN": "水管小蜘蛛",
+        "zh-TW": "水管小蜘蛛",
+        "en-US": "Itsy Bitsy Spider",
+        "ja-JP": "静かな湖畔の原曲は知ってる？",
+        "ru-RU": "Крошечный паук"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1108,22 +1878,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 1 个 GiantSpider",
+        "description": "击杀 1 个 阿拉戈克",
         "parameters": {
           "enemy": "GiantSpider",
           "count": "1"
         },
-        "description_en": "Kill 1 GiantSpider"
+        "description_en": "Kill 1 Aragog",
+        "descriptions": {
+          "zh-CN": "击杀 1 个 阿拉戈克",
+          "zh-TW": "擊殺 1 個 阿拉戈克",
+          "en-US": "Kill 1 Aragog",
+          "ja-JP": "アラゴグ を 1 体倒す",
+          "ru-RU": "Убить Арагог: 1"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: GiantSpider",
+          "description": "解锁配方: 阿拉戈克",
           "parameters": {
             "recipe": "GiantSpider",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: GiantSpider"
+          "description_en": "Unlock recipe: Aragog",
+          "descriptions": {
+            "zh-CN": "解锁配方: 阿拉戈克",
+            "zh-TW": "解鎖配方: 阿拉戈克",
+            "en-US": "Unlock recipe: Aragog",
+            "ja-JP": "レシピ解放: アラゴグ",
+            "ru-RU": "Открыть рецепт: Арагог"
+          }
         }
       ]
     },
@@ -1131,6 +1915,13 @@
       "id": "Combat_016",
       "title": "Mythical Beast",
       "title_cn": "神话野兽",
+      "titles": {
+        "zh-CN": "神话野兽",
+        "zh-TW": "神話野獸",
+        "en-US": "Mythical Beast",
+        "ja-JP": "神話の怪物",
+        "ru-RU": "Мифическое чудовище"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1138,22 +1929,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 1 个 Hydra",
+        "description": "击杀 1 个 海德拉",
         "parameters": {
           "enemy": "Hydra",
           "count": "1"
         },
-        "description_en": "Kill 1 Hydra"
+        "description_en": "Kill 1 Hydra",
+        "descriptions": {
+          "zh-CN": "击杀 1 个 海德拉",
+          "zh-TW": "擊殺 1 個 海德拉",
+          "en-US": "Kill 1 Hydra",
+          "ja-JP": "ヒドラ を 1 体倒す",
+          "ru-RU": "Убить Гидра: 1"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Hydra",
+          "description": "解锁配方: 海德拉",
           "parameters": {
             "recipe": "Hydra",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Hydra"
+          "description_en": "Unlock recipe: Hydra",
+          "descriptions": {
+            "zh-CN": "解锁配方: 海德拉",
+            "zh-TW": "解鎖配方: 海德拉",
+            "en-US": "Unlock recipe: Hydra",
+            "ja-JP": "レシピ解放: ヒドラ",
+            "ru-RU": "Открыть рецепт: Гидра"
+          }
         }
       ]
     },
@@ -1161,6 +1966,13 @@
       "id": "Combat_017",
       "title": "Prehistoric Legend",
       "title_cn": "史前传说",
+      "titles": {
+        "zh-CN": "史前传说",
+        "zh-TW": "史前傳說",
+        "en-US": "Prehistoric Legend",
+        "ja-JP": "太古の伝説",
+        "ru-RU": "Доисторическая легенда"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1168,22 +1980,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 1 个 TRex",
+        "description": "击杀 1 个 暴龙",
         "parameters": {
           "enemy": "TRex",
           "count": "1"
         },
-        "description_en": "Kill 1 TRex"
+        "description_en": "Kill 1 Tyrannosaurus Rex",
+        "descriptions": {
+          "zh-CN": "击杀 1 个 暴龙",
+          "zh-TW": "擊殺 1 個 暴龍",
+          "en-US": "Kill 1 Tyrannosaurus Rex",
+          "ja-JP": "T・レックス を 1 体倒す",
+          "ru-RU": "Убить Тираннозавр рекс: 1"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: TRex",
+          "description": "解锁配方: 暴龙",
           "parameters": {
             "recipe": "TRex",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: TRex"
+          "description_en": "Unlock recipe: T-Rex",
+          "descriptions": {
+            "zh-CN": "解锁配方: 暴龙",
+            "zh-TW": "解鎖配方: 暴龍",
+            "en-US": "Unlock recipe: T-Rex",
+            "ja-JP": "レシピ解放: レックス",
+            "ru-RU": "Открыть рецепт: Тираннозавр Рекс"
+          }
         }
       ]
     },
@@ -1191,6 +2017,13 @@
       "id": "Combat_018",
       "title": "Skull and Bones",
       "title_cn": "骷髅骨",
+      "titles": {
+        "zh-CN": "骷髅骨",
+        "zh-TW": "骷髏骨",
+        "en-US": "Skull and Bones",
+        "ja-JP": "髑髏と骨",
+        "ru-RU": "Черепа и Кости"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1198,22 +2031,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 1 个 DarkBoss",
+        "description": "击杀 1 个 黑暗魔王",
         "parameters": {
           "enemy": "DarkBoss",
           "count": "1"
         },
-        "description_en": "Kill 1 DarkBoss"
+        "description_en": "Kill 1 Dark BOSS",
+        "descriptions": {
+          "zh-CN": "击杀 1 个 黑暗魔王",
+          "zh-TW": "擊殺 1 個 黑暗魔王",
+          "en-US": "Kill 1 Dark BOSS",
+          "ja-JP": "ダークボス を 1 体倒す",
+          "ru-RU": "Убить Тёмный БОСС: 1"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: DarkBoss",
+          "description": "解锁配方: 黑暗魔王",
           "parameters": {
             "recipe": "DarkBoss",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: DarkBoss"
+          "description_en": "Unlock recipe: Dark BOSS",
+          "descriptions": {
+            "zh-CN": "解锁配方: 黑暗魔王",
+            "zh-TW": "解鎖配方: 黑暗魔王",
+            "en-US": "Unlock recipe: Dark BOSS",
+            "ja-JP": "レシピ解放: 闇の王",
+            "ru-RU": "Открыть рецепт: Тёмный Босс"
+          }
         }
       ]
     },
@@ -1221,6 +2068,13 @@
       "id": "Combat_019",
       "title": "Tasty Frog Legs",
       "title_cn": "美味的青蛙腿",
+      "titles": {
+        "zh-CN": "美味的青蛙腿",
+        "zh-TW": "美味的青蛙腿",
+        "en-US": "Tasty Frog Legs",
+        "ja-JP": "美味しいカエルの足",
+        "ru-RU": "Лакомые лягушачьи лапки"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1228,22 +2082,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 1 个 Shiva",
+        "description": "击杀 1 个 希瓦",
         "parameters": {
           "enemy": "Shiva",
           "count": "1"
         },
-        "description_en": "Kill 1 Shiva"
+        "description_en": "Kill 1 Shiva",
+        "descriptions": {
+          "zh-CN": "击杀 1 个 希瓦",
+          "zh-TW": "擊殺 1 個 希瓦",
+          "en-US": "Kill 1 Shiva",
+          "ja-JP": "シヴァ を 1 体倒す",
+          "ru-RU": "Убить Шива: 1"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Shiva",
+          "description": "解锁配方: 希瓦",
           "parameters": {
             "recipe": "Shiva",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Shiva"
+          "description_en": "Unlock recipe: Shiva",
+          "descriptions": {
+            "zh-CN": "解锁配方: 希瓦",
+            "zh-TW": "解鎖配方: 希瓦",
+            "en-US": "Unlock recipe: Shiva",
+            "ja-JP": "レシピ解放: シヴァ",
+            "ru-RU": "Открыть рецепт: Шива"
+          }
         }
       ]
     },
@@ -1251,6 +2119,13 @@
       "id": "Combat_020",
       "title": "Frog Leg Delicacy",
       "title_cn": "青蛙腿佳肴",
+      "titles": {
+        "zh-CN": "青蛙腿佳肴",
+        "zh-TW": "青蛙腿佳肴",
+        "en-US": "Frog Leg Delicacy",
+        "ja-JP": "珍味なカエルの脚",
+        "ru-RU": "Лягушачьи лапки"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1258,22 +2133,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 10 个 Shiva",
+        "description": "击杀 10 个 希瓦",
         "parameters": {
           "enemy": "Shiva",
           "count": "10"
         },
-        "description_en": "Kill 10 Shiva"
+        "description_en": "Kill 10 Shiva",
+        "descriptions": {
+          "zh-CN": "击杀 10 个 希瓦",
+          "zh-TW": "擊殺 10 個 希瓦",
+          "en-US": "Kill 10 Shiva",
+          "ja-JP": "シヴァ を 10 体倒す",
+          "ru-RU": "Убить Шива: 10"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Drill",
+          "description": "解锁配方: 消除者",
           "parameters": {
             "recipe": "Drill",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Drill"
+          "description_en": "Unlock recipe: Destroyer",
+          "descriptions": {
+            "zh-CN": "解锁配方: 消除者",
+            "zh-TW": "解鎖配方: 消除者",
+            "en-US": "Unlock recipe: Destroyer",
+            "ja-JP": "レシピ解放: ディストロイヤー",
+            "ru-RU": "Открыть рецепт: Уничтожитель"
+          }
         }
       ]
     },
@@ -1281,6 +2170,13 @@
       "id": "Combat_021",
       "title": "Frog Leg Feast",
       "title_cn": "青蛙腿盛宴",
+      "titles": {
+        "zh-CN": "青蛙腿盛宴",
+        "zh-TW": "青蛙腿盛宴",
+        "en-US": "Frog Leg Feast",
+        "ja-JP": "カエル脚の御馳走",
+        "ru-RU": "Праздничные лягушачьи лапки"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1288,22 +2184,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 30 个 Shiva",
+        "description": "击杀 30 个 希瓦",
         "parameters": {
           "enemy": "Shiva",
           "count": "30"
         },
-        "description_en": "Kill 30 Shiva"
+        "description_en": "Kill 30 Shiva",
+        "descriptions": {
+          "zh-CN": "击杀 30 个 希瓦",
+          "zh-TW": "擊殺 30 個 希瓦",
+          "en-US": "Kill 30 Shiva",
+          "ja-JP": "シヴァ を 30 体倒す",
+          "ru-RU": "Убить Шива: 30"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Replicator",
+          "description": "解锁配方: 复制者",
           "parameters": {
             "recipe": "Replicator",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Replicator"
+          "description_en": "Unlock recipe: Replicator",
+          "descriptions": {
+            "zh-CN": "解锁配方: 复制者",
+            "zh-TW": "解鎖配方: 復制者",
+            "en-US": "Unlock recipe: Replicator",
+            "ja-JP": "レシピ解放: レプリケーター",
+            "ru-RU": "Открыть рецепт: Репликатор"
+          }
         }
       ]
     },
@@ -1311,6 +2221,13 @@
       "id": "Combat_022",
       "title": "Slayer of Legends",
       "title_cn": "传奇杀手",
+      "titles": {
+        "zh-CN": "传奇杀手",
+        "zh-TW": "傳奇殺手",
+        "en-US": "Slayer of Legends",
+        "ja-JP": "伝説の殺戮者",
+        "ru-RU": "Убийца легенд"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1318,22 +2235,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 1 个 Ashkore",
+        "description": "击杀 1 个 阿什科尔",
         "parameters": {
           "enemy": "Ashkore",
           "count": "1"
         },
-        "description_en": "Kill 1 Ashkore"
+        "description_en": "Kill 1 Ashkore",
+        "descriptions": {
+          "zh-CN": "击杀 1 个 阿什科尔",
+          "zh-TW": "擊殺 1 個 阿什科爾",
+          "en-US": "Kill 1 Ashkore",
+          "ja-JP": "アッシュコア を 1 体倒す",
+          "ru-RU": "Убить Ашкор: 1"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Ashkore",
+          "description": "解锁配方: 阿什科尔",
           "parameters": {
             "recipe": "Ashkore",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Ashkore"
+          "description_en": "Unlock recipe: Ashkore",
+          "descriptions": {
+            "zh-CN": "解锁配方: 阿什科尔",
+            "zh-TW": "解鎖配方: 阿什科爾",
+            "en-US": "Unlock recipe: Ashkore",
+            "ja-JP": "レシピ解放: アッシュコア",
+            "ru-RU": "Открыть рецепт: Ашкор"
+          }
         }
       ]
     },
@@ -1341,6 +2272,13 @@
       "id": "Combat_023",
       "title": "King of Dragons",
       "title_cn": "龙王",
+      "titles": {
+        "zh-CN": "龙王",
+        "zh-TW": "龍王",
+        "en-US": "King of Dragons",
+        "ja-JP": "ドラゴンの王",
+        "ru-RU": "Король драконов"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1348,22 +2286,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 1 个 DragonLord",
+        "description": "击杀 1 个 龙主",
         "parameters": {
           "enemy": "DragonLord",
           "count": "1"
         },
-        "description_en": "Kill 1 DragonLord"
+        "description_en": "Kill 1 Dragon Lord",
+        "descriptions": {
+          "zh-CN": "击杀 1 个 龙主",
+          "zh-TW": "擊殺 1 個 龍主",
+          "en-US": "Kill 1 Dragon Lord",
+          "ja-JP": "ドラゴンロード を 1 体倒す",
+          "ru-RU": "Убить Повелитель Драконов: 1"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: DragonLord",
+          "description": "解锁配方: 龙主",
           "parameters": {
             "recipe": "DragonLord",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: DragonLord"
+          "description_en": "Unlock recipe: Dragon Lord",
+          "descriptions": {
+            "zh-CN": "解锁配方: 龙主",
+            "zh-TW": "解鎖配方: 龍主",
+            "en-US": "Unlock recipe: Dragon Lord",
+            "ja-JP": "レシピ解放: ドラゴンロード",
+            "ru-RU": "Открыть рецепт: Повелитель Драконов"
+          }
         }
       ]
     },
@@ -1371,6 +2323,13 @@
       "id": "Combat_024",
       "title": "Darkness",
       "title_cn": "黑暗",
+      "titles": {
+        "zh-CN": "黑暗",
+        "zh-TW": "黑暗",
+        "en-US": "Darkness",
+        "ja-JP": "暗黒",
+        "ru-RU": "Тьма"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1378,22 +2337,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 5 个 Mati",
+        "description": "击杀 5 个 玛蒂",
         "parameters": {
           "enemy": "Mati",
           "count": "5"
         },
-        "description_en": "Kill 5 Mati"
+        "description_en": "Kill 5 Mati",
+        "descriptions": {
+          "zh-CN": "击杀 5 个 玛蒂",
+          "zh-TW": "擊殺 5 個 瑪蒂",
+          "en-US": "Kill 5 Mati",
+          "ja-JP": "マティ を 5 体倒す",
+          "ru-RU": "Убить Мати: 5"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Mati Soul",
+          "description": "解锁配方: 玛蒂之魂",
           "parameters": {
             "recipe": "Mati Soul",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Mati Soul"
+          "description_en": "Unlock recipe: Mati Soul",
+          "descriptions": {
+            "zh-CN": "解锁配方: 玛蒂之魂",
+            "zh-TW": "解鎖配方: 瑪蒂之魂",
+            "en-US": "Unlock recipe: Mati Soul",
+            "ja-JP": "レシピ解放: マティソウル",
+            "ru-RU": "Открыть рецепт: Душа Мати"
+          }
         }
       ]
     },
@@ -1401,6 +2374,13 @@
       "id": "Combat_025",
       "title": "Stone Lifeform",
       "title_cn": "石之生命体",
+      "titles": {
+        "zh-CN": "石之生命体",
+        "zh-TW": "石之生命體",
+        "en-US": "Stone Lifeform",
+        "ja-JP": "石つるはしの使い手",
+        "ru-RU": "Каменная форма жизни"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1408,22 +2388,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 1 个 SwampGolem",
+        "description": "击杀 1 个 沼泽傀儡",
         "parameters": {
           "enemy": "SwampGolem",
           "count": "1"
         },
-        "description_en": "Kill 1 SwampGolem"
+        "description_en": "Kill 1 Swamp Golem",
+        "descriptions": {
+          "zh-CN": "击杀 1 个 沼泽傀儡",
+          "zh-TW": "擊殺 1 個 沼澤傀儡",
+          "en-US": "Kill 1 Swamp Golem",
+          "ja-JP": "沼ヘビ を 1 体倒す",
+          "ru-RU": "Убить Болотный голем: 1"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: SwampGolem",
+          "description": "解锁配方: 沼泽傀儡",
           "parameters": {
             "recipe": "SwampGolem",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: SwampGolem"
+          "description_en": "Unlock recipe: Swamp Golem",
+          "descriptions": {
+            "zh-CN": "解锁配方: 沼泽傀儡",
+            "zh-TW": "解鎖配方: 沼澤傀儡",
+            "en-US": "Unlock recipe: Swamp Golem",
+            "ja-JP": "レシピ解放: Swamp Golem",
+            "ru-RU": "Открыть рецепт: Болотный Голем"
+          }
         }
       ]
     },
@@ -1431,6 +2425,13 @@
       "id": "Combat_026",
       "title": "New Tech",
       "title_cn": "新技术",
+      "titles": {
+        "zh-CN": "新技术",
+        "zh-TW": "新技術",
+        "en-US": "New Tech",
+        "ja-JP": "新技術",
+        "ru-RU": "Новые технологии"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1438,22 +2439,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 50 个 Mech",
+        "description": "击杀 50 个 机械",
         "parameters": {
           "enemy": "Mech",
           "count": "50"
         },
-        "description_en": "Kill 50 Mech"
+        "description_en": "Kill 50 Mech",
+        "descriptions": {
+          "zh-CN": "击杀 50 个 机械",
+          "zh-TW": "擊殺 50 個 機械",
+          "en-US": "Kill 50 Mech",
+          "ja-JP": "870-CK-570-RY を 50 体倒す",
+          "ru-RU": "Убить Мех: 50"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Mashine Gun",
+          "description": "解锁配方: 机枪",
           "parameters": {
             "recipe": "Mashine Gun",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Mashine Gun"
+          "description_en": "Unlock recipe: Machine Gun",
+          "descriptions": {
+            "zh-CN": "解锁配方: 机枪",
+            "zh-TW": "解鎖配方: 機槍",
+            "en-US": "Unlock recipe: Machine Gun",
+            "ja-JP": "レシピ解放: 機関銃",
+            "ru-RU": "Открыть рецепт: Пулемет"
+          }
         }
       ]
     },
@@ -1461,6 +2476,13 @@
       "id": "Combat_027",
       "title": "Rocket Power",
       "title_cn": "火箭动力",
+      "titles": {
+        "zh-CN": "火箭动力",
+        "zh-TW": "火箭動力",
+        "en-US": "Rocket Power",
+        "ja-JP": "ロケットパワー",
+        "ru-RU": "Ракетная мощь"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1468,22 +2490,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 100 个 Mech",
+        "description": "击杀 100 个 机械",
         "parameters": {
           "enemy": "Mech",
           "count": "100"
         },
-        "description_en": "Kill 100 Mech"
+        "description_en": "Kill 100 Mech",
+        "descriptions": {
+          "zh-CN": "击杀 100 个 机械",
+          "zh-TW": "擊殺 100 個 機械",
+          "en-US": "Kill 100 Mech",
+          "ja-JP": "870-CK-570-RY を 100 体倒す",
+          "ru-RU": "Убить Мех: 100"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Goblin Rocket Launcher",
+          "description": "解锁配方: 哥布林火箭筒",
           "parameters": {
             "recipe": "Goblin Rocket Launcher",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Goblin Rocket Launcher"
+          "description_en": "Unlock recipe: Goblin Rocket Launcher",
+          "descriptions": {
+            "zh-CN": "解锁配方: 哥布林火箭筒",
+            "zh-TW": "解鎖配方: 哥布林火箭筒",
+            "en-US": "Unlock recipe: Goblin Rocket Launcher",
+            "ja-JP": "レシピ解放: Goblin Rocket Launcher",
+            "ru-RU": "Открыть рецепт: Ракетница Гоблина"
+          }
         }
       ]
     },
@@ -1491,6 +2527,13 @@
       "id": "Combat_028",
       "title": "Wings Of The Void",
       "title_cn": "虚空之翼",
+      "titles": {
+        "zh-CN": "虚空之翼",
+        "zh-TW": "虛空之翼",
+        "en-US": "Wings Of The Void",
+        "ja-JP": "Wings Of The Void",
+        "ru-RU": "Крылья Пустоты"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1498,22 +2541,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 50 个 Bulm",
+        "description": "击杀 50 个 布伦蝙蝠",
         "parameters": {
           "enemy": "Bulm",
           "count": "50"
         },
-        "description_en": "Kill 50 Bulm"
+        "description_en": "Kill 50 Bulm",
+        "descriptions": {
+          "zh-CN": "击杀 50 个 布伦蝙蝠",
+          "zh-TW": "擊殺 50 個 布倫蝙蝠",
+          "en-US": "Kill 50 Bulm",
+          "ja-JP": "雄牛 を 50 体倒す",
+          "ru-RU": "Убить Булм: 50"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Diamond x25",
+          "description": "钻石 x25",
           "parameters": {
             "item": "Diamond",
             "count": "25"
           },
-          "description_en": "Diamond x25"
+          "description_en": "Diamond x25",
+          "descriptions": {
+            "zh-CN": "钻石 x25",
+            "zh-TW": "鉆石 x25",
+            "en-US": "Diamond x25",
+            "ja-JP": "ダイヤモンド x25",
+            "ru-RU": "Диаманты x25"
+          }
         }
       ]
     },
@@ -1521,6 +2578,13 @@
       "id": "Combat_029",
       "title": "First Contact… Final Outcome",
       "title_cn": "首次接触……最终结果",
+      "titles": {
+        "zh-CN": "首次接触……最终结果",
+        "zh-TW": "首次接觸……最終結果",
+        "en-US": "First Contact… Final Outcome",
+        "ja-JP": "First Contact… Final Outcome",
+        "ru-RU": "Первый контакт… Окончательный результат"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1528,22 +2592,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 50 个 Dagi",
+        "description": "击杀 50 个 达吉星人",
         "parameters": {
           "enemy": "Dagi",
           "count": "50"
         },
-        "description_en": "Kill 50 Dagi"
+        "description_en": "Kill 50 Dagi",
+        "descriptions": {
+          "zh-CN": "击杀 50 个 达吉星人",
+          "zh-TW": "擊殺 50 個 達吉星人",
+          "en-US": "Kill 50 Dagi",
+          "ja-JP": "ドラゴン を 50 体倒す",
+          "ru-RU": "Убить Даги: 50"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Diamond x25",
+          "description": "钻石 x25",
           "parameters": {
             "item": "Diamond",
             "count": "25"
           },
-          "description_en": "Diamond x25"
+          "description_en": "Diamond x25",
+          "descriptions": {
+            "zh-CN": "钻石 x25",
+            "zh-TW": "鉆石 x25",
+            "en-US": "Diamond x25",
+            "ja-JP": "ダイヤモンド x25",
+            "ru-RU": "Диаманты x25"
+          }
         }
       ]
     },
@@ -1551,6 +2629,13 @@
       "id": "Combat_030",
       "title": "Serpent Of The Stars",
       "title_cn": "星之巨蛇",
+      "titles": {
+        "zh-CN": "星之巨蛇",
+        "zh-TW": "星之巨蛇",
+        "en-US": "Serpent Of The Stars",
+        "ja-JP": "Serpent Of The Stars",
+        "ru-RU": "Змей звёзд"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1558,22 +2643,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 50 个 Screl",
+        "description": "击杀 50 个 斯克雷尔蛇",
         "parameters": {
           "enemy": "Screl",
           "count": "50"
         },
-        "description_en": "Kill 50 Screl"
+        "description_en": "Kill 50 Screl",
+        "descriptions": {
+          "zh-CN": "击杀 50 个 斯克雷尔蛇",
+          "zh-TW": "擊殺 50 個 斯克雷爾蛇",
+          "en-US": "Kill 50 Screl",
+          "ja-JP": "リス を 50 体倒す",
+          "ru-RU": "Убить Скрел: 50"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Diamond x25",
+          "description": "钻石 x25",
           "parameters": {
             "item": "Diamond",
             "count": "25"
           },
-          "description_en": "Diamond x25"
+          "description_en": "Diamond x25",
+          "descriptions": {
+            "zh-CN": "钻石 x25",
+            "zh-TW": "鉆石 x25",
+            "en-US": "Diamond x25",
+            "ja-JP": "ダイヤモンド x25",
+            "ru-RU": "Диаманты x25"
+          }
         }
       ]
     },
@@ -1581,6 +2680,13 @@
       "id": "Combat_031",
       "title": "Galactic Hellhound",
       "title_cn": "银河地狱犬",
+      "titles": {
+        "zh-CN": "银河地狱犬",
+        "zh-TW": "銀河地獄犬",
+        "en-US": "Galactic Hellhound",
+        "ja-JP": "Galactic Hellhound",
+        "ru-RU": "Галактический цербер"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1588,22 +2694,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 50 个 Rucal",
+        "description": "击杀 50 个 鲁卡尔犬",
         "parameters": {
           "enemy": "Rucal",
           "count": "50"
         },
-        "description_en": "Kill 50 Rucal"
+        "description_en": "Kill 50 Rucal",
+        "descriptions": {
+          "zh-CN": "击杀 50 个 鲁卡尔犬",
+          "zh-TW": "擊殺 50 個 魯卡爾犬",
+          "en-US": "Kill 50 Rucal",
+          "ja-JP": "ルーカル を 50 体倒す",
+          "ru-RU": "Убить Рукал: 50"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Diamond x25",
+          "description": "钻石 x25",
           "parameters": {
             "item": "Diamond",
             "count": "25"
           },
-          "description_en": "Diamond x25"
+          "description_en": "Diamond x25",
+          "descriptions": {
+            "zh-CN": "钻石 x25",
+            "zh-TW": "鉆石 x25",
+            "en-US": "Diamond x25",
+            "ja-JP": "ダイヤモンド x25",
+            "ru-RU": "Диаманты x25"
+          }
         }
       ]
     },
@@ -1611,6 +2731,13 @@
       "id": "Combat_032",
       "title": "Galactic Jungle Hunter",
       "title_cn": "银河丛林猎手",
+      "titles": {
+        "zh-CN": "银河丛林猎手",
+        "zh-TW": "銀河叢林獵手",
+        "en-US": "Galactic Jungle Hunter",
+        "ja-JP": "Galactic Jungle Hunter",
+        "ru-RU": "Охотник галактических джунглей"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1618,22 +2745,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 50 个 Dreamcat",
+        "description": "击杀 50 个 梦豹",
         "parameters": {
           "enemy": "Dreamcat",
           "count": "50"
         },
-        "description_en": "Kill 50 Dreamcat"
+        "description_en": "Kill 50 Dreamcat",
+        "descriptions": {
+          "zh-CN": "击杀 50 个 梦豹",
+          "zh-TW": "擊殺 50 個 夢豹",
+          "en-US": "Kill 50 Dreamcat",
+          "ja-JP": "ドリームキャット を 50 体倒す",
+          "ru-RU": "Убить Дримкет: 50"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Diamond x25",
+          "description": "钻石 x25",
           "parameters": {
             "item": "Diamond",
             "count": "25"
           },
-          "description_en": "Diamond x25"
+          "description_en": "Diamond x25",
+          "descriptions": {
+            "zh-CN": "钻石 x25",
+            "zh-TW": "鉆石 x25",
+            "en-US": "Diamond x25",
+            "ja-JP": "ダイヤモンド x25",
+            "ru-RU": "Диаманты x25"
+          }
         }
       ]
     },
@@ -1641,6 +2782,13 @@
       "id": "Combat_033",
       "title": "Fire Essence",
       "title_cn": "火焰精华",
+      "titles": {
+        "zh-CN": "火焰精华",
+        "zh-TW": "火焰精華",
+        "en-US": "Fire Essence",
+        "ja-JP": "ファイアエッセンス",
+        "ru-RU": "Огненная сущность"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1648,22 +2796,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 20 个 Phoenix",
+        "description": "击杀 20 个 菲尼克斯",
         "parameters": {
           "enemy": "Phoenix",
           "count": "20"
         },
-        "description_en": "Kill 20 Phoenix"
+        "description_en": "Kill 20 Phoenix",
+        "descriptions": {
+          "zh-CN": "击杀 20 个 菲尼克斯",
+          "zh-TW": "擊殺 20 個 菲尼克斯",
+          "en-US": "Kill 20 Phoenix",
+          "ja-JP": "フェニックス を 20 体倒す",
+          "ru-RU": "Убить Феникс: 20"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Onyx Soul",
+          "description": "解锁配方: 菲尼克斯之魂",
           "parameters": {
             "recipe": "Onyx Soul",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Onyx Soul"
+          "description_en": "Unlock recipe: Onyx Soul",
+          "descriptions": {
+            "zh-CN": "解锁配方: 菲尼克斯之魂",
+            "zh-TW": "解鎖配方: 鳳凰之魂",
+            "en-US": "Unlock recipe: Onyx Soul",
+            "ja-JP": "レシピ解放: Onyx Soul",
+            "ru-RU": "Открыть рецепт: Душа Оникса"
+          }
         }
       ]
     },
@@ -1671,6 +2833,13 @@
       "id": "Combat_034",
       "title": "Vicious Seal",
       "title_cn": "恶毒封印",
+      "titles": {
+        "zh-CN": "恶毒封印",
+        "zh-TW": "惡毒封印",
+        "en-US": "Vicious Seal",
+        "ja-JP": "悪意ある封印",
+        "ru-RU": "Злобная печать"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1678,22 +2847,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 50 个 Phoenix",
+        "description": "击杀 50 个 菲尼克斯",
         "parameters": {
           "enemy": "Phoenix",
           "count": "50"
         },
-        "description_en": "Kill 50 Phoenix"
+        "description_en": "Kill 50 Phoenix",
+        "descriptions": {
+          "zh-CN": "击杀 50 个 菲尼克斯",
+          "zh-TW": "擊殺 50 個 菲尼克斯",
+          "en-US": "Kill 50 Phoenix",
+          "ja-JP": "フェニックス を 50 体倒す",
+          "ru-RU": "Убить Феникс: 50"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Phoenix Swords",
+          "description": "解锁配方: 菲尼克斯双剑",
           "parameters": {
             "recipe": "Phoenix Swords",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Phoenix Swords"
+          "description_en": "Unlock recipe: Phoenix Swords",
+          "descriptions": {
+            "zh-CN": "解锁配方: 菲尼克斯双剑",
+            "zh-TW": "解鎖配方: 鳳凰雙劍",
+            "en-US": "Unlock recipe: Phoenix Swords",
+            "ja-JP": "レシピ解放: Phoenix Swords",
+            "ru-RU": "Открыть рецепт: Мечи Феникса"
+          }
         }
       ]
     },
@@ -1701,6 +2884,13 @@
       "id": "Combat_035",
       "title": "Moonlight",
       "title_cn": "月辉",
+      "titles": {
+        "zh-CN": "月辉",
+        "zh-TW": "月光",
+        "en-US": "Moonlight",
+        "ja-JP": "月光",
+        "ru-RU": "Лунный свет"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1708,22 +2898,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 10 个 Manowar",
+        "description": "击杀 10 个 玛诺瓦",
         "parameters": {
           "enemy": "Manowar",
           "count": "10"
         },
-        "description_en": "Kill 10 Manowar"
+        "description_en": "Kill 10 Manowar",
+        "descriptions": {
+          "zh-CN": "击杀 10 个 玛诺瓦",
+          "zh-TW": "擊殺 10 個 瑪諾瓦",
+          "en-US": "Kill 10 Manowar",
+          "ja-JP": "マノウォー を 10 体倒す",
+          "ru-RU": "Убить Мановар: 10"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Phoenix Shield",
+          "description": "解锁配方: 菲尼克斯之盾",
           "parameters": {
             "recipe": "Phoenix Shield",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Phoenix Shield"
+          "description_en": "Unlock recipe: Phoenix Shield",
+          "descriptions": {
+            "zh-CN": "解锁配方: 菲尼克斯之盾",
+            "zh-TW": "解鎖配方: 鳳凰盾",
+            "en-US": "Unlock recipe: Phoenix Shield",
+            "ja-JP": "レシピ解放: Phoenix Shield",
+            "ru-RU": "Открыть рецепт: Щит феникса"
+          }
         }
       ]
     },
@@ -1731,6 +2935,13 @@
       "id": "Combat_036",
       "title": "Ruler of Reptiles",
       "title_cn": "爬行动物之王",
+      "titles": {
+        "zh-CN": "爬行动物之王",
+        "zh-TW": "爬行動物之王",
+        "en-US": "Ruler of Reptiles",
+        "ja-JP": "Ruler of Reptiles",
+        "ru-RU": "Повелитель рептилий"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1738,22 +2949,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 10 个 Liopleurodon",
+        "description": "击杀 10 个 滑齿龙",
         "parameters": {
           "enemy": "Liopleurodon",
           "count": "10"
         },
-        "description_en": "Kill 10 Liopleurodon"
+        "description_en": "Kill 10 Liopleurodon",
+        "descriptions": {
+          "zh-CN": "击杀 10 个 滑齿龙",
+          "zh-TW": "擊殺 10 個 滑齒龍",
+          "en-US": "Kill 10 Liopleurodon",
+          "ja-JP": "リオプレウロドン を 10 体倒す",
+          "ru-RU": "Убить Лиоплевродон: 10"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Cosmic Pants",
+          "description": "解锁配方: 宇宙护腿",
           "parameters": {
             "recipe": "Cosmic Pants",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Cosmic Pants"
+          "description_en": "Unlock recipe: Cosmic Pants",
+          "descriptions": {
+            "zh-CN": "解锁配方: 宇宙护腿",
+            "zh-TW": "解鎖配方: 宇宙護腿",
+            "en-US": "Unlock recipe: Cosmic Pants",
+            "ja-JP": "レシピ解放: Cosmic Pants",
+            "ru-RU": "Открыть рецепт: Космические штаны"
+          }
         }
       ]
     },
@@ -1761,6 +2986,13 @@
       "id": "Combat_037",
       "title": "Predator Predation",
       "title_cn": "捕食者猎杀",
+      "titles": {
+        "zh-CN": "捕食者猎杀",
+        "zh-TW": "捕食者獵殺",
+        "en-US": "Predator Predation",
+        "ja-JP": "Predator Predation",
+        "ru-RU": "Хищничество хищников"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1768,22 +3000,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 10 个 Tylosaurus",
+        "description": "击杀 10 个 海王龙",
         "parameters": {
           "enemy": "Tylosaurus",
           "count": "10"
         },
-        "description_en": "Kill 10 Tylosaurus"
+        "description_en": "Kill 10 Tylosaurus",
+        "descriptions": {
+          "zh-CN": "击杀 10 个 海王龙",
+          "zh-TW": "擊殺 10 個 海王龍",
+          "en-US": "Kill 10 Tylosaurus",
+          "ja-JP": "ティロサウルス を 10 体倒す",
+          "ru-RU": "Убить Тилозавр: 10"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Cosmic Boots",
+          "description": "解锁配方: 宇宙靴子",
           "parameters": {
             "recipe": "Cosmic Boots",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Cosmic Boots"
+          "description_en": "Unlock recipe: Cosmic Boots",
+          "descriptions": {
+            "zh-CN": "解锁配方: 宇宙靴子",
+            "zh-TW": "解鎖配方: 宇宙靴子",
+            "en-US": "Unlock recipe: Cosmic Boots",
+            "ja-JP": "レシピ解放: Cosmic Boots",
+            "ru-RU": "Открыть рецепт: Космические ботинки"
+          }
         }
       ]
     },
@@ -1791,6 +3037,13 @@
       "id": "Combat_038",
       "title": "Lunar Lights Out",
       "title_cn": "月辉消逝",
+      "titles": {
+        "zh-CN": "月辉消逝",
+        "zh-TW": "月輝熄滅",
+        "en-US": "Lunar Lights Out",
+        "ja-JP": "Lunar Lights Out",
+        "ru-RU": "Lunar Lights Out"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1798,22 +3051,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 10 个 CrescentRay",
+        "description": "击杀 10 个 新月鳐",
         "parameters": {
           "enemy": "CrescentRay",
           "count": "10"
         },
-        "description_en": "Kill 10 CrescentRay"
+        "description_en": "Kill 10 Crescent Ray",
+        "descriptions": {
+          "zh-CN": "击杀 10 个 新月鳐",
+          "zh-TW": "擊殺 10 個 新月鰩",
+          "en-US": "Kill 10 Crescent Ray",
+          "ja-JP": "三日月のエイ を 10 体倒す",
+          "ru-RU": "Убить Полумесячный скат: 10"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Cosmic Helmet",
+          "description": "解锁配方: 宇宙头盔",
           "parameters": {
             "recipe": "Cosmic Helmet",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Cosmic Helmet"
+          "description_en": "Unlock recipe: Cosmic Helmet",
+          "descriptions": {
+            "zh-CN": "解锁配方: 宇宙头盔",
+            "zh-TW": "解鎖配方: 宇宙頭盔",
+            "en-US": "Unlock recipe: Cosmic Helmet",
+            "ja-JP": "レシピ解放: Cosmic Helmet",
+            "ru-RU": "Открыть рецепт: Космический шлем"
+          }
         }
       ]
     },
@@ -1821,6 +3088,13 @@
       "id": "Combat_039",
       "title": "Whale, That Escalated Quickly",
       "title_cn": "鲸然闹大了",
+      "titles": {
+        "zh-CN": "鲸然闹大了",
+        "zh-TW": "鯨然鬧大了",
+        "en-US": "Whale, That Escalated Quickly",
+        "ja-JP": "Whale, That Escalated Quickly",
+        "ru-RU": "Whale, That Escalated Quickly"
+      },
       "category": "Combat",
       "category_id": 2,
       "hidden": false,
@@ -1828,22 +3102,36 @@
       "npc": null,
       "requirement": {
         "type": "kill",
-        "description": "击杀 1 个 OrbisFelix",
+        "description": "击杀 1 个 奥比斯·菲利克斯",
         "parameters": {
           "enemy": "OrbisFelix",
           "count": "1"
         },
-        "description_en": "Kill 1 OrbisFelix"
+        "description_en": "Kill 1 Orbis Felix",
+        "descriptions": {
+          "zh-CN": "击杀 1 个 奥比斯·菲利克斯",
+          "zh-TW": "擊殺 1 個 奧比斯·菲利克斯",
+          "en-US": "Kill 1 Orbis Felix",
+          "ja-JP": "オルビス•フェリクス を 1 体倒す",
+          "ru-RU": "Убить Орбис феликс: 1"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Cosmic Armor",
+          "description": "解锁配方: 宇宙胸甲",
           "parameters": {
             "recipe": "Cosmic Armor",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Cosmic Armor"
+          "description_en": "Unlock recipe: Cosmic Armor",
+          "descriptions": {
+            "zh-CN": "解锁配方: 宇宙胸甲",
+            "zh-TW": "解鎖配方: 宇宙胸甲",
+            "en-US": "Unlock recipe: Cosmic Armor",
+            "ja-JP": "レシピ解放: Cosmic Armor",
+            "ru-RU": "Открыть рецепт: Космическая броня"
+          }
         }
       ]
     },
@@ -1851,6 +3139,13 @@
       "id": "Collect_001",
       "title": "First Dragon",
       "title_cn": "第一条龙",
+      "titles": {
+        "zh-CN": "第一条龙",
+        "zh-TW": "第壹條龍",
+        "en-US": "First Dragon",
+        "ja-JP": "最初のドラゴン",
+        "ru-RU": "Первый дракон"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -1858,22 +3153,36 @@
       "npc": "Wizard",
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Dragon Soul",
+        "description": "收集 1 个 巨龙之魂",
         "parameters": {
           "item": "Dragon Soul",
           "count": "1"
         },
-        "description_en": "Collect 1 Dragon Soul"
+        "description_en": "Collect 1 Dragon Soul",
+        "descriptions": {
+          "zh-CN": "收集 1 个 巨龙之魂",
+          "zh-TW": "收集 1 個 巨龍之魂",
+          "en-US": "Collect 1 Dragon Soul",
+          "ja-JP": "ドラゴンソウル を 1 個収集",
+          "ru-RU": "Собрать Душа дракона: 1"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Diamond x2",
+          "description": "钻石 x2",
           "parameters": {
             "item": "Diamond",
             "count": "2"
           },
-          "description_en": "Diamond x2"
+          "description_en": "Diamond x2",
+          "descriptions": {
+            "zh-CN": "钻石 x2",
+            "zh-TW": "鉆石 x2",
+            "en-US": "Diamond x2",
+            "ja-JP": "ダイヤモンド x2",
+            "ru-RU": "Диаманты x2"
+          }
         }
       ]
     },
@@ -1881,6 +3190,13 @@
       "id": "Collect_002",
       "title": "Driver",
       "title_cn": "司机",
+      "titles": {
+        "zh-CN": "司机",
+        "zh-TW": "司機",
+        "en-US": "Driver",
+        "ja-JP": "運転手",
+        "ru-RU": "Водитель"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -1888,22 +3204,36 @@
       "npc": "Viking",
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Car",
+        "description": "收集 1 个 汽车",
         "parameters": {
           "item": "Car",
           "count": "1"
         },
-        "description_en": "Collect 1 Car"
+        "description_en": "Collect 1 Car",
+        "descriptions": {
+          "zh-CN": "收集 1 个 汽车",
+          "zh-TW": "收集 1 個 汽車",
+          "en-US": "Collect 1 Car",
+          "ja-JP": "車 を 1 個収集",
+          "ru-RU": "Собрать Автомобиль: 1"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Diamond x10",
+          "description": "钻石 x10",
           "parameters": {
             "item": "Diamond",
             "count": "10"
           },
-          "description_en": "Diamond x10"
+          "description_en": "Diamond x10",
+          "descriptions": {
+            "zh-CN": "钻石 x10",
+            "zh-TW": "鉆石 x10",
+            "en-US": "Diamond x10",
+            "ja-JP": "ダイヤモンド x10",
+            "ru-RU": "Диаманты x10"
+          }
         }
       ]
     },
@@ -1911,6 +3241,13 @@
       "id": "Collect_003",
       "title": "Slippery Lizard",
       "title_cn": "狡滑的蜥蜴",
+      "titles": {
+        "zh-CN": "狡滑的蜥蜴",
+        "zh-TW": "狡滑的蜥蜴",
+        "en-US": "Slippery Lizard",
+        "ja-JP": "滑りやすいトカゲ",
+        "ru-RU": "Скользкий ящер"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -1918,22 +3255,36 @@
       "npc": "Viking",
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Rainbow Basilisk Soul",
+        "description": "收集 1 个 彩虹蛇怪之魂",
         "parameters": {
           "item": "Rainbow Basilisk Soul",
           "count": "1"
         },
-        "description_en": "Collect 1 Rainbow Basilisk Soul"
+        "description_en": "Collect 1 Rainbow Basilisk Soul",
+        "descriptions": {
+          "zh-CN": "收集 1 个 彩虹蛇怪之魂",
+          "zh-TW": "收集 1 個 彩虹蛇怪之魂",
+          "en-US": "Collect 1 Rainbow Basilisk Soul",
+          "ja-JP": "レインボーバジリスクソウル を 1 個収集",
+          "ru-RU": "Собрать Душа радужного василиска: 1"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Diamond x20",
+          "description": "钻石 x20",
           "parameters": {
             "item": "Diamond",
             "count": "20"
           },
-          "description_en": "Diamond x20"
+          "description_en": "Diamond x20",
+          "descriptions": {
+            "zh-CN": "钻石 x20",
+            "zh-TW": "鉆石 x20",
+            "en-US": "Diamond x20",
+            "ja-JP": "ダイヤモンド x20",
+            "ru-RU": "Диаманты x20"
+          }
         }
       ]
     },
@@ -1941,6 +3292,13 @@
       "id": "Collect_004",
       "title": "Viking legacy",
       "title_cn": "维京遗产",
+      "titles": {
+        "zh-CN": "维京遗产",
+        "zh-TW": "維京遺產",
+        "en-US": "Viking legacy",
+        "ja-JP": "海賊の遺産",
+        "ru-RU": "Наследие викингов"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -1948,22 +3306,36 @@
       "npc": "Viking",
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Viking Boat",
+        "description": "收集 1 个 维京船",
         "parameters": {
           "item": "Viking Boat",
           "count": "1"
         },
-        "description_en": "Collect 1 Viking Boat"
+        "description_en": "Collect 1 Viking Boat",
+        "descriptions": {
+          "zh-CN": "收集 1 个 维京船",
+          "zh-TW": "收集 1 個 維京船",
+          "en-US": "Collect 1 Viking Boat",
+          "ja-JP": "バイキング船 を 1 個収集",
+          "ru-RU": "Собрать Корабль викингов: 1"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Diamond x10",
+          "description": "钻石 x10",
           "parameters": {
             "item": "Diamond",
             "count": "10"
           },
-          "description_en": "Diamond x10"
+          "description_en": "Diamond x10",
+          "descriptions": {
+            "zh-CN": "钻石 x10",
+            "zh-TW": "鉆石 x10",
+            "en-US": "Diamond x10",
+            "ja-JP": "ダイヤモンド x10",
+            "ru-RU": "Диаманты x10"
+          }
         }
       ]
     },
@@ -1971,6 +3343,13 @@
       "id": "Collect_005",
       "title": "Astronaut",
       "title_cn": "宇航员",
+      "titles": {
+        "zh-CN": "宇航员",
+        "zh-TW": "宇航員",
+        "en-US": "Astronaut",
+        "ja-JP": "宇宙飛行士",
+        "ru-RU": "Астронавт"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -1978,22 +3357,36 @@
       "npc": "FemaleWarrior",
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Space Suit",
+        "description": "收集 1 个 宇航头盔",
         "parameters": {
           "item": "Space Suit",
           "count": "1"
         },
-        "description_en": "Collect 1 Space Suit"
+        "description_en": "Collect 1 Space Suit",
+        "descriptions": {
+          "zh-CN": "收集 1 个 宇航头盔",
+          "zh-TW": "收集 1 個 宇航頭盔",
+          "en-US": "Collect 1 Space Suit",
+          "ja-JP": "Space Suit を 1 個収集",
+          "ru-RU": "Собрать Скафандр: 1"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Diamond x20",
+          "description": "钻石 x20",
           "parameters": {
             "item": "Diamond",
             "count": "20"
           },
-          "description_en": "Diamond x20"
+          "description_en": "Diamond x20",
+          "descriptions": {
+            "zh-CN": "钻石 x20",
+            "zh-TW": "鉆石 x20",
+            "en-US": "Diamond x20",
+            "ja-JP": "ダイヤモンド x20",
+            "ru-RU": "Диаманты x20"
+          }
         }
       ]
     },
@@ -2001,6 +3394,13 @@
       "id": "Collect_006",
       "title": "Fire Essence",
       "title_cn": "火焰精华",
+      "titles": {
+        "zh-CN": "火焰精华",
+        "zh-TW": "火焰精華",
+        "en-US": "Fire Essence",
+        "ja-JP": "ファイアエッセンス",
+        "ru-RU": "Огненная сущность"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2008,22 +3408,36 @@
       "npc": "FemaleWarrior",
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Onyx Soul",
+        "description": "收集 1 个 菲尼克斯之魂",
         "parameters": {
           "item": "Onyx Soul",
           "count": "1"
         },
-        "description_en": "Collect 1 Onyx Soul"
+        "description_en": "Collect 1 Onyx Soul",
+        "descriptions": {
+          "zh-CN": "收集 1 个 菲尼克斯之魂",
+          "zh-TW": "收集 1 個 鳳凰之魂",
+          "en-US": "Collect 1 Onyx Soul",
+          "ja-JP": "Onyx Soul を 1 個収集",
+          "ru-RU": "Собрать Душа Оникса: 1"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Diamond x30",
+          "description": "钻石 x30",
           "parameters": {
             "item": "Diamond",
             "count": "30"
           },
-          "description_en": "Diamond x30"
+          "description_en": "Diamond x30",
+          "descriptions": {
+            "zh-CN": "钻石 x30",
+            "zh-TW": "鉆石 x30",
+            "en-US": "Diamond x30",
+            "ja-JP": "ダイヤモンド x30",
+            "ru-RU": "Диаманты x30"
+          }
         }
       ]
     },
@@ -2031,6 +3445,13 @@
       "id": "Collect_007",
       "title": "World Breaker",
       "title_cn": "世界破坏者",
+      "titles": {
+        "zh-CN": "世界破坏者",
+        "zh-TW": "世界破壞者",
+        "en-US": "World Breaker",
+        "ja-JP": "ハンマーの使い手",
+        "ru-RU": "Разрушитель миров"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2038,22 +3459,36 @@
       "npc": "FemaleWarrior",
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 World Breaker",
+        "description": "收集 1 个 世界破坏者",
         "parameters": {
           "item": "World Breaker",
           "count": "1"
         },
-        "description_en": "Collect 1 World Breaker"
+        "description_en": "Collect 1 World Breaker",
+        "descriptions": {
+          "zh-CN": "收集 1 个 世界破坏者",
+          "zh-TW": "收集 1 個 世界崩解者",
+          "en-US": "Collect 1 World Breaker",
+          "ja-JP": "World Breaker を 1 個収集",
+          "ru-RU": "Собрать Разрушитель миров: 1"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Diamond x20",
+          "description": "钻石 x20",
           "parameters": {
             "item": "Diamond",
             "count": "20"
           },
-          "description_en": "Diamond x20"
+          "description_en": "Diamond x20",
+          "descriptions": {
+            "zh-CN": "钻石 x20",
+            "zh-TW": "鉆石 x20",
+            "en-US": "Diamond x20",
+            "ja-JP": "ダイヤモンド x20",
+            "ru-RU": "Диаманты x20"
+          }
         }
       ]
     },
@@ -2061,6 +3496,13 @@
       "id": "Collect_008",
       "title": "Sandman",
       "title_cn": "沙人",
+      "titles": {
+        "zh-CN": "沙人",
+        "zh-TW": "沙人",
+        "en-US": "Sandman",
+        "ja-JP": "眠りの精サンドマン",
+        "ru-RU": "Песочный человек"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2068,22 +3510,36 @@
       "npc": "Viking",
       "requirement": {
         "type": "collect",
-        "description": "收集 1000 个 Sand",
+        "description": "收集 1000 个 沙子",
         "parameters": {
           "item": "Sand",
           "count": "1000"
         },
-        "description_en": "Collect 1000 Sand"
+        "description_en": "Collect 1000 Sand",
+        "descriptions": {
+          "zh-CN": "收集 1000 个 沙子",
+          "zh-TW": "收集 1000 個 沙子",
+          "en-US": "Collect 1000 Sand",
+          "ja-JP": "砂 を 1000 個収集",
+          "ru-RU": "Собрать Песок: 1000"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Diamond x20",
+          "description": "钻石 x20",
           "parameters": {
             "item": "Diamond",
             "count": "20"
           },
-          "description_en": "Diamond x20"
+          "description_en": "Diamond x20",
+          "descriptions": {
+            "zh-CN": "钻石 x20",
+            "zh-TW": "鉆石 x20",
+            "en-US": "Diamond x20",
+            "ja-JP": "ダイヤモンド x20",
+            "ru-RU": "Диаманты x20"
+          }
         }
       ]
     },
@@ -2091,6 +3547,13 @@
       "id": "Collect_009",
       "title": "Get Off My Lawn",
       "title_cn": "别碰我的地盘",
+      "titles": {
+        "zh-CN": "别碰我的地盘",
+        "zh-TW": "別碰我的地盤",
+        "en-US": "Get Off My Lawn",
+        "ja-JP": "Get Off My Lawn",
+        "ru-RU": "Убирайся с моей территории"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2098,22 +3561,36 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 10 个 Sentinel's Branch",
+        "description": "收集 10 个 哨兵灵木",
         "parameters": {
           "item": "Sentinel's Branch",
           "count": "10"
         },
-        "description_en": "Collect 10 Sentinel's Branch"
+        "description_en": "Collect 10 Sentinel's Branch",
+        "descriptions": {
+          "zh-CN": "收集 10 个 哨兵灵木",
+          "zh-TW": "收集 10 個 哨兵靈木",
+          "en-US": "Collect 10 Sentinel's Branch",
+          "ja-JP": "Sentinel's Branch を 10 個収集",
+          "ru-RU": "Собрать Ветвь Стража: 10"
+        }
       },
       "rewards": [
         {
           "type": "item",
-          "description": "Raven Wing x10",
+          "description": "乌鸦羽翼 x10",
           "parameters": {
             "item": "Raven Wing",
             "count": "10"
           },
-          "description_en": "Raven Wing x10"
+          "description_en": "Raven Feather x10",
+          "descriptions": {
+            "zh-CN": "乌鸦羽翼 x10",
+            "zh-TW": "烏鴉羽翼 x10",
+            "en-US": "Raven Feather x10",
+            "ja-JP": "カラスの羽 x10",
+            "ru-RU": "Перо ворона x10"
+          }
         }
       ]
     },
@@ -2121,6 +3598,13 @@
       "id": "Collect_010",
       "title": "Naughty Christmas",
       "title_cn": "调皮圣诞节",
+      "titles": {
+        "zh-CN": "调皮圣诞节",
+        "zh-TW": "調皮聖誕節",
+        "en-US": "Naughty Christmas",
+        "ja-JP": "Naughty Christmas",
+        "ru-RU": "Озорное Рождество"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2128,12 +3612,19 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 50 个 Coal Ore",
+        "description": "收集 50 个 煤炭矿石",
         "parameters": {
           "item": "Coal Ore",
           "count": "50"
         },
-        "description_en": "Collect 50 Coal Ore"
+        "description_en": "Collect 50 Coal Ore",
+        "descriptions": {
+          "zh-CN": "收集 50 个 煤炭矿石",
+          "zh-TW": "收集 50 個 煤炭礦石",
+          "en-US": "Collect 50 Coal Ore",
+          "ja-JP": "石炭鉱石 を 50 個収集",
+          "ru-RU": "Собрать Угольная руда: 50"
+        }
       },
       "rewards": [
         {
@@ -2142,7 +3633,14 @@
           "parameters": {
             "exp": "10"
           },
-          "description_en": "Experience +10"
+          "description_en": "Experience +10",
+          "descriptions": {
+            "zh-CN": "经验值 +10",
+            "zh-TW": "經驗值 +10",
+            "en-US": "Experience +10",
+            "ja-JP": "経験値 +10",
+            "ru-RU": "Опыт +10"
+          }
         }
       ]
     },
@@ -2150,6 +3648,13 @@
       "id": "Collect_011",
       "title": "Iron Collector",
       "title_cn": "钢铁收集者",
+      "titles": {
+        "zh-CN": "钢铁收集者",
+        "zh-TW": "鋼鐵收集者",
+        "en-US": "Iron Collector",
+        "ja-JP": "Iron Collector",
+        "ru-RU": "Коллекционер железа"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2157,12 +3662,19 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 50 个 Iron Ore",
+        "description": "收集 50 个 铁矿石",
         "parameters": {
           "item": "Iron Ore",
           "count": "50"
         },
-        "description_en": "Collect 50 Iron Ore"
+        "description_en": "Collect 50 Iron Ore",
+        "descriptions": {
+          "zh-CN": "收集 50 个 铁矿石",
+          "zh-TW": "收集 50 個 鐵礦",
+          "en-US": "Collect 50 Iron Ore",
+          "ja-JP": "鉄鉱石 を 50 個収集",
+          "ru-RU": "Собрать Железная руда: 50"
+        }
       },
       "rewards": [
         {
@@ -2171,7 +3683,14 @@
           "parameters": {
             "exp": "25"
           },
-          "description_en": "Experience +25"
+          "description_en": "Experience +25",
+          "descriptions": {
+            "zh-CN": "经验值 +25",
+            "zh-TW": "經驗值 +25",
+            "en-US": "Experience +25",
+            "ja-JP": "経験値 +25",
+            "ru-RU": "Опыт +25"
+          }
         }
       ]
     },
@@ -2179,6 +3698,13 @@
       "id": "Collect_012",
       "title": "Gold Digger",
       "title_cn": "淘金者",
+      "titles": {
+        "zh-CN": "淘金者",
+        "zh-TW": "黃金挖掘者",
+        "en-US": "Gold Digger",
+        "ja-JP": "Gold Digger",
+        "ru-RU": "Золотоискатель"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2186,12 +3712,19 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 50 个 Gold Ore",
+        "description": "收集 50 个 金矿石",
         "parameters": {
           "item": "Gold Ore",
           "count": "50"
         },
-        "description_en": "Collect 50 Gold Ore"
+        "description_en": "Collect 50 Gold Ore",
+        "descriptions": {
+          "zh-CN": "收集 50 个 金矿石",
+          "zh-TW": "收集 50 個 金礦",
+          "en-US": "Collect 50 Gold Ore",
+          "ja-JP": "金鉱石 を 50 個収集",
+          "ru-RU": "Собрать Золотая руда: 50"
+        }
       },
       "rewards": [
         {
@@ -2200,14 +3733,28 @@
           "parameters": {
             "exp": "50"
           },
-          "description_en": "Experience +50"
+          "description_en": "Experience +50",
+          "descriptions": {
+            "zh-CN": "经验值 +50",
+            "zh-TW": "經驗值 +50",
+            "en-US": "Experience +50",
+            "ja-JP": "経験値 +50",
+            "ru-RU": "Опыт +50"
+          }
         }
       ]
     },
     {
       "id": "Collect_013",
       "title": "Ruby Jeweler",
-      "title_cn": "红宝石工匠",
+      "title_cn": "红水晶工匠",
+      "titles": {
+        "zh-CN": "红水晶工匠",
+        "zh-TW": "紅寶石工匠",
+        "en-US": "Ruby Jeweler",
+        "ja-JP": "Ruby Jeweler",
+        "ru-RU": "Ювелир рубинов"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2215,12 +3762,19 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 50 个 Red Crystals",
+        "description": "收集 50 个 红水晶",
         "parameters": {
           "item": "Red Crystals",
           "count": "50"
         },
-        "description_en": "Collect 50 Red Crystals"
+        "description_en": "Collect 50 Ruby Ore",
+        "descriptions": {
+          "zh-CN": "收集 50 个 红水晶",
+          "zh-TW": "收集 50 個 紅寶石",
+          "en-US": "Collect 50 Ruby Ore",
+          "ja-JP": "ルビー を 50 個収集",
+          "ru-RU": "Собрать Рубины: 50"
+        }
       },
       "rewards": [
         {
@@ -2229,14 +3783,28 @@
           "parameters": {
             "exp": "50"
           },
-          "description_en": "Experience +50"
+          "description_en": "Experience +50",
+          "descriptions": {
+            "zh-CN": "经验值 +50",
+            "zh-TW": "經驗值 +50",
+            "en-US": "Experience +50",
+            "ja-JP": "経験値 +50",
+            "ru-RU": "Опыт +50"
+          }
         }
       ]
     },
     {
       "id": "Collect_014",
       "title": "Sapphire Jeweler",
-      "title_cn": "蓝宝石工匠",
+      "title_cn": "蓝水晶工匠",
+      "titles": {
+        "zh-CN": "蓝水晶工匠",
+        "zh-TW": "藍寶石工匠",
+        "en-US": "Sapphire Jeweler",
+        "ja-JP": "Sapphire Jeweler",
+        "ru-RU": "Ювелир сапфиров"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2244,12 +3812,19 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 50 个 Blue Crystals",
+        "description": "收集 50 个 蓝水晶",
         "parameters": {
           "item": "Blue Crystals",
           "count": "50"
         },
-        "description_en": "Collect 50 Blue Crystals"
+        "description_en": "Collect 50 Sapphire Ore",
+        "descriptions": {
+          "zh-CN": "收集 50 个 蓝水晶",
+          "zh-TW": "收集 50 個 藍寶石",
+          "en-US": "Collect 50 Sapphire Ore",
+          "ja-JP": "サファイア を 50 個収集",
+          "ru-RU": "Собрать Сапфиры: 50"
+        }
       },
       "rewards": [
         {
@@ -2258,14 +3833,28 @@
           "parameters": {
             "exp": "50"
           },
-          "description_en": "Experience +50"
+          "description_en": "Experience +50",
+          "descriptions": {
+            "zh-CN": "经验值 +50",
+            "zh-TW": "經驗值 +50",
+            "en-US": "Experience +50",
+            "ja-JP": "経験値 +50",
+            "ru-RU": "Опыт +50"
+          }
         }
       ]
     },
     {
       "id": "Collect_015",
       "title": "Emerald Jeweler",
-      "title_cn": "绿宝石工匠",
+      "title_cn": "翡翠工匠",
+      "titles": {
+        "zh-CN": "翡翠工匠",
+        "zh-TW": "綠寶石工匠",
+        "en-US": "Emerald Jeweler",
+        "ja-JP": "Emerald Jeweler",
+        "ru-RU": "Ювелир изумрудов"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2273,12 +3862,19 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 50 个 Green Fluorite",
+        "description": "收集 50 个 翡翠",
         "parameters": {
           "item": "Green Fluorite",
           "count": "50"
         },
-        "description_en": "Collect 50 Green Fluorite"
+        "description_en": "Collect 50 Emerald Ore",
+        "descriptions": {
+          "zh-CN": "收集 50 个 翡翠",
+          "zh-TW": "收集 50 個 翡翠",
+          "en-US": "Collect 50 Emerald Ore",
+          "ja-JP": "エメラルド原石 を 50 個収集",
+          "ru-RU": "Собрать Изумрудная руда: 50"
+        }
       },
       "rewards": [
         {
@@ -2287,7 +3883,14 @@
           "parameters": {
             "exp": "50"
           },
-          "description_en": "Experience +50"
+          "description_en": "Experience +50",
+          "descriptions": {
+            "zh-CN": "经验值 +50",
+            "zh-TW": "經驗值 +50",
+            "en-US": "Experience +50",
+            "ja-JP": "経験値 +50",
+            "ru-RU": "Опыт +50"
+          }
         }
       ]
     },
@@ -2295,6 +3898,13 @@
       "id": "Collect_016",
       "title": "Sky Miner",
       "title_cn": "天堂矿工",
+      "titles": {
+        "zh-CN": "天堂矿工",
+        "zh-TW": "天堂礦工",
+        "en-US": "Sky Miner",
+        "ja-JP": "Sky Miner",
+        "ru-RU": "Небесный шахтёр"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2302,12 +3912,19 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 50 个 Klorium",
+        "description": "收集 50 个 辉石",
         "parameters": {
           "item": "Klorium",
           "count": "50"
         },
-        "description_en": "Collect 50 Klorium"
+        "description_en": "Collect 50 Klorium",
+        "descriptions": {
+          "zh-CN": "收集 50 个 辉石",
+          "zh-TW": "收集 50 個 輝石",
+          "en-US": "Collect 50 Klorium",
+          "ja-JP": "クロリウム を 50 個収集",
+          "ru-RU": "Собрать Клориум: 50"
+        }
       },
       "rewards": [
         {
@@ -2316,7 +3933,14 @@
           "parameters": {
             "exp": "50"
           },
-          "description_en": "Experience +50"
+          "description_en": "Experience +50",
+          "descriptions": {
+            "zh-CN": "经验值 +50",
+            "zh-TW": "經驗值 +50",
+            "en-US": "Experience +50",
+            "ja-JP": "経験値 +50",
+            "ru-RU": "Опыт +50"
+          }
         }
       ]
     },
@@ -2324,6 +3948,13 @@
       "id": "Collect_017",
       "title": "Cryptonite Collector",
       "title_cn": "氪石收集者",
+      "titles": {
+        "zh-CN": "氪石收集者",
+        "zh-TW": "氪石收集者",
+        "en-US": "Cryptonite Collector",
+        "ja-JP": "Cryptonite Collector",
+        "ru-RU": "Коллекционер криптонита"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2331,12 +3962,19 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 50 个 Cryptonite",
+        "description": "收集 50 个 氪石",
         "parameters": {
           "item": "Cryptonite",
           "count": "50"
         },
-        "description_en": "Collect 50 Cryptonite"
+        "description_en": "Collect 50 Cryptonite",
+        "descriptions": {
+          "zh-CN": "收集 50 个 氪石",
+          "zh-TW": "收集 50 個 氪石",
+          "en-US": "Collect 50 Cryptonite",
+          "ja-JP": "クリプトナイト を 50 個収集",
+          "ru-RU": "Собрать Криптонит: 50"
+        }
       },
       "rewards": [
         {
@@ -2345,7 +3983,14 @@
           "parameters": {
             "exp": "50"
           },
-          "description_en": "Experience +50"
+          "description_en": "Experience +50",
+          "descriptions": {
+            "zh-CN": "经验值 +50",
+            "zh-TW": "經驗值 +50",
+            "en-US": "Experience +50",
+            "ja-JP": "経験値 +50",
+            "ru-RU": "Опыт +50"
+          }
         }
       ]
     },
@@ -2353,6 +3998,13 @@
       "id": "Collect_018",
       "title": "Obtainable",
       "title_cn": "可收集的",
+      "titles": {
+        "zh-CN": "可收集的",
+        "zh-TW": "可收集的",
+        "en-US": "Obtainable",
+        "ja-JP": "Obtainable",
+        "ru-RU": "Невозможное возможно"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2360,12 +4012,19 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 50 个 Unobtainium",
+        "description": "收集 50 个 难得素",
         "parameters": {
           "item": "Unobtainium",
           "count": "50"
         },
-        "description_en": "Collect 50 Unobtainium"
+        "description_en": "Collect 50 Unobtainium",
+        "descriptions": {
+          "zh-CN": "收集 50 个 难得素",
+          "zh-TW": "收集 50 個 難得素",
+          "en-US": "Collect 50 Unobtainium",
+          "ja-JP": "アンオブタイニウム を 50 個収集",
+          "ru-RU": "Собрать Анобтаиниум: 50"
+        }
       },
       "rewards": [
         {
@@ -2374,7 +4033,14 @@
           "parameters": {
             "exp": "100"
           },
-          "description_en": "Experience +100"
+          "description_en": "Experience +100",
+          "descriptions": {
+            "zh-CN": "经验值 +100",
+            "zh-TW": "經驗值 +100",
+            "en-US": "Experience +100",
+            "ja-JP": "経験値 +100",
+            "ru-RU": "Опыт +100"
+          }
         }
       ]
     },
@@ -2382,6 +4048,13 @@
       "id": "Collect_019",
       "title": "Amber Essence",
       "title_cn": "琥珀精华",
+      "titles": {
+        "zh-CN": "琥珀精华",
+        "zh-TW": "琥珀精華",
+        "en-US": "Amber Essence",
+        "ja-JP": "Amber Essence",
+        "ru-RU": "Янтарная эссенция"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2389,12 +4062,19 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 50 个 Amber",
+        "description": "收集 50 个 琥珀",
         "parameters": {
           "item": "Amber",
           "count": "50"
         },
-        "description_en": "Collect 50 Amber"
+        "description_en": "Collect 50 Amber",
+        "descriptions": {
+          "zh-CN": "收集 50 个 琥珀",
+          "zh-TW": "收集 50 個 琥珀",
+          "en-US": "Collect 50 Amber",
+          "ja-JP": "琥珀 を 50 個収集",
+          "ru-RU": "Собрать Янтарь: 50"
+        }
       },
       "rewards": [
         {
@@ -2403,7 +4083,14 @@
           "parameters": {
             "exp": "150"
           },
-          "description_en": "Experience +150"
+          "description_en": "Experience +150",
+          "descriptions": {
+            "zh-CN": "经验值 +150",
+            "zh-TW": "經驗值 +150",
+            "en-US": "Experience +150",
+            "ja-JP": "経験値 +150",
+            "ru-RU": "Опыт +150"
+          }
         }
       ]
     },
@@ -2411,6 +4098,13 @@
       "id": "Collect_020",
       "title": "Petrified Egg",
       "title_cn": "石化蛋",
+      "titles": {
+        "zh-CN": "石化蛋",
+        "zh-TW": "石化蛋",
+        "en-US": "Petrified Egg",
+        "ja-JP": "卵の化石",
+        "ru-RU": "Окаменелое яйцо"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2418,12 +4112,19 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Dragon Egg",
+        "description": "收集 1 个 龙蛋",
         "parameters": {
           "item": "Dragon Egg",
           "count": "1"
         },
-        "description_en": "Collect 1 Dragon Egg"
+        "description_en": "Collect 1 Dragon Egg",
+        "descriptions": {
+          "zh-CN": "收集 1 个 龙蛋",
+          "zh-TW": "收集 1 個 龍蛋",
+          "en-US": "Collect 1 Dragon Egg",
+          "ja-JP": "竜の卵 を 1 個収集",
+          "ru-RU": "Собрать Яйцо дракона: 1"
+        }
       },
       "rewards": [
         {
@@ -2432,7 +4133,14 @@
           "parameters": {
             "exp": "500"
           },
-          "description_en": "Experience +500"
+          "description_en": "Experience +500",
+          "descriptions": {
+            "zh-CN": "经验值 +500",
+            "zh-TW": "經驗值 +500",
+            "en-US": "Experience +500",
+            "ja-JP": "経験値 +500",
+            "ru-RU": "Опыт +500"
+          }
         }
       ]
     },
@@ -2440,6 +4148,13 @@
       "id": "Collect_021",
       "title": "Scavenger Hunter",
       "title_cn": "拾荒猎人",
+      "titles": {
+        "zh-CN": "拾荒猎人",
+        "zh-TW": "拾荒獵人",
+        "en-US": "Scavenger Hunter",
+        "ja-JP": "Scavenger Hunter",
+        "ru-RU": "Кладоискатель"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2447,12 +4162,19 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Miracle Stone",
+        "description": "收集 1 个 奇迹之石",
         "parameters": {
           "item": "Miracle Stone",
           "count": "1"
         },
-        "description_en": "Collect 1 Miracle Stone"
+        "description_en": "Collect 1 Miracle Stone",
+        "descriptions": {
+          "zh-CN": "收集 1 个 奇迹之石",
+          "zh-TW": "收集 1 個 奇跡之石",
+          "en-US": "Collect 1 Miracle Stone",
+          "ja-JP": "Miracle Stone を 1 個収集",
+          "ru-RU": "Собрать Чудо камень: 1"
+        }
       },
       "rewards": [
         {
@@ -2461,7 +4183,14 @@
           "parameters": {
             "exp": "500"
           },
-          "description_en": "Experience +500"
+          "description_en": "Experience +500",
+          "descriptions": {
+            "zh-CN": "经验值 +500",
+            "zh-TW": "經驗值 +500",
+            "en-US": "Experience +500",
+            "ja-JP": "経験値 +500",
+            "ru-RU": "Опыт +500"
+          }
         }
       ]
     },
@@ -2469,6 +4198,13 @@
       "id": "Collect_022",
       "title": "Treasure Hunter",
       "title_cn": "寻宝猎人",
+      "titles": {
+        "zh-CN": "寻宝猎人",
+        "zh-TW": "尋寶獵人",
+        "en-US": "Treasure Hunter",
+        "ja-JP": "Treasure Hunter",
+        "ru-RU": "Охотник за сокровищами"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2476,12 +4212,19 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Amber Bricks",
+        "description": "收集 1 个 琥珀砖",
         "parameters": {
           "item": "Amber Bricks",
           "count": "1"
         },
-        "description_en": "Collect 1 Amber Bricks"
+        "description_en": "Collect 1 Amber Bricks",
+        "descriptions": {
+          "zh-CN": "收集 1 个 琥珀砖",
+          "zh-TW": "收集 1 個 琥珀磚",
+          "en-US": "Collect 1 Amber Bricks",
+          "ja-JP": "Amber Bricks を 1 個収集",
+          "ru-RU": "Собрать Янтарные кирпичи: 1"
+        }
       },
       "rewards": [
         {
@@ -2490,7 +4233,14 @@
           "parameters": {
             "exp": "500"
           },
-          "description_en": "Experience +500"
+          "description_en": "Experience +500",
+          "descriptions": {
+            "zh-CN": "经验值 +500",
+            "zh-TW": "經驗值 +500",
+            "en-US": "Experience +500",
+            "ja-JP": "経験値 +500",
+            "ru-RU": "Опыт +500"
+          }
         }
       ]
     },
@@ -2498,6 +4248,13 @@
       "id": "Collect_023",
       "title": "Steel and skin",
       "title_cn": "钢铁与皮肤",
+      "titles": {
+        "zh-CN": "钢铁与皮肤",
+        "zh-TW": "鋼鐵與皮膚",
+        "en-US": "Steel and skin",
+        "ja-JP": "鋼と皮",
+        "ru-RU": "Сталь и кожа"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2505,22 +4262,36 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Old Dragon Armor",
+        "description": "收集 1 个 老旧的龙甲",
         "parameters": {
           "item": "Old Dragon Armor",
           "count": "1"
         },
-        "description_en": "Collect 1 Old Dragon Armor"
+        "description_en": "Collect 1 Old Dragon Armor",
+        "descriptions": {
+          "zh-CN": "收集 1 个 老旧的龙甲",
+          "zh-TW": "收集 1 個 老舊的龍甲",
+          "en-US": "Collect 1 Old Dragon Armor",
+          "ja-JP": "古びた竜の鎧 を 1 個収集",
+          "ru-RU": "Собрать Старая драконья броня: 1"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Old Dragon Armor",
+          "description": "解锁配方: 老旧的龙甲",
           "parameters": {
             "recipe": "Old Dragon Armor",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Old Dragon Armor"
+          "description_en": "Unlock recipe: Old Dragon Armor",
+          "descriptions": {
+            "zh-CN": "解锁配方: 老旧的龙甲",
+            "zh-TW": "解鎖配方: 老舊的龍甲",
+            "en-US": "Unlock recipe: Old Dragon Armor",
+            "ja-JP": "レシピ解放: 古びた竜の鎧",
+            "ru-RU": "Открыть рецепт: Старая драконья броня"
+          }
         }
       ]
     },
@@ -2528,6 +4299,13 @@
       "id": "Collect_024",
       "title": "Fire steel",
       "title_cn": "打火石",
+      "titles": {
+        "zh-CN": "打火石",
+        "zh-TW": "打火石",
+        "en-US": "Fire steel",
+        "ja-JP": "燃えさかる鋼",
+        "ru-RU": "Огненная сталь"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2535,22 +4313,36 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Red Dragon Armor",
+        "description": "收集 1 个 红水晶龙甲",
         "parameters": {
           "item": "Red Dragon Armor",
           "count": "1"
         },
-        "description_en": "Collect 1 Red Dragon Armor"
+        "description_en": "Collect 1 Red Dragon Armor",
+        "descriptions": {
+          "zh-CN": "收集 1 个 红水晶龙甲",
+          "zh-TW": "收集 1 個 紅寶石龍甲",
+          "en-US": "Collect 1 Red Dragon Armor",
+          "ja-JP": "赤いドラゴンの鎧 を 1 個収集",
+          "ru-RU": "Собрать Красная драконья броня: 1"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Red Dragon Armor",
+          "description": "解锁配方: 红水晶龙甲",
           "parameters": {
             "recipe": "Red Dragon Armor",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Red Dragon Armor"
+          "description_en": "Unlock recipe: Red Dragon Armor",
+          "descriptions": {
+            "zh-CN": "解锁配方: 红水晶龙甲",
+            "zh-TW": "解鎖配方: 紅寶石龍甲",
+            "en-US": "Unlock recipe: Red Dragon Armor",
+            "ja-JP": "レシピ解放: 赤いドラゴンの鎧",
+            "ru-RU": "Открыть рецепт: Красная драконья броня"
+          }
         }
       ]
     },
@@ -2558,6 +4350,13 @@
       "id": "Collect_025",
       "title": "Cold metal",
       "title_cn": "冷金属",
+      "titles": {
+        "zh-CN": "冷金属",
+        "zh-TW": "冷金屬",
+        "en-US": "Cold metal",
+        "ja-JP": "凍てつく金属",
+        "ru-RU": "Холодный металл"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2565,22 +4364,36 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Blue Dragon Armor",
+        "description": "收集 1 个 蓝水晶龙甲",
         "parameters": {
           "item": "Blue Dragon Armor",
           "count": "1"
         },
-        "description_en": "Collect 1 Blue Dragon Armor"
+        "description_en": "Collect 1 Blue Dragon Armor",
+        "descriptions": {
+          "zh-CN": "收集 1 个 蓝水晶龙甲",
+          "zh-TW": "收集 1 個 藍寶石龍甲",
+          "en-US": "Collect 1 Blue Dragon Armor",
+          "ja-JP": "蒼いドラゴンの鎧 を 1 個収集",
+          "ru-RU": "Собрать Синяя драконья броня: 1"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Blue Dragon Armor",
+          "description": "解锁配方: 蓝水晶龙甲",
           "parameters": {
             "recipe": "Blue Dragon Armor",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Blue Dragon Armor"
+          "description_en": "Unlock recipe: Blue Dragon Armor",
+          "descriptions": {
+            "zh-CN": "解锁配方: 蓝水晶龙甲",
+            "zh-TW": "解鎖配方: 藍寶石龍甲",
+            "en-US": "Unlock recipe: Blue Dragon Armor",
+            "ja-JP": "レシピ解放: 蒼いドラゴンの鎧",
+            "ru-RU": "Открыть рецепт: Синяя драконья броня"
+          }
         }
       ]
     },
@@ -2588,6 +4401,13 @@
       "id": "Collect_026",
       "title": "Perfect forging",
       "title_cn": "完美锻造",
+      "titles": {
+        "zh-CN": "完美锻造",
+        "zh-TW": "完美鍛造",
+        "en-US": "Perfect forging",
+        "ja-JP": "完璧な鍛冶",
+        "ru-RU": "Идеальная ковка"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2595,22 +4415,36 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Emerald Dragon Armor",
+        "description": "收集 1 个 绿水晶龙甲",
         "parameters": {
           "item": "Emerald Dragon Armor",
           "count": "1"
         },
-        "description_en": "Collect 1 Emerald Dragon Armor"
+        "description_en": "Collect 1 Emerald Dragon Armor",
+        "descriptions": {
+          "zh-CN": "收集 1 个 绿水晶龙甲",
+          "zh-TW": "收集 1 個 綠寶石龍甲",
+          "en-US": "Collect 1 Emerald Dragon Armor",
+          "ja-JP": "エメラルドのドラゴンの鎧 を 1 個収集",
+          "ru-RU": "Собрать Изумрудная драконья броня: 1"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Emerald Dragon Armor",
+          "description": "解锁配方: 绿水晶龙甲",
           "parameters": {
             "recipe": "Emerald Dragon Armor",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Emerald Dragon Armor"
+          "description_en": "Unlock recipe: Emerald Dragon Armor",
+          "descriptions": {
+            "zh-CN": "解锁配方: 绿水晶龙甲",
+            "zh-TW": "解鎖配方: 綠寶石龍甲",
+            "en-US": "Unlock recipe: Emerald Dragon Armor",
+            "ja-JP": "レシピ解放: エメラルドのドラゴンの鎧",
+            "ru-RU": "Открыть рецепт: Изумрудная драконья броня"
+          }
         }
       ]
     },
@@ -2618,6 +4452,13 @@
       "id": "Collect_027",
       "title": "Piston collector",
       "title_cn": "活塞收集者",
+      "titles": {
+        "zh-CN": "活塞收集者",
+        "zh-TW": "活塞收集者",
+        "en-US": "Piston collector",
+        "ja-JP": "ガラス・コレクター",
+        "ru-RU": "Коллекционер поршней"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2625,22 +4466,36 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Piston",
+        "description": "收集 1 个 活塞",
         "parameters": {
           "item": "Piston",
           "count": "1"
         },
-        "description_en": "Collect 1 Piston"
+        "description_en": "Collect 1 Piston",
+        "descriptions": {
+          "zh-CN": "收集 1 个 活塞",
+          "zh-TW": "收集 1 個 活塞",
+          "en-US": "Collect 1 Piston",
+          "ja-JP": "ピストン を 1 個収集",
+          "ru-RU": "Собрать Поршень: 1"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Piston",
+          "description": "解锁配方: 活塞",
           "parameters": {
             "recipe": "Piston",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Piston"
+          "description_en": "Unlock recipe: Piston",
+          "descriptions": {
+            "zh-CN": "解锁配方: 活塞",
+            "zh-TW": "解鎖配方: 活塞",
+            "en-US": "Unlock recipe: Piston",
+            "ja-JP": "レシピ解放: ピストン",
+            "ru-RU": "Открыть рецепт: Поршень"
+          }
         }
       ]
     },
@@ -2648,6 +4503,13 @@
       "id": "Collect_028",
       "title": "Wood Piston collector",
       "title_cn": "木活塞收集器",
+      "titles": {
+        "zh-CN": "木活塞收集器",
+        "zh-TW": "木活塞收集器",
+        "en-US": "Wood Piston collector",
+        "ja-JP": "モーションセンサーコレクター",
+        "ru-RU": "Коллекционер деревянных поршней"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2655,22 +4517,36 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Wood Piston",
+        "description": "收集 1 个 木活塞",
         "parameters": {
           "item": "Wood Piston",
           "count": "1"
         },
-        "description_en": "Collect 1 Wood Piston"
+        "description_en": "Collect 1 Wood Piston",
+        "descriptions": {
+          "zh-CN": "收集 1 个 木活塞",
+          "zh-TW": "收集 1 個 木活塞",
+          "en-US": "Collect 1 Wood Piston",
+          "ja-JP": "Wood Piston を 1 個収集",
+          "ru-RU": "Собрать Деревянный поршень: 1"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Wood Piston",
+          "description": "解锁配方: 木活塞",
           "parameters": {
             "recipe": "Wood Piston",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Wood Piston"
+          "description_en": "Unlock recipe: Wood Piston",
+          "descriptions": {
+            "zh-CN": "解锁配方: 木活塞",
+            "zh-TW": "解鎖配方: 木活塞",
+            "en-US": "Unlock recipe: Wood Piston",
+            "ja-JP": "レシピ解放: Wood Piston",
+            "ru-RU": "Открыть рецепт: Деревянный поршень"
+          }
         }
       ]
     },
@@ -2678,6 +4554,13 @@
       "id": "Collect_029",
       "title": "Electric Torch collector",
       "title_cn": "电筒收集者",
+      "titles": {
+        "zh-CN": "电筒收集者",
+        "zh-TW": "電筒收集者",
+        "en-US": "Electric Torch collector",
+        "ja-JP": "電気トーチコレクター",
+        "ru-RU": "Коллекционер электрических фонарей"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2685,22 +4568,36 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Electric Torch",
+        "description": "收集 1 个 电灯",
         "parameters": {
           "item": "Electric Torch",
           "count": "1"
         },
-        "description_en": "Collect 1 Electric Torch"
+        "description_en": "Collect 1 Electric Torch",
+        "descriptions": {
+          "zh-CN": "收集 1 个 电灯",
+          "zh-TW": "收集 1 個 電燈",
+          "en-US": "Collect 1 Electric Torch",
+          "ja-JP": "Electric Torch を 1 個収集",
+          "ru-RU": "Собрать Электрический фонарь: 1"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Electric Torch",
+          "description": "解锁配方: 电灯",
           "parameters": {
             "recipe": "Electric Torch",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Electric Torch"
+          "description_en": "Unlock recipe: Electric Torch",
+          "descriptions": {
+            "zh-CN": "解锁配方: 电灯",
+            "zh-TW": "解鎖配方: 電燈",
+            "en-US": "Unlock recipe: Electric Torch",
+            "ja-JP": "レシピ解放: Electric Torch",
+            "ru-RU": "Открыть рецепт: Электрический фонарь"
+          }
         }
       ]
     },
@@ -2708,6 +4605,13 @@
       "id": "Collect_030",
       "title": "Light Sensor collector",
       "title_cn": "光传感器收集者",
+      "titles": {
+        "zh-CN": "光传感器收集者",
+        "zh-TW": "光傳感器收集者",
+        "en-US": "Light Sensor collector",
+        "ja-JP": "モーションセンサーコレクター",
+        "ru-RU": "Коллекционер датчиков освещения"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2715,22 +4619,36 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Light Sensor",
+        "description": "收集 1 个 光线传感器",
         "parameters": {
           "item": "Light Sensor",
           "count": "1"
         },
-        "description_en": "Collect 1 Light Sensor"
+        "description_en": "Collect 1 Light Sensor",
+        "descriptions": {
+          "zh-CN": "收集 1 个 光线传感器",
+          "zh-TW": "收集 1 個 光線傳感器",
+          "en-US": "Collect 1 Light Sensor",
+          "ja-JP": "光センサー を 1 個収集",
+          "ru-RU": "Собрать Датчик освещения: 1"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Light Sensor",
+          "description": "解锁配方: 光线传感器",
           "parameters": {
             "recipe": "Light Sensor",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Light Sensor"
+          "description_en": "Unlock recipe: Light Sensor",
+          "descriptions": {
+            "zh-CN": "解锁配方: 光线传感器",
+            "zh-TW": "解鎖配方: 光線傳感器",
+            "en-US": "Unlock recipe: Light Sensor",
+            "ja-JP": "レシピ解放: 光センサー",
+            "ru-RU": "Открыть рецепт: Датчик освещения"
+          }
         }
       ]
     },
@@ -2738,6 +4656,13 @@
       "id": "Collect_031",
       "title": "Motion Sensor collector",
       "title_cn": "运动传感器收集者",
+      "titles": {
+        "zh-CN": "运动传感器收集者",
+        "zh-TW": "運動傳感器收集者",
+        "en-US": "Motion Sensor collector",
+        "ja-JP": "モーションセンサーコレクター",
+        "ru-RU": "Коллекционер датчиков движения"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2745,22 +4670,36 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Motion Sensor",
+        "description": "收集 1 个 运动传感器",
         "parameters": {
           "item": "Motion Sensor",
           "count": "1"
         },
-        "description_en": "Collect 1 Motion Sensor"
+        "description_en": "Collect 1 Motion Sensor",
+        "descriptions": {
+          "zh-CN": "收集 1 个 运动传感器",
+          "zh-TW": "收集 1 個 運動傳感器",
+          "en-US": "Collect 1 Motion Sensor",
+          "ja-JP": "モーションセンサー を 1 個収集",
+          "ru-RU": "Собрать Датчик движения: 1"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Motion Sensor",
+          "description": "解锁配方: 运动传感器",
           "parameters": {
             "recipe": "Motion Sensor",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Motion Sensor"
+          "description_en": "Unlock recipe: Motion Sensor",
+          "descriptions": {
+            "zh-CN": "解锁配方: 运动传感器",
+            "zh-TW": "解鎖配方: 運動傳感器",
+            "en-US": "Unlock recipe: Motion Sensor",
+            "ja-JP": "レシピ解放: モーションセンサー",
+            "ru-RU": "Открыть рецепт: Датчик движения"
+          }
         }
       ]
     },
@@ -2768,6 +4707,13 @@
       "id": "Collect_032",
       "title": "Timer collector",
       "title_cn": "定时器收集者",
+      "titles": {
+        "zh-CN": "定时器收集者",
+        "zh-TW": "定時器收集者",
+        "en-US": "Timer collector",
+        "ja-JP": "ゴミ・コレクター",
+        "ru-RU": "Коллекционер таймеров"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2775,22 +4721,36 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Timer Sensor",
+        "description": "收集 1 个 计时器",
         "parameters": {
           "item": "Timer Sensor",
           "count": "1"
         },
-        "description_en": "Collect 1 Timer Sensor"
+        "description_en": "Collect 1 Timer",
+        "descriptions": {
+          "zh-CN": "收集 1 个 计时器",
+          "zh-TW": "收集 1 個 計時器",
+          "en-US": "Collect 1 Timer",
+          "ja-JP": "タイマー を 1 個収集",
+          "ru-RU": "Собрать Таймер: 1"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Timer Sensor",
+          "description": "解锁配方: 计时器",
           "parameters": {
             "recipe": "Timer Sensor",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Timer Sensor"
+          "description_en": "Unlock recipe: Timer",
+          "descriptions": {
+            "zh-CN": "解锁配方: 计时器",
+            "zh-TW": "解鎖配方: 計時器",
+            "en-US": "Unlock recipe: Timer",
+            "ja-JP": "レシピ解放: タイマー",
+            "ru-RU": "Открыть рецепт: Таймер"
+          }
         }
       ]
     },
@@ -2798,6 +4758,13 @@
       "id": "Collect_033",
       "title": "Relay collector",
       "title_cn": "继电器收集者",
+      "titles": {
+        "zh-CN": "继电器收集者",
+        "zh-TW": "繼電器收集者",
+        "en-US": "Relay collector",
+        "ja-JP": "ガラス・コレクター",
+        "ru-RU": "Коллекционер реле"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2805,22 +4772,36 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Relay Sensor",
+        "description": "收集 1 个 中继器",
         "parameters": {
           "item": "Relay Sensor",
           "count": "1"
         },
-        "description_en": "Collect 1 Relay Sensor"
+        "description_en": "Collect 1 Relay",
+        "descriptions": {
+          "zh-CN": "收集 1 个 中继器",
+          "zh-TW": "收集 1 個 中繼器",
+          "en-US": "Collect 1 Relay",
+          "ja-JP": "リレー を 1 個収集",
+          "ru-RU": "Собрать Реле: 1"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Relay Sensor",
+          "description": "解锁配方: 中继器",
           "parameters": {
             "recipe": "Relay Sensor",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Relay Sensor"
+          "description_en": "Unlock recipe: Relay",
+          "descriptions": {
+            "zh-CN": "解锁配方: 中继器",
+            "zh-TW": "解鎖配方: 中繼器",
+            "en-US": "Unlock recipe: Relay",
+            "ja-JP": "レシピ解放: リレー",
+            "ru-RU": "Открыть рецепт: Реле"
+          }
         }
       ]
     },
@@ -2828,6 +4809,13 @@
       "id": "Collect_034",
       "title": "Remote Transmitter collector",
       "title_cn": "远程发射器收集者",
+      "titles": {
+        "zh-CN": "远程发射器收集者",
+        "zh-TW": "遠程發射器收集者",
+        "en-US": "Remote Transmitter collector",
+        "ja-JP": "リモートトランスミッターコレクター",
+        "ru-RU": "Коллекционер беспроводных передатчиков"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2835,22 +4823,36 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Remote Sensor",
+        "description": "收集 1 个 发射器",
         "parameters": {
           "item": "Remote Sensor",
           "count": "1"
         },
-        "description_en": "Collect 1 Remote Sensor"
+        "description_en": "Collect 1 Transmitter",
+        "descriptions": {
+          "zh-CN": "收集 1 个 发射器",
+          "zh-TW": "收集 1 個 發射器",
+          "en-US": "Collect 1 Transmitter",
+          "ja-JP": "送信機 を 1 個収集",
+          "ru-RU": "Собрать Передатчик: 1"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Remote Sensor",
+          "description": "解锁配方: 发射器",
           "parameters": {
             "recipe": "Remote Sensor",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Remote Sensor"
+          "description_en": "Unlock recipe: Transmitter",
+          "descriptions": {
+            "zh-CN": "解锁配方: 发射器",
+            "zh-TW": "解鎖配方: 發射器",
+            "en-US": "Unlock recipe: Transmitter",
+            "ja-JP": "レシピ解放: 送信機",
+            "ru-RU": "Открыть рецепт: Передатчик"
+          }
         }
       ]
     },
@@ -2858,6 +4860,13 @@
       "id": "Collect_035",
       "title": "Controller collector",
       "title_cn": "控制器收集者",
+      "titles": {
+        "zh-CN": "控制器收集者",
+        "zh-TW": "控制器收集者",
+        "en-US": "Controller collector",
+        "ja-JP": "モーションセンサーコレクター",
+        "ru-RU": "Коллекционер модулей управления"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2865,22 +4874,36 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Relay Controller",
+        "description": "收集 1 个 控制器",
         "parameters": {
           "item": "Relay Controller",
           "count": "1"
         },
-        "description_en": "Collect 1 Relay Controller"
+        "description_en": "Collect 1 Controller",
+        "descriptions": {
+          "zh-CN": "收集 1 个 控制器",
+          "zh-TW": "收集 1 個 控制器",
+          "en-US": "Collect 1 Controller",
+          "ja-JP": "コントローラ を 1 個収集",
+          "ru-RU": "Собрать Блок управления: 1"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Relay Controller",
+          "description": "解锁配方: 控制器",
           "parameters": {
             "recipe": "Relay Controller",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Relay Controller"
+          "description_en": "Unlock recipe: Controller",
+          "descriptions": {
+            "zh-CN": "解锁配方: 控制器",
+            "zh-TW": "解鎖配方: 控制器",
+            "en-US": "Unlock recipe: Controller",
+            "ja-JP": "レシピ解放: コントローラ",
+            "ru-RU": "Открыть рецепт: Блок управления"
+          }
         }
       ]
     },
@@ -2888,6 +4911,13 @@
       "id": "Collect_036",
       "title": "Variable Resistor collector",
       "title_cn": "可变电阻收集者",
+      "titles": {
+        "zh-CN": "可变电阻收集者",
+        "zh-TW": "可變電阻收集者",
+        "en-US": "Variable Resistor collector",
+        "ja-JP": "モーションセンサーコレクター",
+        "ru-RU": "Коллекционер переменных резисторов"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2895,22 +4925,36 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Variable Resistor",
+        "description": "收集 1 个 电位器",
         "parameters": {
           "item": "Variable Resistor",
           "count": "1"
         },
-        "description_en": "Collect 1 Variable Resistor"
+        "description_en": "Collect 1 Variable Resistor",
+        "descriptions": {
+          "zh-CN": "收集 1 个 电位器",
+          "zh-TW": "收集 1 個 電位器",
+          "en-US": "Collect 1 Variable Resistor",
+          "ja-JP": "可変抵抗器 を 1 個収集",
+          "ru-RU": "Собрать Переменный резистор: 1"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Variable Resistor",
+          "description": "解锁配方: 电位器",
           "parameters": {
             "recipe": "Variable Resistor",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Variable Resistor"
+          "description_en": "Unlock recipe: Variable Resistor",
+          "descriptions": {
+            "zh-CN": "解锁配方: 电位器",
+            "zh-TW": "解鎖配方: 電位器",
+            "en-US": "Unlock recipe: Variable Resistor",
+            "ja-JP": "レシピ解放: 可変抵抗器",
+            "ru-RU": "Открыть рецепт: Переменный резистор"
+          }
         }
       ]
     },
@@ -2918,6 +4962,13 @@
       "id": "Collect_037",
       "title": "Diode collector",
       "title_cn": "二极管收集者",
+      "titles": {
+        "zh-CN": "二极管收集者",
+        "zh-TW": "二極管收集者",
+        "en-US": "Diode collector",
+        "ja-JP": "ゴミ・コレクター",
+        "ru-RU": "Коллекционер диодов"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -2925,22 +4976,36 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Diode",
+        "description": "收集 1 个 二极管",
         "parameters": {
           "item": "Diode",
           "count": "1"
         },
-        "description_en": "Collect 1 Diode"
+        "description_en": "Collect 1 Diode",
+        "descriptions": {
+          "zh-CN": "收集 1 个 二极管",
+          "zh-TW": "收集 1 個 二極管",
+          "en-US": "Collect 1 Diode",
+          "ja-JP": "ダイオード を 1 個収集",
+          "ru-RU": "Собрать Диод: 1"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Diode",
+          "description": "解锁配方: 二极管",
           "parameters": {
             "recipe": "Diode",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Diode"
+          "description_en": "Unlock recipe: Diode",
+          "descriptions": {
+            "zh-CN": "解锁配方: 二极管",
+            "zh-TW": "解鎖配方: 二極管",
+            "en-US": "Unlock recipe: Diode",
+            "ja-JP": "レシピ解放: ダイオード",
+            "ru-RU": "Открыть рецепт: Диод"
+          }
         }
       ]
     },
@@ -2948,6 +5013,13 @@
       "id": "Collect_038",
       "title": "Lucky Bottle",
       "title_cn": "幸运瓶",
+      "titles": {
+        "zh-CN": "幸运瓶",
+        "zh-TW": "幸運瓶",
+        "en-US": "Lucky Bottle",
+        "ja-JP": "ラッキーボトル",
+        "ru-RU": "Счастливая бутылка"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": true,
@@ -2955,12 +5027,19 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Bottle Empty Note",
+        "description": "收集 1 个 空瓶纸条",
         "parameters": {
           "item": "Bottle Empty Note",
           "count": "1"
         },
-        "description_en": "Collect 1 Bottle Empty Note"
+        "description_en": "Collect 1 Bottle With Note",
+        "descriptions": {
+          "zh-CN": "收集 1 个 空瓶纸条",
+          "zh-TW": "收集 1 個 裝著紙條的瓶子",
+          "en-US": "Collect 1 Bottle With Note",
+          "ja-JP": "メモ付きボトル を 1 個収集",
+          "ru-RU": "Собрать Бутылка с запиской: 1"
+        }
       },
       "rewards": [
         {
@@ -2969,7 +5048,14 @@
           "parameters": {
             "exp": "250"
           },
-          "description_en": "Experience +250"
+          "description_en": "Experience +250",
+          "descriptions": {
+            "zh-CN": "经验值 +250",
+            "zh-TW": "經驗值 +250",
+            "en-US": "Experience +250",
+            "ja-JP": "経験値 +250",
+            "ru-RU": "Опыт +250"
+          }
         }
       ]
     },
@@ -2977,6 +5063,13 @@
       "id": "Collect_039",
       "title": "Garbage collector",
       "title_cn": "垃圾收集者",
+      "titles": {
+        "zh-CN": "垃圾收集者",
+        "zh-TW": "垃圾收集者",
+        "en-US": "Garbage collector",
+        "ja-JP": "ゴミ・コレクター",
+        "ru-RU": "Уборщик мусора"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": true,
@@ -2984,12 +5077,19 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Bottle Poi Note",
+        "description": "收集 1 个 纹记纸条瓶",
         "parameters": {
           "item": "Bottle Poi Note",
           "count": "1"
         },
-        "description_en": "Collect 1 Bottle Poi Note"
+        "description_en": "Collect 1 Bottle With Note",
+        "descriptions": {
+          "zh-CN": "收集 1 个 纹记纸条瓶",
+          "zh-TW": "收集 1 個 裝著紙條的瓶子",
+          "en-US": "Collect 1 Bottle With Note",
+          "ja-JP": "メモ付きボトル を 1 個収集",
+          "ru-RU": "Собрать Бутылка с запиской: 1"
+        }
       },
       "rewards": [
         {
@@ -2998,7 +5098,14 @@
           "parameters": {
             "exp": "250"
           },
-          "description_en": "Experience +250"
+          "description_en": "Experience +250",
+          "descriptions": {
+            "zh-CN": "经验值 +250",
+            "zh-TW": "經驗值 +250",
+            "en-US": "Experience +250",
+            "ja-JP": "経験値 +250",
+            "ru-RU": "Опыт +250"
+          }
         }
       ]
     },
@@ -3006,6 +5113,13 @@
       "id": "Collect_040",
       "title": "Glass collector",
       "title_cn": "玻璃收集者",
+      "titles": {
+        "zh-CN": "玻璃收集者",
+        "zh-TW": "玻璃收集者",
+        "en-US": "Glass collector",
+        "ja-JP": "ガラス・コレクター",
+        "ru-RU": "Коллекционер стекла"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": true,
@@ -3013,12 +5127,19 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Bottle son Note",
+        "description": "收集 1 个 符印纸条瓶",
         "parameters": {
           "item": "Bottle son Note",
           "count": "1"
         },
-        "description_en": "Collect 1 Bottle son Note"
+        "description_en": "Collect 1 Bottle With Note",
+        "descriptions": {
+          "zh-CN": "收集 1 个 符印纸条瓶",
+          "zh-TW": "收集 1 個 裝著紙條的瓶子",
+          "en-US": "Collect 1 Bottle With Note",
+          "ja-JP": "メモ付きボトル を 1 個収集",
+          "ru-RU": "Собрать Бутылка с запиской: 1"
+        }
       },
       "rewards": [
         {
@@ -3027,7 +5148,14 @@
           "parameters": {
             "exp": "250"
           },
-          "description_en": "Experience +250"
+          "description_en": "Experience +250",
+          "descriptions": {
+            "zh-CN": "经验值 +250",
+            "zh-TW": "經驗值 +250",
+            "en-US": "Experience +250",
+            "ja-JP": "経験値 +250",
+            "ru-RU": "Опыт +250"
+          }
         }
       ]
     },
@@ -3035,6 +5163,13 @@
       "id": "Collect_041",
       "title": "Detective",
       "title_cn": "侦探",
+      "titles": {
+        "zh-CN": "侦探",
+        "zh-TW": "偵探",
+        "en-US": "Detective",
+        "ja-JP": "探偵",
+        "ru-RU": "Детектив"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": true,
@@ -3042,12 +5177,19 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Note With Symbols",
+        "description": "收集 1 个 带有符号的纸条",
         "parameters": {
           "item": "Note With Symbols",
           "count": "1"
         },
-        "description_en": "Collect 1 Note With Symbols"
+        "description_en": "Collect 1 Note With Symbols",
+        "descriptions": {
+          "zh-CN": "收集 1 个 带有符号的纸条",
+          "zh-TW": "收集 1 個 帶有符號的紙條",
+          "en-US": "Collect 1 Note With Symbols",
+          "ja-JP": "記号付きの注記 を 1 個収集",
+          "ru-RU": "Собрать Записка с символами: 1"
+        }
       },
       "rewards": [
         {
@@ -3056,7 +5198,14 @@
           "parameters": {
             "exp": "500"
           },
-          "description_en": "Experience +500"
+          "description_en": "Experience +500",
+          "descriptions": {
+            "zh-CN": "经验值 +500",
+            "zh-TW": "經驗值 +500",
+            "en-US": "Experience +500",
+            "ja-JP": "経験値 +500",
+            "ru-RU": "Опыт +500"
+          }
         }
       ]
     },
@@ -3064,6 +5213,13 @@
       "id": "Collect_042",
       "title": "Real magic",
       "title_cn": "真正的魔法",
+      "titles": {
+        "zh-CN": "真正的魔法",
+        "zh-TW": "真正的魔法",
+        "en-US": "Real magic",
+        "ja-JP": "リアルマジック",
+        "ru-RU": "Настоящая магия"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": true,
@@ -3071,12 +5227,19 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Magic Scroll",
+        "description": "收集 1 个 魔法卷轴",
         "parameters": {
           "item": "Magic Scroll",
           "count": "1"
         },
-        "description_en": "Collect 1 Magic Scroll"
+        "description_en": "Collect 1 Magic Scroll",
+        "descriptions": {
+          "zh-CN": "收集 1 个 魔法卷轴",
+          "zh-TW": "收集 1 個 魔法卷軸",
+          "en-US": "Collect 1 Magic Scroll",
+          "ja-JP": "魔法の巻物 を 1 個収集",
+          "ru-RU": "Собрать Магический свиток: 1"
+        }
       },
       "rewards": [
         {
@@ -3085,7 +5248,14 @@
           "parameters": {
             "exp": "700"
           },
-          "description_en": "Experience +700"
+          "description_en": "Experience +700",
+          "descriptions": {
+            "zh-CN": "经验值 +700",
+            "zh-TW": "經驗值 +700",
+            "en-US": "Experience +700",
+            "ja-JP": "経験値 +700",
+            "ru-RU": "Опыт +700"
+          }
         }
       ]
     },
@@ -3093,6 +5263,13 @@
       "id": "Collect_043",
       "title": "Old recipe",
       "title_cn": "旧食谱",
+      "titles": {
+        "zh-CN": "旧食谱",
+        "zh-TW": "舊食譜",
+        "en-US": "Old recipe",
+        "ja-JP": "いにしえのレシピ",
+        "ru-RU": "Старинный рецепт"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": true,
@@ -3100,22 +5277,36 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Magic Scroll",
+        "description": "收集 1 个 魔法卷轴",
         "parameters": {
           "item": "Magic Scroll",
           "count": "1"
         },
-        "description_en": "Collect 1 Magic Scroll"
+        "description_en": "Collect 1 Magic Scroll",
+        "descriptions": {
+          "zh-CN": "收集 1 个 魔法卷轴",
+          "zh-TW": "收集 1 個 魔法卷軸",
+          "en-US": "Collect 1 Magic Scroll",
+          "ja-JP": "魔法の巻物 を 1 個収集",
+          "ru-RU": "Собрать Магический свиток: 1"
+        }
       },
       "rewards": [
         {
           "type": "recipe",
-          "description": "解锁配方: Multitool",
+          "description": "解锁配方: 多功能工具",
           "parameters": {
             "recipe": "Multitool",
             "type": "Table"
           },
-          "description_en": "Unlock recipe: Multitool"
+          "description_en": "Unlock recipe: Multitool",
+          "descriptions": {
+            "zh-CN": "解锁配方: 多功能工具",
+            "zh-TW": "解鎖配方: 多功能工具",
+            "en-US": "Unlock recipe: Multitool",
+            "ja-JP": "レシピ解放: マルチツール",
+            "ru-RU": "Открыть рецепт: Мульти инструмент"
+          }
         }
       ]
     },
@@ -3123,6 +5314,13 @@
       "id": "Collect_044",
       "title": "Forged in space",
       "title_cn": "在太空锻造",
+      "titles": {
+        "zh-CN": "在太空锻造",
+        "zh-TW": "在太空鍛造",
+        "en-US": "Forged in space",
+        "ja-JP": "宇宙で鍛造",
+        "ru-RU": "Выкованный в космосе"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": true,
@@ -3130,12 +5328,19 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Flame of the Cosmic Forge",
+        "description": "收集 1 个 宇宙熔炉之焰",
         "parameters": {
           "item": "Flame of the Cosmic Forge",
           "count": "1"
         },
-        "description_en": "Collect 1 Flame of the Cosmic Forge"
+        "description_en": "Collect 1 Flame of the Cosmic Forge",
+        "descriptions": {
+          "zh-CN": "收集 1 个 宇宙熔炉之焰",
+          "zh-TW": "收集 1 個 宇宙熔爐之焰",
+          "en-US": "Collect 1 Flame of the Cosmic Forge",
+          "ja-JP": "コズミックフォージの炎 を 1 個収集",
+          "ru-RU": "Собрать Пламя космической кузницы: 1"
+        }
       },
       "rewards": [
         {
@@ -3144,7 +5349,14 @@
           "parameters": {
             "exp": "1000"
           },
-          "description_en": "Experience +1000"
+          "description_en": "Experience +1000",
+          "descriptions": {
+            "zh-CN": "经验值 +1000",
+            "zh-TW": "經驗值 +1000",
+            "en-US": "Experience +1000",
+            "ja-JP": "経験値 +1000",
+            "ru-RU": "Опыт +1000"
+          }
         }
       ]
     },
@@ -3152,6 +5364,13 @@
       "id": "Collect_045",
       "title": "New Best Friend",
       "title_cn": "新的最佳伙伴",
+      "titles": {
+        "zh-CN": "新的最佳伙伴",
+        "zh-TW": "新的最佳夥伴",
+        "en-US": "New Best Friend",
+        "ja-JP": "New Best Friend",
+        "ru-RU": "Новый лучший друг"
+      },
       "category": "Collect",
       "category_id": 3,
       "hidden": false,
@@ -3159,12 +5378,19 @@
       "npc": null,
       "requirement": {
         "type": "collect",
-        "description": "收集 1 个 Pal",
+        "description": "收集 1 个 伙伴",
         "parameters": {
           "item": "Pal",
           "count": "1"
         },
-        "description_en": "Collect 1 Pal"
+        "description_en": "Collect 1 Pal",
+        "descriptions": {
+          "zh-CN": "收集 1 个 伙伴",
+          "zh-TW": "收集 1 個 夥伴",
+          "en-US": "Collect 1 Pal",
+          "ja-JP": "Pal を 1 個収集",
+          "ru-RU": "Собрать Дружок: 1"
+        }
       },
       "rewards": [
         {
@@ -3173,7 +5399,14 @@
           "parameters": {
             "exp": "1000"
           },
-          "description_en": "Experience +1000"
+          "description_en": "Experience +1000",
+          "descriptions": {
+            "zh-CN": "经验值 +1000",
+            "zh-TW": "經驗值 +1000",
+            "en-US": "Experience +1000",
+            "ja-JP": "経験値 +1000",
+            "ru-RU": "Опыт +1000"
+          }
         }
       ]
     }

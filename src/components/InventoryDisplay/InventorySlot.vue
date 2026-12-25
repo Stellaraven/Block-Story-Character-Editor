@@ -114,7 +114,7 @@ const props = defineProps({
 const emit = defineEmits(['update-count']);
 
 const { isDragging } = useInventoryDrag();
-const { t, isZh } = useI18n();
+const { t, isEn, pickFromLocaleMap } = useI18n();
 const showTooltip = ref(false);
 const tooltipRef = ref(null);
 const imageError = ref(false);
@@ -184,14 +184,16 @@ const itemIcon = computed(() => {
   return getItemIconPath(props.itemName, databaseId);
 });
 
-// 物品显示名称（根据当前界面语言切换中英文）
+// 物品显示名称（优先读取游戏导出的五语言 names 字典）
 const itemDisplayName = computed(() => {
   if (!itemInfo.value) {
     return props.itemName || t('inventory.slotTooltip.unknownItem');
   }
-  return isZh.value
-    ? (itemInfo.value.name_zh || itemInfo.value.name_en)
-    : (itemInfo.value.name_en || itemInfo.value.name_zh);
+  return pickFromLocaleMap(
+    itemInfo.value.names,
+    itemInfo.value.name_zh,
+    itemInfo.value.name_en
+  );
 });
 
 // 物品 ID
@@ -221,12 +223,15 @@ const mobInfo = computed(() => {
 
 const mobDisplayName = computed(() => {
   if (!mobInfo.value) return '';
-  if (isZh.value) {
-    return mobInfo.value.display_name_zh !== mobInfo.value.display_name_en
-      ? `${mobInfo.value.display_name_zh} / ${mobInfo.value.display_name_en}`
-      : mobInfo.value.display_name_en;
+  const localized = pickFromLocaleMap(
+    mobInfo.value.display_names,
+    mobInfo.value.display_name_zh,
+    mobInfo.value.display_name_en
+  );
+  if (!isEn.value && localized && localized !== mobInfo.value.display_name_en) {
+    return `${localized} / ${mobInfo.value.display_name_en}`;
   }
-  return mobInfo.value.display_name_en || mobInfo.value.display_name_zh;
+  return localized || mobInfo.value.display_name_en;
 });
 
 // 判断是否应该显示 data 字段（只有刷怪箱物品才显示）

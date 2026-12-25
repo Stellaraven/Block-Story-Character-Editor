@@ -1,5 +1,12 @@
 {
-  "version": "1.0",
+  "version": "1.1",
+  "locales": [
+    "zh-CN",
+    "zh-TW",
+    "en-US",
+    "ja-JP",
+    "ru-RU"
+  ],
   "total_pets": 20,
   "pets": [
     {
@@ -7,7 +14,14 @@
       "enum_name": "Dragon",
       "name": "Drako",
       "name_en": "Dragon",
-      "name_zh": "小黑龙",
+      "name_zh": "火龙",
+      "names": {
+        "zh-CN": "火龙",
+        "zh-TW": "火龍",
+        "en-US": "Dragon",
+        "ja-JP": "ドラゴン",
+        "ru-RU": "Дракон"
+      },
       "soul_item_name": "Dragon Soul",
       "icon_sprite": "Drako",
       "icon_path": "../split_icons/Drako.png"
@@ -18,6 +32,13 @@
       "name": "Arachy",
       "name_en": "Spider",
       "name_zh": "蜘蛛",
+      "names": {
+        "zh-CN": "蜘蛛",
+        "zh-TW": "蜘蛛",
+        "en-US": "Spider",
+        "ja-JP": "スパイダー",
+        "ru-RU": "Паук"
+      },
       "soul_item_name": "Spider Soul",
       "icon_sprite": "Arachy",
       "icon_path": "../split_icons/Arachy.png"
@@ -28,6 +49,13 @@
       "name": "Gontar",
       "name_en": "Alien Dog",
       "name_zh": "外星狗",
+      "names": {
+        "zh-CN": "外星狗",
+        "zh-TW": "外星狗",
+        "en-US": "Alien Dog",
+        "ja-JP": "ゴンター",
+        "ru-RU": "гонтара"
+      },
       "soul_item_name": "Alien Dog Soul",
       "icon_sprite": "Gontar",
       "icon_path": "../split_icons/Gontar.png"
@@ -38,6 +66,13 @@
       "name": "Slinki",
       "name_en": "Dog",
       "name_zh": "狗",
+      "names": {
+        "zh-CN": "狗",
+        "zh-TW": "狗",
+        "en-US": "Dog",
+        "ja-JP": "ドッグ",
+        "ru-RU": "собаки"
+      },
       "soul_item_name": "Dog Soul",
       "icon_sprite": "Slinki",
       "icon_path": "../split_icons/Slinki.png"
@@ -48,6 +83,13 @@
       "name": "Perseus",
       "name_en": "Cat",
       "name_zh": "猫",
+      "names": {
+        "zh-CN": "猫",
+        "zh-TW": "貓",
+        "en-US": "Cat",
+        "ja-JP": "キャット",
+        "ru-RU": "кота"
+      },
       "soul_item_name": "Cat Soul",
       "icon_sprite": "Perseus",
       "icon_path": "../split_icons/Perseus.png"
@@ -57,7 +99,14 @@
       "enum_name": "Mech",
       "name": "Mech",
       "name_en": "Mech",
-      "name_zh": "机甲",
+      "name_zh": "机械",
+      "names": {
+        "zh-CN": "机械",
+        "zh-TW": "機械",
+        "en-US": "Mech",
+        "ja-JP": "870-CK-570-RY",
+        "ru-RU": "Мех"
+      },
       "soul_item_name": "Mech Pet",
       "icon_sprite": "Mech",
       "icon_path": "../split_icons/Mech.png"
@@ -68,6 +117,13 @@
       "name": "Snowman",
       "name_en": "Snowman",
       "name_zh": "雪人",
+      "names": {
+        "zh-CN": "雪人",
+        "zh-TW": "雪人",
+        "en-US": "Snowman",
+        "ja-JP": "雪だるま",
+        "ru-RU": "Снеговик"
+      },
       "soul_item_name": "Snowman",
       "icon_sprite": "Snowman",
       "icon_path": "../split_icons/Snowman.png"
@@ -77,7 +133,14 @@
       "enum_name": "BabyAshkore",
       "name": "BabyAshkore",
       "name_en": "Baby Ashkore",
-      "name_zh": "电龙",
+      "name_zh": "阿什科尔宝宝",
+      "names": {
+        "zh-CN": "阿什科尔宝宝",
+        "zh-TW": "阿什科爾寶寶",
+        "en-US": "Baby Ashkore",
+        "ja-JP": "ベイビーアッシュコア",
+        "ru-RU": "Ашкора"
+      },
       "soul_item_name": "Baby Ashkore Soul",
       "icon_sprite": "BabyAshkore",
       "icon_path": "../split_icons/BabyAshkore.png"
@@ -88,6 +151,13 @@
       "name": "RainbowBasilisk",
       "name_en": "Rainbow Basilisk",
       "name_zh": "彩虹蛇怪",
+      "names": {
+        "zh-CN": "彩虹蛇怪",
+        "zh-TW": "彩虹蛇怪",
+        "en-US": "Rainbow Basilisk",
+        "ja-JP": "レインボーバジリスク",
+        "ru-RU": "радужного василиска"
+      },
       "soul_item_name": "Rainbow Basilisk Soul",
       "icon_sprite": "RainbowBasilisk",
       "icon_path": "../split_icons/RainbowBasilisk.png"
@@ -97,7 +167,14 @@
       "enum_name": "Mati",
       "name": "Mati",
       "name_en": "Mati",
-      "name_zh": "马蒂",
+      "name_zh": "玛蒂",
+      "names": {
+        "zh-CN": "玛蒂",
+        "zh-TW": "瑪蒂",
+        "en-US": "Mati",
+        "ja-JP": "マティ",
+        "ru-RU": "Мати"
+      },
       "soul_item_name": "Mati Soul",
       "icon_sprite": "Mati",
       "icon_path": "../split_icons/Mati.png"
@@ -107,7 +184,14 @@
       "enum_name": "Onyx",
       "name": "Onyx",
       "name_en": "Onyx",
-      "name_zh": "不死鸟",
+      "name_zh": "菲尼克斯",
+      "names": {
+        "zh-CN": "菲尼克斯",
+        "zh-TW": "鳳凰",
+        "en-US": "Onyx",
+        "ja-JP": "Onyx",
+        "ru-RU": "Оникса"
+      },
       "soul_item_name": "Onyx Soul",
       "icon_sprite": "Onyx",
       "icon_path": "../split_icons/Onyx.png"
@@ -117,7 +201,14 @@
       "enum_name": "Daithir",
       "name": "Daithir",
       "name_en": "Daithir",
-      "name_zh": "冰龙",
+      "name_zh": "达伊希尔",
+      "names": {
+        "zh-CN": "达伊希尔",
+        "zh-TW": "戴瑟",
+        "en-US": "Daithir",
+        "ja-JP": "Daithir",
+        "ru-RU": "Даитхира"
+      },
       "soul_item_name": "Daithir Soul",
       "icon_sprite": "Daithir",
       "icon_path": "../split_icons/Daithir.png"
@@ -127,7 +218,14 @@
       "enum_name": "Vairmut",
       "name": "Vairmut",
       "name_en": "Vairmut",
-      "name_zh": "火龙",
+      "name_zh": "维尔缪特",
+      "names": {
+        "zh-CN": "维尔缪特",
+        "zh-TW": "維爾繆特",
+        "en-US": "Vairmut",
+        "ja-JP": "Vairmut",
+        "ru-RU": "Ваирмута"
+      },
       "soul_item_name": "Vairmut Soul",
       "icon_sprite": "Vairmut",
       "icon_path": "../split_icons/Vairmut.png"
@@ -137,7 +235,14 @@
       "enum_name": "Xordaraxus",
       "name": "Xordaraxus",
       "name_en": "Xordaraxus",
-      "name_zh": "龙主的座龙",
+      "name_zh": "索达拉修斯",
+      "names": {
+        "zh-CN": "索达拉修斯",
+        "zh-TW": "索達拉修斯",
+        "en-US": "Xordaraxus",
+        "ja-JP": "Xordaraxus",
+        "ru-RU": "Ксордараксуса"
+      },
       "soul_item_name": "Xordaraxus Soul",
       "icon_sprite": "Xordaraxus",
       "icon_path": "../split_icons/Xordaraxus.png"
@@ -148,6 +253,13 @@
       "name": "Eldriar",
       "name_en": "Eldriar",
       "name_zh": "陨石龙",
+      "names": {
+        "zh-CN": "陨石龙",
+        "zh-TW": "隕石龍",
+        "en-US": "Eldriar",
+        "ja-JP": "エルドリア",
+        "ru-RU": "Элдриара"
+      },
       "soul_item_name": "Eldriar Soul",
       "icon_sprite": "Eldriar",
       "icon_path": "../split_icons/Eldriar.png"
@@ -157,7 +269,14 @@
       "enum_name": "Pegasus",
       "name": "Pegasus",
       "name_en": "Solar Pegasus",
-      "name_zh": "太阳飞马",
+      "name_zh": "天马",
+      "names": {
+        "zh-CN": "天马",
+        "zh-TW": "Solar Pegasus",
+        "en-US": "Solar Pegasus",
+        "ja-JP": "ペガサス",
+        "ru-RU": "Пегас"
+      },
       "soul_item_name": "Pegasus Soul",
       "icon_sprite": "Pegasus",
       "icon_path": "../split_icons/Pegasus.png"
@@ -167,7 +286,14 @@
       "enum_name": "Manticore",
       "name": "Manticore",
       "name_en": "Manticore",
-      "name_zh": "狮蝎",
+      "name_zh": "蝎狮",
+      "names": {
+        "zh-CN": "蝎狮",
+        "zh-TW": "Manticore",
+        "en-US": "Manticore",
+        "ja-JP": "マンティコア",
+        "ru-RU": "Мантикора"
+      },
       "soul_item_name": "Manticore Soul",
       "icon_sprite": "Manticore",
       "icon_path": "../split_icons/Manticore.png"
@@ -177,7 +303,14 @@
       "enum_name": "Elongata",
       "name": "Elongata",
       "name_en": "Elongata",
-      "name_zh": "长颈龙",
+      "name_zh": "异形奇花",
+      "names": {
+        "zh-CN": "异形奇花",
+        "zh-TW": "Elongata",
+        "en-US": "Elongata",
+        "ja-JP": "エロンガータ",
+        "ru-RU": "Элонгата"
+      },
       "soul_item_name": "Elongata Soul",
       "icon_sprite": "Elongata",
       "icon_path": "../split_icons/Elongata.png"
@@ -186,8 +319,15 @@
       "type_id": 18,
       "enum_name": "UndeadDragon",
       "name": "UndeadDragon",
-      "name_en": "Undead Dragon",
-      "name_zh": "亡灵龙",
+      "name_en": "Oathmaw The Undead",
+      "name_zh": "奥瑟莫",
+      "names": {
+        "zh-CN": "奥瑟莫",
+        "zh-TW": "Oathmaw The Undead",
+        "en-US": "Oathmaw The Undead",
+        "ja-JP": "アンデッドドラゴン",
+        "ru-RU": "Клятвопасть, нежить"
+      },
       "soul_item_name": "Undead Dragon Soul",
       "icon_sprite": "Undead Dragon",
       "icon_path": "../split_icons/Undead Dragon.png"
@@ -197,7 +337,14 @@
       "enum_name": "Narwhal",
       "name": "Narwhal",
       "name_en": "Narwhal",
-      "name_zh": "独角鲸",
+      "name_zh": "Narwhal",
+      "names": {
+        "zh-CN": "Narwhal",
+        "zh-TW": "Narwhal",
+        "en-US": "Narwhal",
+        "ja-JP": "Narwhal",
+        "ru-RU": "Narwhal"
+      },
       "soul_item_name": "Narwhal Soul",
       "icon_sprite": "Narwhal",
       "icon_path": "../split_icons/Narwhal.png"

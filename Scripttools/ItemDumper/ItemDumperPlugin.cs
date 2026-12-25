@@ -18,7 +18,19 @@ namespace BlockStoryItemDumper
     {
         public const string PluginGuid = "com.blockstory.itemdumper";
         public const string PluginName = "BlockStory Item Dumper";
-        public const string PluginVersion = "1.2.0";
+        public const string PluginVersion = "1.3.0";
+
+        // 与修改器前端保持一致的五种目标语言（均属于游戏原生 BaseTranslation.availableLanguages）
+        private static readonly (string LocaleCode, LanguageCode GameLang)[] TargetLocales =
+        {
+            ("zh-CN", LanguageCode.ZH_CN),
+            ("zh-TW", LanguageCode.ZH_TW),
+            ("en-US", LanguageCode.EN),
+            ("ja-JP", LanguageCode.JA),
+            ("ru-RU", LanguageCode.RU),
+        };
+
+        private static List<string> TargetLocaleCodes => TargetLocales.Select(t => t.LocaleCode).ToList();
 
         private bool _showUi = true;
         private bool _isDumping = false;
@@ -115,21 +127,24 @@ namespace BlockStoryItemDumper
 
                 Directory.CreateDirectory(DumpRootDir);
 
-                // 加载中英文翻译表（不修改玩家当前游戏语言设置）
-                var zhSheets = LoadTranslationSheets(LanguageCode.ZH_CN, report);
-                var enSheets = LoadTranslationSheets(LanguageCode.EN, report);
+                // 加载游戏内五种语言的翻译表（不修改玩家当前游戏语言设置）
+                var allLocaleSheets = new Dictionary<string, Dictionary<SheetTitle, Dictionary<string, string>>>();
+                foreach (var (localeCode, gameLang) in TargetLocales)
+                {
+                    allLocaleSheets[localeCode] = LoadTranslationSheets(localeCode, gameLang, report);
+                }
 
                 // 1. 导出物品表与切片图标
-                var exportedItems = DumpItemsAndIcons(databases, zhSheets, enSheets, report);
+                var exportedItems = DumpItemsAndIcons(databases, allLocaleSheets, report);
 
                 // 2. 导出刷怪箱怪物映射表
-                int mobCount = DumpMobMapping(databases, zhSheets, enSheets, report);
+                int mobCount = DumpMobMapping(databases, allLocaleSheets, report);
 
                 // 3. 导出宠物数据表
-                int petCount = DumpPets(exportedItems, zhSheets, enSheets, report);
+                int petCount = DumpPets(exportedItems, allLocaleSheets, report);
 
                 // 4. 导出成就数据表
-                int achievementCount = DumpAchievements(zhSheets, enSheets, report);
+                int achievementCount = DumpAchievements(allLocaleSheets, report);
 
                 string reportPath = Path.Combine(DumpRootDir, "dump_report.txt");
                 File.WriteAllText(reportPath, report.ToString(), new UTF8Encoding(false));
@@ -187,7 +202,10 @@ namespace BlockStoryItemDumper
             return result;
         }
 
-        private Dictionary<SheetTitle, Dictionary<string, string>> LoadTranslationSheets(LanguageCode lang, StringBuilder report)
+        private Dictionary<SheetTitle, Dictionary<string, string>> LoadTranslationSheets(
+            string localeCode,
+            LanguageCode lang,
+            StringBuilder report)
         {
             var sheets = new Dictionary<SheetTitle, Dictionary<string, string>>();
             try
@@ -196,23 +214,64 @@ namespace BlockStoryItemDumper
                 int itemNamesCount = sheets.TryGetValue(SheetTitle.ItemNames, out var itemNames) ? itemNames.Count : 0;
                 int mobsCount = sheets.TryGetValue(SheetTitle.Mobs, out var mobs) ? mobs.Count : 0;
                 int achievementsCount = sheets.TryGetValue(SheetTitle.Achievements, out var achs) ? achs.Count : 0;
-                report.AppendLine($"加载语言表 {lang}: ItemNames={itemNamesCount} 条, Mobs={mobsCount} 条, Achievements={achievementsCount} 条");
+                report.AppendLine($"加载语言表 {localeCode} ({lang}): ItemNames={itemNamesCount} 条, Mobs={mobsCount} 条, Achievements={achievementsCount} 条");
             }
             catch (Exception ex)
             {
-                report.AppendLine($"警告：加载语言表 {lang} 失败: {ex.Message}");
+                report.AppendLine($"警告：加载语言表 {localeCode} ({lang}) 失败: {ex.Message}");
             }
             return sheets;
         }
 
+        private static Dictionary<string, string> GetSheet(
+            Dictionary<string, Dictionary<SheetTitle, Dictionary<string, string>>> allLocaleSheets,
+            string localeCode,
+            SheetTitle sheetTitle)
+        {
+            if (allLocaleSheets != null
+                && allLocaleSheets.TryGetValue(localeCode, out var sheets)
+                && sheets != null
+                && sheets.TryGetValue(sheetTitle, out var dict))
+            {
+                return dict;
+            }
+            return null;
+        }
+
+        private static Dictionary<string, string> BuildLocalizedMap(
+            string key,
+            Dictionary<string, Dictionary<SheetTitle, Dictionary<string, string>>> allLocaleSheets,
+            SheetTitle sheetTitle,
+            string fallbackEn = null)
+        {
+            var enSheet = GetSheet(allLocaleSheets, "en-US", sheetTitle);
+            string resolvedEn = ResolveTranslation(key, enSheet, null);
+            if (!string.IsNullOrEmpty(fallbackEn) && resolvedEn == key)
+            {
+                resolvedEn = fallbackEn;
+            }
+
+            var map = new Dictionary<string, string>(TargetLocales.Length);
+            foreach (var (localeCode, _) in TargetLocales)
+            {
+                if (localeCode == "en-US")
+                {
+                    map[localeCode] = resolvedEn;
+                    continue;
+                }
+
+                var sheet = GetSheet(allLocaleSheets, localeCode, sheetTitle);
+                string translated = LookupOrDefault(sheet, key, null);
+                map[localeCode] = !string.IsNullOrEmpty(translated) ? translated : resolvedEn;
+            }
+            return map;
+        }
+
         private List<ItemRecord> DumpItemsAndIcons(
             List<InvDatabase> databases,
-            Dictionary<SheetTitle, Dictionary<string, string>> zhSheets,
-            Dictionary<SheetTitle, Dictionary<string, string>> enSheets,
+            Dictionary<string, Dictionary<SheetTitle, Dictionary<string, string>>> allLocaleSheets,
             StringBuilder report)
         {
-            zhSheets.TryGetValue(SheetTitle.ItemNames, out var zhItemNames);
-            enSheets.TryGetValue(SheetTitle.ItemNames, out var enItemNames);
 
             string splitIconsDir = Path.Combine(DumpRootDir, "split_icons");
             string splitBlocksDir = Path.Combine(DumpRootDir, "split_blocks");
@@ -300,7 +359,8 @@ namespace BlockStoryItemDumper
                             report.AppendLine($"缺失 Atlas: item='{item.name}' (id={id32}), spriteName='{spriteName}'");
                         }
 
-                        string nameZh = ResolveTranslation(item.name, zhItemNames, enItemNames);
+                        var names = BuildLocalizedMap(item.name, allLocaleSheets, SheetTitle.ItemNames, item.name);
+                        string nameZh = names.TryGetValue("zh-CN", out var zhVal) ? zhVal : item.name;
                         bool isSpawner = (item.options & InvBaseItem.Option.Spawner) != 0;
                         bool isPet = (item.extraOptions & InvBaseItem.ExtraOption.Pet) != 0;
 
@@ -311,6 +371,7 @@ namespace BlockStoryItemDumper
                             databaseID = db.databaseID,
                             name_en = item.name,
                             name_zh = nameZh,
+                            names = names,
                             icon_sprite = spriteName,
                             icon_atlas = iconRelativePath,
                             icon_path = iconRelativePath,
@@ -336,7 +397,8 @@ namespace BlockStoryItemDumper
             var sortedItems = itemsById.Values.OrderBy(i => i.id).ToList();
             var dbOutput = new ItemsDatabaseOutput
             {
-                version = "2.0",
+                version = "2.1",
+                locales = TargetLocaleCodes,
                 total_items = sortedItems.Count,
                 atlas_mapping = atlasMapping,
                 items = sortedItems
@@ -360,12 +422,10 @@ namespace BlockStoryItemDumper
 
         private int DumpPets(
             List<ItemRecord> exportedItems,
-            Dictionary<SheetTitle, Dictionary<string, string>> zhSheets,
-            Dictionary<SheetTitle, Dictionary<string, string>> enSheets,
+            Dictionary<string, Dictionary<SheetTitle, Dictionary<string, string>>> allLocaleSheets,
             StringBuilder report)
         {
-            zhSheets.TryGetValue(SheetTitle.Mobs, out var zhMobs);
-            enSheets.TryGetValue(SheetTitle.Mobs, out var enMobs);
+            var enMobs = GetSheet(allLocaleSheets, "en-US", SheetTitle.Mobs);
 
             var pets = new List<PetRecord>();
             var seenNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -389,7 +449,8 @@ namespace BlockStoryItemDumper
 
                 ItemRecord soulItem = FindPetSoulItem(exportedItems, prefabName, enumName);
                 string displayEn = ResolvePetNameEn(prefabName, enumName, soulItem, enMobs);
-                string displayZh = ResolvePetNameZh(prefabName, enumName, soulItem, zhMobs, displayEn);
+                var names = BuildPetLocalizedNames(prefabName, enumName, soulItem, allLocaleSheets, displayEn);
+                string displayZh = names.TryGetValue("zh-CN", out var zhVal) ? zhVal : displayEn;
 
                 pets.Add(new PetRecord
                 {
@@ -398,6 +459,7 @@ namespace BlockStoryItemDumper
                     name = prefabName,
                     name_en = displayEn,
                     name_zh = displayZh,
+                    names = names,
                     soul_item_name = soulItem?.name_en ?? "",
                     icon_sprite = soulItem?.icon_sprite ?? prefabName,
                     icon_path = soulItem?.icon_path ?? ""
@@ -418,7 +480,8 @@ namespace BlockStoryItemDumper
                 }
 
                 string displayEn = ResolvePetNameEn(inferredName, inferredName, item, enMobs);
-                string displayZh = ResolvePetNameZh(inferredName, inferredName, item, zhMobs, displayEn);
+                var names = BuildPetLocalizedNames(inferredName, inferredName, item, allLocaleSheets, displayEn);
+                string displayZh = names.TryGetValue("zh-CN", out var zhVal) ? zhVal : displayEn;
 
                 pets.Add(new PetRecord
                 {
@@ -427,6 +490,7 @@ namespace BlockStoryItemDumper
                     name = inferredName,
                     name_en = displayEn,
                     name_zh = displayZh,
+                    names = names,
                     soul_item_name = item.name_en,
                     icon_sprite = item.icon_sprite,
                     icon_path = item.icon_path
@@ -435,7 +499,8 @@ namespace BlockStoryItemDumper
 
             var output = new PetsDatabaseOutput
             {
-                version = "1.0",
+                version = "1.1",
+                locales = TargetLocaleCodes,
                 total_pets = pets.Count,
                 pets = pets
             };
@@ -514,37 +579,102 @@ namespace BlockStoryItemDumper
             return prefabName;
         }
 
-        private static string ResolvePetNameZh(
+        private static Dictionary<string, string> BuildPetLocalizedNames(
             string prefabName,
             string enumName,
             ItemRecord soulItem,
-            Dictionary<string, string> zhMobs,
+            Dictionary<string, Dictionary<SheetTitle, Dictionary<string, string>>> allLocaleSheets,
             string fallbackEn)
         {
-            if (soulItem != null && !string.IsNullOrEmpty(soulItem.name_zh) && soulItem.name_zh != soulItem.name_en)
+            var result = new Dictionary<string, string>(TargetLocales.Length);
+            foreach (var (localeCode, _) in TargetLocales)
             {
-                string stripped = soulItem.name_zh.EndsWith("之魂", StringComparison.Ordinal)
-                    ? soulItem.name_zh.Substring(0, soulItem.name_zh.Length - 2).Trim()
-                    : soulItem.name_zh.Trim();
+                if (localeCode == "en-US")
+                {
+                    result[localeCode] = fallbackEn;
+                    continue;
+                }
+
+                var localeMobs = GetSheet(allLocaleSheets, localeCode, SheetTitle.Mobs);
+                result[localeCode] = ResolvePetNameForLocale(
+                    localeCode,
+                    prefabName,
+                    enumName,
+                    soulItem,
+                    localeMobs,
+                    fallbackEn);
+            }
+            return result;
+        }
+
+        private static string ResolvePetNameForLocale(
+            string localeCode,
+            string prefabName,
+            string enumName,
+            ItemRecord soulItem,
+            Dictionary<string, string> localeMobs,
+            string fallbackEn)
+        {
+            // 优先使用游戏内怪物表直接翻译（对多语言更准确）
+            if (localeMobs != null)
+            {
+                if (localeMobs.TryGetValue(prefabName, out string byPrefab) && !string.IsNullOrEmpty(byPrefab))
+                {
+                    return byPrefab;
+                }
+                if (localeMobs.TryGetValue(enumName, out string byEnum) && !string.IsNullOrEmpty(byEnum))
+                {
+                    return byEnum;
+                }
+            }
+
+            // 回退到召唤物（Soul）译名并剥离各语言的“之魂/Soul”词缀
+            if (soulItem?.names != null
+                && soulItem.names.TryGetValue(localeCode, out string soulLocalized)
+                && !string.IsNullOrEmpty(soulLocalized)
+                && soulLocalized != soulItem.name_en)
+            {
+                string stripped = StripLocalizedSoulAffix(soulLocalized, localeCode);
                 if (!string.IsNullOrEmpty(stripped))
                 {
                     return stripped;
                 }
             }
 
-            if (zhMobs != null)
+            return fallbackEn;
+        }
+
+        private static string StripLocalizedSoulAffix(string name, string localeCode)
+        {
+            if (string.IsNullOrEmpty(name)) return "";
+            string trimmed = name.Trim();
+
+            if (localeCode == "zh-CN" || localeCode == "zh-TW")
             {
-                if (zhMobs.TryGetValue(prefabName, out string byPrefab) && !string.IsNullOrEmpty(byPrefab))
+                if (trimmed.EndsWith("之魂", StringComparison.Ordinal))
                 {
-                    return byPrefab;
+                    return trimmed.Substring(0, trimmed.Length - 2).Trim();
                 }
-                if (zhMobs.TryGetValue(enumName, out string byEnum) && !string.IsNullOrEmpty(byEnum))
+            }
+            else if (localeCode == "ja-JP")
+            {
+                foreach (var suffix in new[] { "の魂", "ソウル" })
                 {
-                    return byEnum;
+                    if (trimmed.EndsWith(suffix, StringComparison.Ordinal))
+                    {
+                        return trimmed.Substring(0, trimmed.Length - suffix.Length).Trim();
+                    }
+                }
+            }
+            else if (localeCode == "ru-RU")
+            {
+                if (trimmed.StartsWith("Душа ", StringComparison.OrdinalIgnoreCase))
+                {
+                    return trimmed.Substring(5).Trim();
                 }
             }
 
-            return fallbackEn;
+            return StripSoulSuffix(trimmed);
         }
 
         private static string StripSoulSuffix(string name)
@@ -569,14 +699,9 @@ namespace BlockStoryItemDumper
 
         private int DumpMobMapping(
             List<InvDatabase> databases,
-            Dictionary<SheetTitle, Dictionary<string, string>> zhSheets,
-            Dictionary<SheetTitle, Dictionary<string, string>> enSheets,
+            Dictionary<string, Dictionary<SheetTitle, Dictionary<string, string>>> allLocaleSheets,
             StringBuilder report)
         {
-            zhSheets.TryGetValue(SheetTitle.Mobs, out var zhMobs);
-            enSheets.TryGetValue(SheetTitle.Mobs, out var enMobs);
-            zhSheets.TryGetValue(SheetTitle.ItemNames, out var zhItemNames);
-
             // 查找 Antique Spawner 的最新方块 ID 信息
             int spawnerId = 63;
             int spawnerId16 = 63;
@@ -596,7 +721,8 @@ namespace BlockStoryItemDumper
                 }
             }
 
-            string spawnerNameZh = ResolveTranslation("Antique Spawner", zhItemNames, null);
+            var spawnerBlockNames = BuildLocalizedMap("Antique Spawner", allLocaleSheets, SheetTitle.ItemNames, "Antique Spawner");
+            string spawnerNameZh = spawnerBlockNames.TryGetValue("zh-CN", out var spawnerZh) ? spawnerZh : "Antique Spawner";
             var mappings = new List<MobMappingEntry>();
 
             var enumValues = Enum.GetValues(typeof(MOBTypes))
@@ -609,8 +735,9 @@ namespace BlockStoryItemDumper
                 int mobId = (int)mob;
                 string mobType = Enum.GetName(typeof(MOBTypes), mob) ?? mob.ToString();
 
-                string displayEn = LookupOrDefault(enMobs, mobType, mobType);
-                string displayZh = LookupOrDefault(zhMobs, mobType, displayEn);
+                var displayNames = BuildLocalizedMap(mobType, allLocaleSheets, SheetTitle.Mobs, mobType);
+                string displayEn = displayNames.TryGetValue("en-US", out var enVal) ? enVal : mobType;
+                string displayZh = displayNames.TryGetValue("zh-CN", out var zhVal) ? zhVal : displayEn;
 
                 mappings.Add(new MobMappingEntry
                 {
@@ -618,7 +745,8 @@ namespace BlockStoryItemDumper
                     mob_type = mobType,
                     mob_id = mobId,
                     display_name_en = displayEn,
-                    display_name_zh = displayZh
+                    display_name_zh = displayZh,
+                    display_names = displayNames
                 });
             }
 
@@ -627,7 +755,8 @@ namespace BlockStoryItemDumper
 
             var output = new MobMappingOutput
             {
-                description = "Antique Spawner block data to MOBTypes mapping with Chinese translation",
+                description = "Antique Spawner block data to MOBTypes mapping with multi-language translations",
+                locales = TargetLocaleCodes,
                 block_info = new SpawnerBlockInfo
                 {
                     block_id = spawnerId,
@@ -635,6 +764,7 @@ namespace BlockStoryItemDumper
                     database_id = spawnerDbId,
                     block_name = "Antique Spawner",
                     block_name_zh = spawnerNameZh,
+                    block_names = spawnerBlockNames,
                     category = spawnerCategory
                 },
                 mappings = mappings,
@@ -643,10 +773,10 @@ namespace BlockStoryItemDumper
                     source_files = new List<string>
                     {
                         "Runtime dump via BlockStoryItemDumper (BepInEx)",
-                        "MOBTypes enum + BaseTranslation (EN / ZH_CN Mobs)"
+                        "MOBTypes enum + BaseTranslation (ZH_CN / ZH_TW / EN / JA / RU Mobs)"
                     },
                     mapping_rule = "The data value in Antique Spawner block directly corresponds to the MOBTypes enum value",
-                    translation_notes = "Chinese translations from ZH_CN/Mobs. When no Chinese translation exists, English name is used as fallback.",
+                    translation_notes = "Localized translations from game BaseTranslation sheets (zh-CN, zh-TW, en-US, ja-JP, ru-RU). Falls back to English when unavailable.",
                     total_mobs = mappings.Count,
                     data_range = $"{minId}-{maxId}"
                 }
@@ -660,13 +790,9 @@ namespace BlockStoryItemDumper
         }
 
         private int DumpAchievements(
-            Dictionary<SheetTitle, Dictionary<string, string>> zhSheets,
-            Dictionary<SheetTitle, Dictionary<string, string>> enSheets,
+            Dictionary<string, Dictionary<SheetTitle, Dictionary<string, string>>> allLocaleSheets,
             StringBuilder report)
         {
-            zhSheets.TryGetValue(SheetTitle.Achievements, out var zhAchievements);
-            enSheets.TryGetValue(SheetTitle.Achievements, out var enAchievements);
-
             var byCategory = CollectAchievementXmls(report);
             if (byCategory.Count == 0)
             {
@@ -712,20 +838,22 @@ namespace BlockStoryItemDumper
                         questLockedCount++;
                     }
 
-                    string titleCn = ResolveTranslation(xml.title, zhAchievements, enAchievements);
+                    var titles = BuildLocalizedMap(xml.title, allLocaleSheets, SheetTitle.Achievements, xml.title);
+                    string titleCn = titles.TryGetValue("zh-CN", out var zhTitle) ? zhTitle : xml.title;
 
                     records.Add(new AchievementRecord
                     {
                         id = $"{categoryName}_{(i + 1):D3}",
                         title = xml.title,
                         title_cn = titleCn,
+                        titles = titles,
                         category = categoryName,
                         category_id = categoryId,
                         hidden = xml.hidden,
                         complete_quest = completeQuest,
                         npc = npc,
-                        requirement = BuildAchievementRequirement(xml.option),
-                        rewards = BuildAchievementRewards(xml.rewards)
+                        requirement = BuildAchievementRequirement(xml.option, allLocaleSheets),
+                        rewards = BuildAchievementRewards(xml.rewards, allLocaleSheets)
                     });
                 }
             }
@@ -734,6 +862,7 @@ namespace BlockStoryItemDumper
             {
                 meta = new AchievementsMeta
                 {
+                    locales = TargetLocaleCodes,
                     total_count = records.Count,
                     categories = categoriesMeta,
                     hidden_count = hiddenCount,
@@ -908,28 +1037,64 @@ namespace BlockStoryItemDumper
             return Achievement.Category.Player;
         }
 
-        private static AchievementRequirement BuildAchievementRequirement(AchieveXml.Option option)
+        private static string TranslateEntityName(
+            Dictionary<string, Dictionary<SheetTitle, Dictionary<string, string>>> allLocaleSheets,
+            string localeCode,
+            SheetTitle sheetTitle,
+            string key)
+        {
+            if (string.IsNullOrEmpty(key)) return "";
+            var dict = GetSheet(allLocaleSheets, localeCode, sheetTitle);
+            if (dict != null && dict.TryGetValue(key, out string val) && !string.IsNullOrEmpty(val))
+            {
+                return val;
+            }
+            var enDict = GetSheet(allLocaleSheets, "en-US", sheetTitle);
+            return LookupOrDefault(enDict, key, key);
+        }
+
+        private static AchievementRequirement BuildAchievementRequirement(
+            AchieveXml.Option option,
+            Dictionary<string, Dictionary<SheetTitle, Dictionary<string, string>>> allLocaleSheets)
         {
             if (option == null)
             {
+                var descs = new Dictionary<string, string>
+                {
+                    { "zh-CN", "未知条件" },
+                    { "zh-TW", "未知條件" },
+                    { "en-US", "Unknown requirement" },
+                    { "ja-JP", "不明な条件" },
+                    { "ru-RU", "Неизвестное условие" }
+                };
                 return new AchievementRequirement
                 {
                     type = "unknown",
-                    description = "未知条件",
-                    parameters = new Dictionary<string, string>(),
-                    description_en = "Unknown requirement"
+                    description = descs["zh-CN"],
+                    description_en = descs["en-US"],
+                    descriptions = descs,
+                    parameters = new Dictionary<string, string>()
                 };
             }
 
             if (option is AchieveXml.Player p)
             {
                 string lvl = p.level.ToString();
+                var descs = new Dictionary<string, string>
+                {
+                    { "zh-CN", $"达到等级 {lvl}" },
+                    { "zh-TW", $"達到等級 {lvl}" },
+                    { "en-US", $"Reach Level {lvl}" },
+                    { "ja-JP", $"レベル {lvl} に到達" },
+                    { "ru-RU", $"Достичь уровня {lvl}" }
+                };
                 return new AchievementRequirement
                 {
                     type = "player",
-                    description = $"达到等级 {lvl}",
-                    parameters = new Dictionary<string, string> { { "level", lvl } },
-                    description_en = $"Reach Level {lvl}"
+                    description = descs["zh-CN"],
+                    description_en = descs["en-US"],
+                    descriptions = descs,
+                    parameters = new Dictionary<string, string> { { "level", lvl } }
                 };
             }
 
@@ -939,12 +1104,26 @@ namespace BlockStoryItemDumper
                 string name = pet.name ?? "";
                 var param = new Dictionary<string, string> { { "level", lvl } };
                 if (!string.IsNullOrEmpty(name)) param["name"] = name;
+                var descs = new Dictionary<string, string>();
+                foreach (var (lc, _) in TargetLocales)
+                {
+                    string petLoc = string.IsNullOrEmpty(name) ? "" : TranslateEntityName(allLocaleSheets, lc, SheetTitle.Mobs, name);
+                    descs[lc] = lc switch
+                    {
+                        "zh-CN" => string.IsNullOrEmpty(petLoc) ? $"宠物达到等级 {lvl}" : $"宠物 {petLoc} 达到等级 {lvl}",
+                        "zh-TW" => string.IsNullOrEmpty(petLoc) ? $"寵物達到等級 {lvl}" : $"寵物 {petLoc} 達到等級 {lvl}",
+                        "ja-JP" => string.IsNullOrEmpty(petLoc) ? $"ペットをレベル {lvl} にする" : $"ペット {petLoc} をレベル {lvl} にする",
+                        "ru-RU" => string.IsNullOrEmpty(petLoc) ? $"Повысить уровень питомца до {lvl}" : $"Повысить уровень питомца {petLoc} до {lvl}",
+                        _ => string.IsNullOrEmpty(petLoc) ? $"Reach pet level {lvl}" : $"Reach {petLoc} level {lvl}"
+                    };
+                }
                 return new AchievementRequirement
                 {
                     type = "pet",
-                    description = string.IsNullOrEmpty(name) ? $"宠物达到等级 {lvl}" : $"宠物 {name} 达到等级 {lvl}",
-                    parameters = param,
-                    description_en = string.IsNullOrEmpty(name) ? $"Reach pet level {lvl}" : $"Reach {name} level {lvl}"
+                    description = descs["zh-CN"],
+                    description_en = descs["en-US"],
+                    descriptions = descs,
+                    parameters = param
                 };
             }
 
@@ -953,49 +1132,111 @@ namespace BlockStoryItemDumper
                 string dist = tr.distance.ToString();
                 string travelType = tr.type ?? "Walk";
                 double km = tr.distance / 1000.0;
-                string zhVerb = travelType switch
+                var descs = new Dictionary<string, string>
                 {
-                    "Walk" => "步行",
-                    "Mount" => "骑乘移动",
-                    "Vehicle" => "驾驶载具移动",
-                    "Fly" => "飞行",
-                    "Swim" => "游泳",
-                    _ => $"{travelType} 移动"
+                    {
+                        "zh-CN",
+                        (travelType switch
+                        {
+                            "Walk" => "步行",
+                            "Mount" => "骑乘移动",
+                            "Vehicle" => "驾驶载具移动",
+                            "Fly" => "飞行",
+                            "Swim" => "游泳",
+                            _ => $"{travelType} 移动"
+                        }) + $" {dist} 米 ({km:F1}公里)"
+                    },
+                    {
+                        "zh-TW",
+                        (travelType switch
+                        {
+                            "Walk" => "步行",
+                            "Mount" => "騎乘移動",
+                            "Vehicle" => "駕駛載具移動",
+                            "Fly" => "飛行",
+                            "Swim" => "游泳",
+                            _ => $"{travelType} 移動"
+                        }) + $" {dist} 公尺 ({km:F1}公里)"
+                    },
+                    { "en-US", $"{travelType} {dist} meters" },
+                    {
+                        "ja-JP",
+                        (travelType switch
+                        {
+                            "Walk" => "徒歩で",
+                            "Mount" => "騎乗で",
+                            "Vehicle" => "乗り物で",
+                            "Fly" => "飛行で",
+                            "Swim" => "遊泳で",
+                            _ => $"{travelType} で"
+                        }) + $" {dist} m 移動"
+                    },
+                    {
+                        "ru-RU",
+                        (travelType switch
+                        {
+                            "Walk" => "Пройти пешком",
+                            "Mount" => "Проехать верхом",
+                            "Vehicle" => "Проехать на транспорте",
+                            "Fly" => "Пролететь",
+                            "Swim" => "Проплыть",
+                            _ => $"Преодолеть ({travelType})"
+                        }) + $" {dist} м"
+                    }
                 };
                 return new AchievementRequirement
                 {
                     type = "travel",
-                    description = $"{zhVerb} {dist} 米 ({km:F1}公里)",
+                    description = descs["zh-CN"],
+                    description_en = descs["en-US"],
+                    descriptions = descs,
                     parameters = new Dictionary<string, string>
                     {
                         { "type", travelType },
                         { "distance", dist }
-                    },
-                    description_en = $"{travelType} {dist} meters"
+                    }
                 };
             }
 
             if (option is AchieveXml.Daily daily)
             {
                 string cnt = daily.count.ToString();
+                var descs = new Dictionary<string, string>
+                {
+                    { "zh-CN", $"完成 {cnt} 个每日任务" },
+                    { "zh-TW", $"完成 {cnt} 個每日任務" },
+                    { "en-US", $"Complete {cnt} daily quests" },
+                    { "ja-JP", $"デイリークエストを {cnt} 回クリア" },
+                    { "ru-RU", $"Выполнить ежедневных заданий: {cnt}" }
+                };
                 return new AchievementRequirement
                 {
                     type = "daily",
-                    description = $"完成 {cnt} 个每日任务",
-                    parameters = new Dictionary<string, string> { { "count", cnt } },
-                    description_en = $"Complete {cnt} daily quests"
+                    description = descs["zh-CN"],
+                    description_en = descs["en-US"],
+                    descriptions = descs,
+                    parameters = new Dictionary<string, string> { { "count", cnt } }
                 };
             }
 
             if (option is AchieveXml.DailyGift gift)
             {
                 string cnt = gift.count.ToString();
+                var descs = new Dictionary<string, string>
+                {
+                    { "zh-CN", $"连续领取 {cnt} 天每日礼物" },
+                    { "zh-TW", $"連續領取 {cnt} 天每日禮物" },
+                    { "en-US", $"Receive {cnt} consecutive daily gifts" },
+                    { "ja-JP", $"デイリーギフトを {cnt} 日連続で受け取る" },
+                    { "ru-RU", $"Получить ежедневных подарков подряд: {cnt}" }
+                };
                 return new AchievementRequirement
                 {
                     type = "dailygift",
-                    description = $"连续领取 {cnt} 天每日礼物",
-                    parameters = new Dictionary<string, string> { { "count", cnt } },
-                    description_en = $"Receive {cnt} consecutive daily gifts"
+                    description = descs["zh-CN"],
+                    description_en = descs["en-US"],
+                    descriptions = descs,
+                    parameters = new Dictionary<string, string> { { "count", cnt } }
                 };
             }
 
@@ -1004,12 +1245,26 @@ namespace BlockStoryItemDumper
                 string cnt = bb.count.ToString();
                 var param = new Dictionary<string, string> { { "count", cnt } };
                 if (!string.IsNullOrEmpty(bb.tool)) param["tool"] = bb.tool;
+                var descs = new Dictionary<string, string>();
+                foreach (var (lc, _) in TargetLocales)
+                {
+                    string toolLoc = string.IsNullOrEmpty(bb.tool) ? "" : TranslateEntityName(allLocaleSheets, lc, SheetTitle.ItemNames, bb.tool);
+                    descs[lc] = lc switch
+                    {
+                        "zh-CN" => string.IsNullOrEmpty(toolLoc) ? $"破坏 {cnt} 个方块" : $"使用 {toolLoc} 破坏 {cnt} 个方块",
+                        "zh-TW" => string.IsNullOrEmpty(toolLoc) ? $"破壞 {cnt} 個方塊" : $"使用 {toolLoc} 破壞 {cnt} 個方塊",
+                        "ja-JP" => string.IsNullOrEmpty(toolLoc) ? $"ブロックを {cnt} 個破壊" : $"{toolLoc} でブロックを {cnt} 個破壊",
+                        "ru-RU" => string.IsNullOrEmpty(toolLoc) ? $"Сломать блоков: {cnt}" : $"Сломать блоков ({toolLoc}): {cnt}",
+                        _ => string.IsNullOrEmpty(toolLoc) ? $"Break {cnt} blocks" : $"Break {cnt} blocks with {toolLoc}"
+                    };
+                }
                 return new AchievementRequirement
                 {
                     type = "breakblock",
-                    description = string.IsNullOrEmpty(bb.tool) ? $"破坏 {cnt} 个方块" : $"使用 {bb.tool} 破坏 {cnt} 个方块",
-                    parameters = param,
-                    description_en = string.IsNullOrEmpty(bb.tool) ? $"Break {cnt} blocks" : $"Break {cnt} blocks with {bb.tool}"
+                    description = descs["zh-CN"],
+                    description_en = descs["en-US"],
+                    descriptions = descs,
+                    parameters = param
                 };
             }
 
@@ -1024,20 +1279,38 @@ namespace BlockStoryItemDumper
                 };
                 if (!string.IsNullOrEmpty(kill.item)) param["item"] = kill.item;
 
-                string enemyZh = enemy == "Any" ? "任意敌人" : enemy;
-                string descZh = string.IsNullOrEmpty(kill.item)
-                    ? $"击杀 {cnt} 个 {enemyZh}"
-                    : $"使用 {kill.item} 击杀 {cnt} 个 {enemyZh}";
-                string descEn = string.IsNullOrEmpty(kill.item)
-                    ? $"Kill {cnt} {enemy}"
-                    : $"Kill {cnt} {enemy} with {kill.item}";
+                var descs = new Dictionary<string, string>();
+                foreach (var (lc, _) in TargetLocales)
+                {
+                    string enemyLoc = enemy == "Any"
+                        ? (lc switch
+                        {
+                            "zh-CN" => "任意敌人",
+                            "zh-TW" => "任意敵人",
+                            "ja-JP" => "任意の敵",
+                            "ru-RU" => "любых врагов",
+                            _ => "Any"
+                        })
+                        : TranslateEntityName(allLocaleSheets, lc, SheetTitle.Mobs, enemy);
+                    string itemLoc = string.IsNullOrEmpty(kill.item) ? "" : TranslateEntityName(allLocaleSheets, lc, SheetTitle.ItemNames, kill.item);
+
+                    descs[lc] = lc switch
+                    {
+                        "zh-CN" => string.IsNullOrEmpty(itemLoc) ? $"击杀 {cnt} 个 {enemyLoc}" : $"使用 {itemLoc} 击杀 {cnt} 个 {enemyLoc}",
+                        "zh-TW" => string.IsNullOrEmpty(itemLoc) ? $"擊殺 {cnt} 個 {enemyLoc}" : $"使用 {itemLoc} 擊殺 {cnt} 個 {enemyLoc}",
+                        "ja-JP" => string.IsNullOrEmpty(itemLoc) ? $"{enemyLoc} を {cnt} 体倒す" : $"{itemLoc} で {enemyLoc} を {cnt} 体倒す",
+                        "ru-RU" => string.IsNullOrEmpty(itemLoc) ? $"Убить {enemyLoc}: {cnt}" : $"Убить {enemyLoc} с помощью {itemLoc}: {cnt}",
+                        _ => string.IsNullOrEmpty(itemLoc) ? $"Kill {cnt} {enemyLoc}" : $"Kill {cnt} {enemyLoc} with {itemLoc}"
+                    };
+                }
 
                 return new AchievementRequirement
                 {
                     type = "kill",
-                    description = descZh,
-                    parameters = param,
-                    description_en = descEn
+                    description = descs["zh-CN"],
+                    description_en = descs["en-US"],
+                    descriptions = descs,
+                    parameters = param
                 };
             }
 
@@ -1052,26 +1325,45 @@ namespace BlockStoryItemDumper
                 };
                 if (item.data != 0) param["data"] = item.data.ToString();
 
+                var descs = new Dictionary<string, string>();
+                foreach (var (lc, _) in TargetLocales)
+                {
+                    string itemLoc = TranslateEntityName(allLocaleSheets, lc, SheetTitle.ItemNames, itemName);
+                    descs[lc] = lc switch
+                    {
+                        "zh-CN" => $"收集 {cnt} 个 {itemLoc}",
+                        "zh-TW" => $"收集 {cnt} 個 {itemLoc}",
+                        "ja-JP" => $"{itemLoc} を {cnt} 個収集",
+                        "ru-RU" => $"Собрать {itemLoc}: {cnt}",
+                        _ => $"Collect {cnt} {itemLoc}"
+                    };
+                }
+
                 return new AchievementRequirement
                 {
                     type = "collect",
-                    description = $"收集 {cnt} 个 {itemName}",
-                    parameters = param,
-                    description_en = $"Collect {cnt} {itemName}"
+                    description = descs["zh-CN"],
+                    description_en = descs["en-US"],
+                    descriptions = descs,
+                    parameters = param
                 };
             }
 
             string fallbackType = option.GetType().Name.ToLowerInvariant();
+            var fallbackDescs = TargetLocales.ToDictionary(x => x.LocaleCode, _ => fallbackType);
             return new AchievementRequirement
             {
                 type = fallbackType,
                 description = fallbackType,
-                parameters = new Dictionary<string, string>(),
-                description_en = fallbackType
+                description_en = fallbackType,
+                descriptions = fallbackDescs,
+                parameters = new Dictionary<string, string>()
             };
         }
 
-        private static List<AchievementRewardRecord> BuildAchievementRewards(AchieveXml.Reward[] rewards)
+        private static List<AchievementRewardRecord> BuildAchievementRewards(
+            AchieveXml.Reward[] rewards,
+            Dictionary<string, Dictionary<SheetTitle, Dictionary<string, string>>> allLocaleSheets)
         {
             var list = new List<AchievementRewardRecord>();
             if (rewards == null) return list;
@@ -1084,12 +1376,26 @@ namespace BlockStoryItemDumper
                 {
                     var param = new Dictionary<string, string> { { "recipe", r.recipe } };
                     if (!string.IsNullOrEmpty(r.type)) param["type"] = r.type;
+                    var descs = new Dictionary<string, string>();
+                    foreach (var (lc, _) in TargetLocales)
+                    {
+                        string recipeLoc = TranslateEntityName(allLocaleSheets, lc, SheetTitle.ItemNames, r.recipe);
+                        descs[lc] = lc switch
+                        {
+                            "zh-CN" => $"解锁配方: {recipeLoc}",
+                            "zh-TW" => $"解鎖配方: {recipeLoc}",
+                            "ja-JP" => $"レシピ解放: {recipeLoc}",
+                            "ru-RU" => $"Открыть рецепт: {recipeLoc}",
+                            _ => $"Unlock recipe: {recipeLoc}"
+                        };
+                    }
                     list.Add(new AchievementRewardRecord
                     {
                         type = "recipe",
-                        description = $"解锁配方: {r.recipe}",
-                        parameters = param,
-                        description_en = $"Unlock recipe: {r.recipe}"
+                        description = descs["zh-CN"],
+                        description_en = descs["en-US"],
+                        descriptions = descs,
+                        parameters = param
                     });
                 }
                 else if (!string.IsNullOrEmpty(r.item))
@@ -1101,23 +1407,39 @@ namespace BlockStoryItemDumper
                         { "count", cnt.ToString() }
                     };
                     if (r.data != 0) param["data"] = r.data.ToString();
+                    var descs = new Dictionary<string, string>();
+                    foreach (var (lc, _) in TargetLocales)
+                    {
+                        string itemLoc = TranslateEntityName(allLocaleSheets, lc, SheetTitle.ItemNames, r.item);
+                        descs[lc] = $"{itemLoc} x{cnt}";
+                    }
                     list.Add(new AchievementRewardRecord
                     {
                         type = "item",
-                        description = $"{r.item} x{cnt}",
-                        parameters = param,
-                        description_en = $"{r.item} x{cnt}"
+                        description = descs["zh-CN"],
+                        description_en = descs["en-US"],
+                        descriptions = descs,
+                        parameters = param
                     });
                 }
                 else if (r.exp > 0)
                 {
                     string expStr = r.exp.ToString();
+                    var descs = new Dictionary<string, string>
+                    {
+                        { "zh-CN", $"经验值 +{expStr}" },
+                        { "zh-TW", $"經驗值 +{expStr}" },
+                        { "en-US", $"Experience +{expStr}" },
+                        { "ja-JP", $"経験値 +{expStr}" },
+                        { "ru-RU", $"Опыт +{expStr}" }
+                    };
                     list.Add(new AchievementRewardRecord
                     {
                         type = "exp",
-                        description = $"经验值 +{expStr}",
-                        parameters = new Dictionary<string, string> { { "exp", expStr } },
-                        description_en = $"Experience +{expStr}"
+                        description = descs["zh-CN"],
+                        description_en = descs["en-US"],
+                        descriptions = descs,
+                        parameters = new Dictionary<string, string> { { "exp", expStr } }
                     });
                 }
             }
@@ -1295,6 +1617,7 @@ namespace BlockStoryItemDumper
         private sealed class ItemsDatabaseOutput
         {
             public string version { get; set; }
+            public List<string> locales { get; set; }
             public int total_items { get; set; }
             public Dictionary<string, string> atlas_mapping { get; set; }
             public List<ItemRecord> items { get; set; }
@@ -1307,6 +1630,7 @@ namespace BlockStoryItemDumper
             public int databaseID { get; set; }
             public string name_en { get; set; }
             public string name_zh { get; set; }
+            public Dictionary<string, string> names { get; set; }
             public string icon_sprite { get; set; }
             public string icon_atlas { get; set; }
             public string icon_path { get; set; }
@@ -1318,6 +1642,7 @@ namespace BlockStoryItemDumper
         private sealed class PetsDatabaseOutput
         {
             public string version { get; set; }
+            public List<string> locales { get; set; }
             public int total_pets { get; set; }
             public List<PetRecord> pets { get; set; }
         }
@@ -1329,6 +1654,7 @@ namespace BlockStoryItemDumper
             public string name { get; set; }
             public string name_en { get; set; }
             public string name_zh { get; set; }
+            public Dictionary<string, string> names { get; set; }
             public string soul_item_name { get; set; }
             public string icon_sprite { get; set; }
             public string icon_path { get; set; }
@@ -1337,6 +1663,7 @@ namespace BlockStoryItemDumper
         private sealed class MobMappingOutput
         {
             public string description { get; set; }
+            public List<string> locales { get; set; }
             public SpawnerBlockInfo block_info { get; set; }
             public List<MobMappingEntry> mappings { get; set; }
             public MobMappingNotes notes { get; set; }
@@ -1349,6 +1676,7 @@ namespace BlockStoryItemDumper
             public int database_id { get; set; }
             public string block_name { get; set; }
             public string block_name_zh { get; set; }
+            public Dictionary<string, string> block_names { get; set; }
             public int category { get; set; }
         }
 
@@ -1359,6 +1687,7 @@ namespace BlockStoryItemDumper
             public int mob_id { get; set; }
             public string display_name_en { get; set; }
             public string display_name_zh { get; set; }
+            public Dictionary<string, string> display_names { get; set; }
         }
 
         private sealed class MobMappingNotes
@@ -1378,6 +1707,7 @@ namespace BlockStoryItemDumper
 
         private sealed class AchievementsMeta
         {
+            public List<string> locales { get; set; }
             public int total_count { get; set; }
             public Dictionary<string, AchievementCategoryMeta> categories { get; set; }
             public int hidden_count { get; set; }
@@ -1395,6 +1725,7 @@ namespace BlockStoryItemDumper
             public string id { get; set; }
             public string title { get; set; }
             public string title_cn { get; set; }
+            public Dictionary<string, string> titles { get; set; }
             public string category { get; set; }
             public int category_id { get; set; }
             public bool hidden { get; set; }
@@ -1410,6 +1741,7 @@ namespace BlockStoryItemDumper
             public string description { get; set; }
             public Dictionary<string, string> parameters { get; set; }
             public string description_en { get; set; }
+            public Dictionary<string, string> descriptions { get; set; }
         }
 
         private sealed class AchievementRewardRecord
@@ -1418,6 +1750,7 @@ namespace BlockStoryItemDumper
             public string description { get; set; }
             public Dictionary<string, string> parameters { get; set; }
             public string description_en { get; set; }
+            public Dictionary<string, string> descriptions { get; set; }
         }
     }
 }
