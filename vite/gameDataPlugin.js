@@ -110,20 +110,22 @@ function normalizeAndVerifyIconPath(iconPath, itemsDir) {
  * 根据原始数据表在编译期生成规范化的游戏数据（物品、怪物、刷怪箱、宠物、成就）
  *
  * @param {string} projectRoot 项目根目录
- * @param {{ syncAchievementsToTauri?: boolean }} [options]
  */
-export function compileGameData(projectRoot, options = {}) {
-  const { syncAchievementsToTauri = true } = options;
-
+export function compileGameData(projectRoot) {
   const itemsDir = path.join(projectRoot, 'src', 'assets', 'Items');
   const uiDir = path.join(projectRoot, 'src', 'assets', 'ui');
-  const tauriDbDir = path.join(projectRoot, 'src-tauri', 'database');
 
   const itemsJsonPath = path.join(itemsDir, 'items_database.json');
   const mobsJsonPath = path.join(itemsDir, 'antique_spawner_mob_mapping.json');
   const petsJsonPath = path.join(itemsDir, 'pets_database.json');
   const rawAchievementsPath = path.join(itemsDir, 'achievements_database.json');
-  const tauriAchievementsPath = path.join(tauriDbDir, 'achievements_database.json');
+  // 兼容旧路径（若尚未迁移到 src/assets/Items/）
+  const legacyAchievementsPath = path.join(
+    projectRoot,
+    'src-tauri',
+    'database',
+    'achievements_database.json'
+  );
 
   const warnings = [];
 
@@ -354,29 +356,16 @@ export function compileGameData(projectRoot, options = {}) {
     autoDiscoveredPetCount++;
   }
 
-  // ==================== 4. 编译成就表并按需同步到 Tauri 资源目录 ====================
-  let achievementsSourcePath = tauriAchievementsPath;
-  if (fs.existsSync(rawAchievementsPath)) {
-    achievementsSourcePath = rawAchievementsPath;
-    if (syncAchievementsToTauri) {
-      const rawContent = fs.readFileSync(rawAchievementsPath, 'utf-8');
-      const currentTauriContent = fs.existsSync(tauriAchievementsPath)
-        ? fs.readFileSync(tauriAchievementsPath, 'utf-8')
-        : null;
-      if (currentTauriContent !== rawContent) {
-        fs.mkdirSync(tauriDbDir, { recursive: true });
-        fs.writeFileSync(tauriAchievementsPath, rawContent, 'utf-8');
-      }
-    }
-  }
+  // ==================== 4. 编译成就表（与其他数据表一致，编译期直接内联进程序本体） ====================
+  const achievementsSourcePath = fs.existsSync(rawAchievementsPath)
+    ? rawAchievementsPath
+    : legacyAchievementsPath;
 
-  const rawAchievementsDb = readJsonIfExists(achievementsSourcePath) || {
-    meta: { total_count: 0, categories: {}, hidden_count: 0, quest_locked_count: 0 },
-    achievements: [],
-  };
-  const achievements = Array.isArray(rawAchievementsDb.achievements)
-    ? rawAchievementsDb.achievements
-    : [];
+  const rawAchievementsDb = readJsonIfExists(achievementsSourcePath);
+  if (!rawAchievementsDb || !Array.isArray(rawAchievementsDb.achievements)) {
+    throw new Error(`[game-data] 缺少有效的成就数据表: ${rawAchievementsPath}`);
+  }
+  const achievements = rawAchievementsDb.achievements;
   const achievementMeta = rawAchievementsDb.meta || {
     total_count: achievements.length,
     categories: {},
@@ -406,7 +395,6 @@ export function compileGameData(projectRoot, options = {}) {
       mobsJsonPath,
       petsJsonPath,
       rawAchievementsPath,
-      tauriAchievementsPath,
     ],
   };
 }
@@ -420,7 +408,7 @@ export function gameDataPlugin() {
   let cachedPayload = null;
 
   const rebuild = () => {
-    cachedPayload = compileGameData(projectRoot, { syncAchievementsToTauri: true });
+    cachedPayload = compileGameData(projectRoot);
     const { meta } = cachedPayload;
     const summary = `[game-data] 已编译原始数据表: 物品 ${meta.itemCount} | 怪物 ${meta.mobCount} | 刷怪箱 ${meta.spawnerBlockCount} | 宠物 ${meta.petCount}${meta.autoDiscoveredPetCount > 0 ? ` (自动发现 ${meta.autoDiscoveredPetCount})` : ''} | 成就 ${meta.achievementCount}`;
     if (viteLogger) {

@@ -77,11 +77,11 @@
 
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue';
-import { invoke } from '@tauri-apps/api/core';
 import { Search } from '@element-plus/icons-vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import { useSaveEditorStore } from '../../stores/saveEditor';
 import { difficultyToSuffix } from '../../utils/difficulty';
+import { loadEditableAchievements } from '../../utils/achievements';
 import AchievementProgressSlider from './AchievementProgressSlider.vue';
 
 const store = useSaveEditorStore();
@@ -120,49 +120,42 @@ const difficultyLabel = computed(() => {
 });
 
 // 监听难度切换
-watch(() => store.activeMode, async () => {
+watch(() => store.activeMode, () => {
   if (store.decryptedData) {
-    await loadAchievements();
+    loadAchievements();
   }
 });
 
 // 监听存档加载
-watch(() => store.decryptedData, async (newData) => {
+watch(() => store.decryptedData, (newData) => {
   if (newData) {
-    await loadAchievements();
+    loadAchievements();
+  } else {
+    achievements.value = [];
   }
 });
 
-onMounted(async () => {
+onMounted(() => {
   if (store.decryptedData) {
-    await loadAchievements();
+    loadAchievements();
   }
 });
 
-async function loadAchievements() {
-  // 创造模式没有成就系统，直接清空并不调用后端查询
-  if (isCreativeMode.value) {
+function loadAchievements() {
+  // 创造模式没有成就系统，直接清空
+  if (!store.decryptedData || isCreativeMode.value) {
     achievements.value = [];
     return;
   }
 
   const suffix = difficultyToSuffix(store.activeMode);
+  const loaded = loadEditableAchievements(store.decryptedData, suffix);
 
-  try {
-    const loaded = await invoke('load_editable_achievements', {
-      data: store.decryptedData,
-      suffix
-    });
-    // 记录每个成就上次已确认的数值，便于取消完成时精准撤销
-    achievements.value = loaded.map(item => ({
-      ...item,
-      committed_value: item.current_value
-    }));
-  } catch (error) {
-    ElMessage.error(`加载成就数据失败: ${error}`);
-    console.error(error);
-    achievements.value = [];
-  }
+  // 记录每个成就上次已确认的数值，便于取消完成时精准撤销
+  achievements.value = loaded.map(item => ({
+    ...item,
+    committed_value: item.current_value
+  }));
 }
 
 /**

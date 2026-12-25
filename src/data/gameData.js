@@ -73,13 +73,33 @@ export function getPetDisplayName(petName) {
 // ==================== 成就元数据 ====================
 export const ACHIEVEMENTS = Object.freeze(achievements);
 export const ACHIEVEMENT_META = Object.freeze(achievementMeta);
+// 按英文标题保留全部定义（兼容同名成就如 "Fire Essence" 同时存在击杀与收集两个条目）
+export const ACHIEVEMENTS_LIST_BY_TITLE = (() => {
+  const grouped = new Map();
+  for (const achievement of ACHIEVEMENTS) {
+    if (!achievement?.title) continue;
+    let bucket = grouped.get(achievement.title);
+    if (!bucket) {
+      bucket = [];
+      grouped.set(achievement.title, bucket);
+    }
+    bucket.push(achievement);
+  }
+  return grouped;
+})();
+// 首条匹配索引（与原 Rust .find() 语义保持一致）
 export const ACHIEVEMENTS_BY_TITLE = new Map(
-  ACHIEVEMENTS.map((achievement) => [achievement.title, achievement])
+  Array.from(ACHIEVEMENTS_LIST_BY_TITLE.entries()).map(([title, list]) => [title, list[0]])
 );
 
 export function getAchievementByTitle(titleEn) {
   if (!titleEn) return null;
   return ACHIEVEMENTS_BY_TITLE.get(titleEn) || null;
+}
+
+export function getAchievementsByTitle(titleEn) {
+  if (!titleEn) return [];
+  return ACHIEVEMENTS_LIST_BY_TITLE.get(titleEn) || [];
 }
 
 // ==================== 编译期统计信息 ====================

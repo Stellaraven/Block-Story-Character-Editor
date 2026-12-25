@@ -24,7 +24,6 @@ from pathlib import Path
 DEFAULT_DUMP_DIR = Path(r"E:\SteamLibrary\steamapps\common\BlockStory\BepInEx\BlockStoryDump")
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 TARGET_ITEMS_DIR = PROJECT_ROOT / "src" / "assets" / "Items"
-TARGET_TAURI_DB_DIR = PROJECT_ROOT / "src-tauri" / "database"
 ICON_FOLDERS = ("split_icons", "split_blocks", "split_blocks_transparent")
 
 
@@ -265,9 +264,8 @@ def apply_sync(
         print(f"[已写入] {TARGET_ITEMS_DIR / 'pets_database.json'}")
 
     if new_achievements is not None:
-        TARGET_TAURI_DB_DIR.mkdir(parents=True, exist_ok=True)
-        save_json(TARGET_TAURI_DB_DIR / "achievements_database.json", new_achievements)
-        print(f"[已写入] {TARGET_TAURI_DB_DIR / 'achievements_database.json'}")
+        save_json(TARGET_ITEMS_DIR / "achievements_database.json", new_achievements)
+        print(f"[已写入] {TARGET_ITEMS_DIR / 'achievements_database.json'}")
 
     copied_total = 0
     for folder in ICON_FOLDERS:
@@ -344,7 +342,7 @@ def main() -> None:
     dump_ach_path = args.dump_dir / "achievements_database.json"
     new_achievements = None
     if dump_ach_path.exists():
-        old_ach_path = TARGET_TAURI_DB_DIR / "achievements_database.json"
+        old_ach_path = TARGET_ITEMS_DIR / "achievements_database.json"
         new_achievements = load_json(dump_ach_path)
         if old_ach_path.exists():
             old_ach = load_json(old_ach_path)
