@@ -2,7 +2,7 @@
   <div class="quick-slot">
     <!-- 快捷栏区域 -->
     <div class="slot-section">
-      <h3 class="slot-title">快捷栏</h3>
+      <h3 class="slot-title">{{ t('inventory.quickSlot') }}</h3>
 
       <div class="slot-grid">
         <InventorySlot
@@ -26,7 +26,7 @@
 
     <!-- 制作栏区域（2×2 方形，位于快捷栏下方中央） -->
     <div class="slot-section craft-section">
-      <h3 class="slot-title">制作栏</h3>
+      <h3 class="slot-title">{{ t('inventory.craftTable') }}</h3>
 
       <div class="craft-grid">
         <InventorySlot
@@ -53,6 +53,7 @@
 <script setup>
 import { computed, onUnmounted } from 'vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
+import { useI18n } from '../../i18n';
 import {
   useInventoryDrag,
   readSlotFromSave,
@@ -64,6 +65,7 @@ const QUICK_PANEL_ID = 'QuickSlot';
 const CRAFT_PANEL_ID = 'CraftTable2x2';
 
 const store = useSaveEditorStore();
+const { t } = useI18n();
 const {
   dragState,
   startInventoryDrag,

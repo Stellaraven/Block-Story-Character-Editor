@@ -3,7 +3,7 @@
 
     <!-- 上方：刷怪箱预览区 (保持每页 2行3列 布局，超出时垂直滚动，静态网格不因拖动改变位置) -->
     <div class="spawner-preview-section">
-      <div class="section-title">刷怪箱列表 (拖动到物品栏)</div>
+      <div class="section-title">{{ t('spawnerEditor.spawnerListTitle') }}</div>
       <div class="spawner-grid">
         <div
           v-for="spawner in spawnerBlocks"
@@ -13,8 +13,8 @@
           @dragstart="handleSpawnerDragStart($event, spawner)"
           @dragend="endDrag"
           @mouseenter="showTooltip($event, spawner)"
-          @mouseleave="hideTooltip(spawner)"
-          @mousemove="updateTooltipPosition($event, spawner)"
+          @mouseleave="hideTooltip"
+          @mousemove="updateTooltipPosition($event)"
         >
           <!-- 物品图标 -->
           <div class="spawner-icon-wrapper">
@@ -28,22 +28,23 @@
             />
             <div v-else class="item-placeholder">?</div>
           </div>
-
-          <!-- Tooltip -->
-          <Teleport to="body">
-            <div
-              v-if="spawner.showTooltip && !isDragging"
-              class="spawner-tooltip"
-              :style="{ left: spawner.tooltipX + 'px', top: spawner.tooltipY + 'px' }"
-            >
-              <div class="tooltip-line">{{ formatSpawnerName(spawner.name_zh, currentMob.display_name_zh) }}</div>
-              <div class="tooltip-line">怪物类型：{{ currentMob.display_name_en }}</div>
-              <div class="tooltip-line">怪物ID：{{ currentMob.mob_id }}</div>
-              <div class="tooltip-hint">💡 拖动到物品栏添加刷怪箱</div>
-            </div>
-          </Teleport>
         </div>
       </div>
+
+      <!-- 统一自适应 Tooltip（自动计算视口边界，适配任意语言文本长度） -->
+      <Teleport to="body">
+        <div
+          v-if="hoveredSpawner && !isDragging"
+          ref="tooltipRef"
+          class="spawner-tooltip"
+          :style="{ left: `${tooltipPos.x}px`, top: `${tooltipPos.y}px` }"
+        >
+          <div class="tooltip-line">{{ formatSpawnerName(hoveredSpawner, currentMob) }}</div>
+          <div class="tooltip-line">{{ t('spawnerEditor.mobType', { name: getLocalizedMobName(currentMob) }) }}</div>
+          <div class="tooltip-line">{{ t('spawnerEditor.mobId', { id: currentMob.mob_id }) }}</div>
+          <div class="tooltip-hint">{{ t('spawnerEditor.dragHint') }}</div>
+        </div>
+      </Teleport>
     </div>
 
     <!-- 下方：怪物选择区 -->
@@ -52,7 +53,7 @@
       <div class="search-bar">
         <el-input
           v-model="searchQuery"
-          placeholder="搜索怪物（中文/英文/ID）..."
+          :placeholder="t('spawnerEditor.searchPlaceholder')"
           :prefix-icon="Search"
           clearable
           size="large"
@@ -79,8 +80,10 @@
               <span class="mob-type">{{ mob.mob_type }}</span>
               <span class="mob-separator">;</span>
               <span class="mob-name-en">{{ mob.display_name_en }}</span>
-              <span class="mob-separator">;</span>
-              <span class="mob-name-zh">{{ mob.display_name_zh }}</span>
+              <template v-if="isZh && mob.display_name_zh !== mob.display_name_en">
+                <span class="mob-separator">;</span>
+                <span class="mob-name-zh">{{ mob.display_name_zh }}</span>
+              </template>
               <span class="mob-separator">;</span>
               <span class="mob-id">{{ mob.mob_id }}</span>
             </div>
@@ -92,24 +95,27 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, reactive, computed, nextTick } from 'vue';
 import { Search } from '@element-plus/icons-vue';
 import { useInventoryDrag } from '../../composables/useInventoryDrag';
+import { useI18n } from '../../i18n';
 import { MOBS, SPAWNER_BLOCKS, getMobById } from '../../data/gameData';
 import { convertIconPath } from '../../utils/assetPath';
 
 const { isDragging, startCatalogDrag, endDrag } = useInventoryDrag();
+const { t, isZh } = useI18n();
 
-// 刷怪箱方块数据（由编译期原始数据表自动构建，挂载局部 Tooltip 交互状态）
+// 刷怪箱方块数据（由编译期原始数据表自动构建）
 const spawnerBlocks = ref(
   SPAWNER_BLOCKS.map(item => ({
     ...item,
-    imageError: false,
-    showTooltip: false,
-    tooltipX: 0,
-    tooltipY: 0
+    imageError: false
   }))
 );
+
+const hoveredSpawner = ref(null);
+const tooltipRef = ref(null);
+const tooltipPos = reactive({ x: 0, y: 0 });
 
 // 怪物列表（由编译期原始数据表自动构建，按 mob_id 升序）
 const totalMobs = MOBS.length;
@@ -176,10 +182,19 @@ const getItemIcon = (item) => {
   }
 };
 
-// 格式化刷怪箱名称（替换 {0} 占位符）
-const formatSpawnerName = (nameZh, mobNameZh) => {
-  if (!nameZh) return '';
-  return nameZh.replace('{0}', mobNameZh);
+// 按当前语言返回怪物显示名
+const getLocalizedMobName = (mob) => {
+  if (!mob) return '';
+  return isZh.value ? (mob.display_name_zh || mob.display_name_en) : (mob.display_name_en || mob.display_name_zh);
+};
+
+// 格式化刷怪箱名称（替换 {0} 占位符并适配中英文）
+const formatSpawnerName = (spawner, mob) => {
+  if (!spawner) return '';
+  const mobName = getLocalizedMobName(mob);
+  const template = isZh.value ? (spawner.name_zh || spawner.name_en) : spawner.name_en;
+  if (!template) return '';
+  return template.includes('{0}') ? template.replace('{0}', mobName) : `${template} (${mobName})`;
 };
 
 // 处理图片加载错误
@@ -199,7 +214,7 @@ const handleSearch = () => {
 
 // 拖出刷怪箱（携带当前选中的怪物 ID，不改变自身网格位置）
 const handleSpawnerDragStart = (event, spawner) => {
-  spawner.showTooltip = false;
+  hoveredSpawner.value = null;
   startCatalogDrag(
     event,
     {
@@ -214,19 +229,45 @@ const handleSpawnerDragStart = (event, spawner) => {
   );
 };
 
-// Tooltip 显示逻辑
+// Tooltip 显示与视口边界自适应定位逻辑
+const clampTooltipPosition = (clientX, clientY) => {
+  const offset = 12;
+  const margin = 12;
+  const el = tooltipRef.value;
+  const width = el?.offsetWidth || 240;
+  const height = el?.offsetHeight || 110;
+
+  let x = clientX + offset;
+  let y = clientY + offset;
+
+  if (x + width > window.innerWidth - margin) {
+    x = Math.max(margin, clientX - width - offset);
+  }
+  if (y + height > window.innerHeight - margin) {
+    y = Math.max(margin, clientY - height - offset);
+  }
+
+  tooltipPos.x = x;
+  tooltipPos.y = y;
+};
+
 const showTooltip = (event, spawner) => {
-  spawner.showTooltip = true;
-  updateTooltipPosition(event, spawner);
+  hoveredSpawner.value = spawner;
+  clampTooltipPosition(event.clientX, event.clientY);
+  nextTick(() => {
+    if (hoveredSpawner.value) {
+      clampTooltipPosition(event.clientX, event.clientY);
+    }
+  });
 };
 
-const hideTooltip = (spawner) => {
-  spawner.showTooltip = false;
+const hideTooltip = () => {
+  hoveredSpawner.value = null;
 };
 
-const updateTooltipPosition = (event, spawner) => {
-  spawner.tooltipX = event.clientX + 10;
-  spawner.tooltipY = event.clientY + 10;
+const updateTooltipPosition = (event) => {
+  if (!hoveredSpawner.value) return;
+  clampTooltipPosition(event.clientX, event.clientY);
 };
 </script>
 
@@ -338,7 +379,7 @@ const updateTooltipPosition = (event, spawner) => {
   color: rgba(255, 255, 255, 0.5);
 }
 
-/* Tooltip 样式 */
+/* Tooltip 样式（宽度按语言文本自适应，超长自动换行且不溢出视口） */
 .spawner-tooltip {
   position: fixed;
   background: url('../../assets/ui/semiop.png') center/cover;
@@ -348,14 +389,18 @@ const updateTooltipPosition = (event, spawner) => {
   pointer-events: none;
   z-index: 10000;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-  min-width: 200px;
+  width: max-content;
+  min-width: 180px;
+  max-width: min(380px, calc(100vw - 24px));
 }
 
 .tooltip-line {
   color: #fff;
   font-size: 14px;
-  line-height: 1.6;
-  white-space: nowrap;
+  line-height: 1.5;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 .tooltip-line:first-child {
@@ -372,6 +417,8 @@ const updateTooltipPosition = (event, spawner) => {
   padding-top: 6px;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
   text-align: center;
+  white-space: normal;
+  word-break: break-word;
 }
 
 /* ===== 怪物选择区 (下方 5/7) ===== */
@@ -415,8 +462,10 @@ const updateTooltipPosition = (event, spawner) => {
 
 .mob-btn {
   flex: 0 0 auto;
-  height: 48px;
-  padding: 0 16px;
+  min-height: 44px;
+  height: auto;
+  max-width: 100%;
+  padding: 6px 14px;
   background: url('../../assets/ui/txtbox.png') center/cover;
   border: 2px solid rgba(210, 180, 140, 0.5);
   border-radius: 6px;
@@ -425,7 +474,6 @@ const updateTooltipPosition = (event, spawner) => {
   display: flex;
   align-items: center;
   justify-content: center;
-  white-space: nowrap;
 }
 
 .mob-btn:hover {
@@ -443,7 +491,9 @@ const updateTooltipPosition = (event, spawner) => {
 .mob-btn-content {
   display: flex;
   align-items: center;
-  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 6px;
   font-size: 13px;
   color: #fff;
 }

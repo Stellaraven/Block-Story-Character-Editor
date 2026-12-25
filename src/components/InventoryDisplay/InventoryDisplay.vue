@@ -4,13 +4,13 @@
     <div class="main-display-area">
       <!-- 未加载存档时的提示 -->
       <div v-if="!store.decryptedData" class="empty-state">
-        <el-empty description="请先加载存档">
+        <el-empty :description="t('inventory.emptyTitle')">
           <template #image>
             <div class="empty-icon">📦</div>
           </template>
           <template #description>
-            <p class="empty-text">双击左侧存档列表加载存档文件</p>
-            <p class="empty-hint">加载后可以查看和编辑物品栏数据</p>
+            <p class="empty-text">{{ t('inventory.emptyText') }}</p>
+            <p class="empty-hint">{{ t('inventory.emptyHint') }}</p>
           </template>
         </el-empty>
       </div>
@@ -43,6 +43,7 @@
 <script setup>
 import { onMounted } from 'vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
+import { useI18n } from '../../i18n';
 import { getPetDisplayName } from '../../utils/pets';
 import PlayerInventory from './PlayerInventory.vue';
 import EquipmentSlot from './EquipmentSlot.vue';
@@ -51,6 +52,7 @@ import PetInventory from './PetInventory.vue';
 import PanelSwitcher from './PanelSwitcher.vue';
 
 const store = useSaveEditorStore();
+const { t } = useI18n();
 
 // 组件挂载时加载物品数据库
 onMounted(async () => {

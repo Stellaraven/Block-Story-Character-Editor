@@ -8,7 +8,7 @@
         alt=""
         @error="handleIconError"
       />
-      {{ petDisplayName }} 物品栏
+      {{ t('inventory.petInventoryTitle', { pet: petDisplayName }) }}
     </h3>
 
     <div class="inventory-grid">
@@ -31,9 +31,9 @@
     </div>
 
     <div class="inventory-info">
-      <span>槽位: {{ petSlots.length }}</span>
+      <span>{{ t('inventory.slotCount', { count: petSlots.length }) }}</span>
       <span>|</span>
-      <span>已使用: {{ usedSlots }}</span>
+      <span>{{ t('inventory.usedSlots', { count: usedSlots }) }}</span>
     </div>
   </div>
 </template>
@@ -41,6 +41,7 @@
 <script setup>
 import { computed, ref, watch, onUnmounted } from 'vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
+import { useI18n } from '../../i18n';
 import { getPetIconPath } from '../../utils/pets';
 import {
   useInventoryDrag,
@@ -55,7 +56,7 @@ const props = defineProps({
     type: String,
     required: true
   },
-  // 宠物显示名称(中文)
+  // 宠物显示名称(本地化)
   petDisplayName: {
     type: String,
     default: ''
@@ -63,6 +64,7 @@ const props = defineProps({
 });
 
 const store = useSaveEditorStore();
+const { t } = useI18n();
 const iconError = ref(false);
 const {
   dragState,

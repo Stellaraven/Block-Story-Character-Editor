@@ -8,10 +8,10 @@
           class="pet-icon"
           @error="handleIconError"
         />
-        <h3 class="title">{{ petDisplayName }} - 属性编辑</h3>
+        <h3 class="title">{{ t('attributes.petTitle', { pet: petDisplayName }) }}</h3>
       </div>
       <div class="difficulty-info">
-        <span class="label">当前难度：</span>
+        <span class="label">{{ t('attributes.currentDifficulty') }}</span>
         <span class="value">{{ modeName }}</span>
       </div>
     </div>
@@ -44,8 +44,8 @@
     </div>
 
     <div v-if="attributes.length === 0" class="empty-state">
-      <p>当前难度下没有可编辑的宠物属性</p>
-      <p class="hint">宠物可能尚未解锁或没有相关数据</p>
+      <p>{{ t('attributes.petEmpty') }}</p>
+      <p class="hint">{{ t('attributes.petEmptyHint') }}</p>
     </div>
   </div>
 </template>
@@ -53,7 +53,14 @@
 <script setup>
 import { computed } from 'vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
-import { PET_ATTRIBUTES, getPetAttributeKey, convertToType, isValidNumber } from '../../utils/attributeTranslations';
+import { useI18n } from '../../i18n';
+import {
+  PET_ATTRIBUTES,
+  getPetAttributeKey,
+  getPetAttributeLabel,
+  convertToType,
+  isValidNumber
+} from '../../utils/attributeTranslations';
 import { getUIAssetPath } from '../../utils/assetPath';
 import { getPetIconPath as resolvePetAvatar } from '../../utils/pets';
 
@@ -69,16 +76,15 @@ const props = defineProps({
 });
 
 const store = useSaveEditorStore();
+const { t } = useI18n();
 
 // 当前难度名称
 const modeName = computed(() => {
-  const modeMap = {
-    creative: '创造',
-    hardcore: '硬核',
-    survival: '生存',
-    story: '故事'
-  };
-  return modeMap[store.activeMode] || '未知';
+  const modeKey = store.activeMode;
+  if (modeKey === 'creative' || modeKey === 'hardcore' || modeKey === 'survival' || modeKey === 'story') {
+    return t(`difficulty.${modeKey}`);
+  }
+  return t('difficulty.unknown');
 });
 
 // 当前难度后缀
@@ -95,7 +101,7 @@ const attributes = computed(() => {
     return {
       key: attr.key,
       fullKey,
-      label: attr.label,
+      label: getPetAttributeLabel(attr.key, attr.label),
       type: attr.type,
       value: value !== undefined ? value : ''
     };
@@ -182,6 +188,8 @@ function handleEnter(attr, event) {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
   margin-bottom: 24px;
   padding-bottom: 16px;
   border-bottom: 2px solid rgba(255, 255, 255, 0.2);
@@ -251,9 +259,12 @@ function handleEnter(attr, event) {
 
 .attribute-label {
   flex: 1;
+  min-width: 0;
+  padding-right: 12px;
   font-size: 16px;
   color: #ffffff;
   font-weight: 500;
+  word-break: break-word;
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
 }
 

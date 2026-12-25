@@ -1,83 +1,95 @@
 <template>
   <div class="panel-switcher">
     <!-- 物品栏按钮 -->
-    <button
-      class="switch-btn"
-      :class="{ active: activePanel === 'inventory' }"
-      @click="switchPanel('inventory')"
-      title="人物物品栏"
-    >
-      <div class="btn-icon">
-        <img
-          :src="getUIAssetPath('PlayerProperties.png')"
-          class="pet-icon"
-          @error="handlePetIconError"
-        />
-      </div>
-      <span class="btn-label">物品栏</span>
-    </button>
+    <el-tooltip :content="t('inventory.playerInventory')" placement="left">
+      <button
+        class="switch-btn"
+        :class="{ active: activePanel === 'inventory' }"
+        @click="switchPanel('inventory')"
+      >
+        <div class="btn-icon">
+          <img
+            :src="getUIAssetPath('PlayerProperties.png')"
+            class="pet-icon"
+            @error="handlePetIconError"
+          />
+        </div>
+        <span class="btn-label">{{ t('inventory.playerInventoryShort') }}</span>
+      </button>
+    </el-tooltip>
 
     <!-- 装备栏按钮 -->
-    <button
-      class="switch-btn"
-      :class="{ active: activePanel === 'equipment' }"
-      @click="switchPanel('equipment')"
-      title="装备栏"
-    >
-      <div class="btn-icon">
-        <img
-          :src="getUIAssetPath('Equip.png')"
-          class="pet-icon"
-          @error="handlePetIconError"
-        />
-      </div>
-      <span class="btn-label">装备</span>
-    </button>
+    <el-tooltip :content="t('inventory.equipment')" placement="left">
+      <button
+        class="switch-btn"
+        :class="{ active: activePanel === 'equipment' }"
+        @click="switchPanel('equipment')"
+      >
+        <div class="btn-icon">
+          <img
+            :src="getUIAssetPath('Equip.png')"
+            class="pet-icon"
+            @error="handlePetIconError"
+          />
+        </div>
+        <span class="btn-label">{{ t('inventory.equipmentShort') }}</span>
+      </button>
+    </el-tooltip>
 
     <!-- 快捷栏 / 制作栏按钮 -->
-    <button
-      class="switch-btn"
-      :class="{ active: activePanel === 'quickslot' }"
-      @click="switchPanel('quickslot')"
-      title="快捷栏 / 制作栏"
-    >
-      <div class="btn-icon">
-        <img
-          :src="getUIAssetPath('Quickslot.png')"
-          class="pet-icon"
-          @error="handlePetIconError"
-        />
-      </div>
-      <span class="btn-label">快捷栏</span>
-    </button>
+    <el-tooltip :content="t('inventory.quickSlotAndCraftTooltip')" placement="left">
+      <button
+        class="switch-btn"
+        :class="{ active: activePanel === 'quickslot' }"
+        @click="switchPanel('quickslot')"
+      >
+        <div class="btn-icon">
+          <img
+            :src="getUIAssetPath('Quickslot.png')"
+            class="pet-icon"
+            @error="handlePetIconError"
+          />
+        </div>
+        <span class="btn-label">{{ t('inventory.quickSlot') }}</span>
+      </button>
+    </el-tooltip>
 
     <div class="divider"></div>
 
     <!-- 宠物按钮标题 -->
-    <div class="pet-section-title">宠物
-    </div>
+    <div class="pet-section-title">{{ t('inventory.pets') }}</div>
 
     <!-- 宠物按钮列表 -->
     <div class="pet-buttons">
-      <button
+      <el-tooltip
         v-for="pet in petList"
         :key="pet.name"
-        class="switch-btn pet-btn"
-        :class="{
-          active: activePanel === 'pet' && activePet === pet.name,
-          disabled: !pet.unlocked
-        }"
-        :disabled="!pet.unlocked"
-        @click="switchToPet(pet.name)"
-        :title="pet.unlocked ? `${pet.displayName} 物品栏` : `${pet.displayName} (未解锁)`"
+        :content="
+          pet.unlocked
+            ? t('inventory.petInventoryTooltip', { pet: pet.displayName })
+            : t('inventory.petLockedTooltip', { pet: pet.displayName })
+        "
+        placement="left"
       >
-        <img
-          :src="pet.iconUrl"
-          :alt="pet.displayName"
-          class="pet-icon"
-          @error="handlePetIconError"
-        />
-      </button>
+        <span class="tooltip-anchor" :class="{ 'is-disabled': !pet.unlocked }">
+          <button
+            class="switch-btn pet-btn"
+            :class="{
+              active: activePanel === 'pet' && activePet === pet.name,
+              disabled: !pet.unlocked
+            }"
+            :disabled="!pet.unlocked"
+            @click="switchToPet(pet.name)"
+          >
+            <img
+              :src="pet.iconUrl"
+              :alt="pet.displayName"
+              class="pet-icon"
+              @error="handlePetIconError"
+            />
+          </button>
+        </span>
+      </el-tooltip>
     </div>
   </div>
 </template>
@@ -85,10 +97,12 @@
 <script setup>
 import { computed, watch } from 'vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
+import { useI18n } from '../../i18n';
 import { getUIAssetPath } from '../../utils/assetPath';
 import { buildPetList, isPetUnlocked as checkPetUnlocked } from '../../utils/pets';
 
 const store = useSaveEditorStore();
+const { t } = useI18n();
 
 // 当前激活的面板
 const activePanel = computed(() => store.activeRightPanel);
@@ -140,12 +154,15 @@ function handlePetIconError(event) {
 
 <style scoped>
 .panel-switcher {
-  width: 80px;
+  width: max-content;
+  min-width: 84px;
+  max-width: 136px;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  padding: 12px 4px;
+  padding: 12px 8px;
   background: url('../../assets/ui/txtbox.png') center/cover;
   border-left: 2px solid rgba(255, 255, 255, 0.1);
   overflow-y: auto;
@@ -153,20 +170,31 @@ function handlePetIconError(event) {
   box-shadow: inset 2px 0 8px rgba(0, 0, 0, 0.3);
 }
 
+.tooltip-anchor {
+  display: inline-flex;
+  justify-content: center;
+}
+
+.tooltip-anchor.is-disabled {
+  cursor: not-allowed;
+}
+
 .switch-btn {
-  width: 64px;
-  height: 64px;
+  width: 100%;
+  min-width: 64px;
+  min-height: 64px;
+  height: auto;
   border: 2px solid transparent;
   border-radius: 8px;
   background: url('../../assets/ui/Button.png') center/cover;
   cursor: pointer;
   transition: all 0.3s;
-  padding: 6px;
+  padding: 6px 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 4px;
   color: #bbb;
 }
 
@@ -192,6 +220,7 @@ function handlePetIconError(event) {
 .btn-icon {
   width: 32px;
   height: 32px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -206,8 +235,10 @@ function handlePetIconError(event) {
   font-size: 11px;
   font-weight: 500;
   text-align: center;
-  line-height: 1;
-  white-space: nowrap;
+  line-height: 1.2;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 .divider {
@@ -223,8 +254,8 @@ function handlePetIconError(event) {
   text-align: center;
   margin: 4px 0;
   font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
+  word-break: break-word;
 }
 
 .pet-buttons {
@@ -236,8 +267,11 @@ function handlePetIconError(event) {
 }
 
 .pet-btn {
-  padding: 4px;
+  width: 60px;
+  min-width: 60px;
   height: 56px;
+  min-height: 56px;
+  padding: 4px;
 }
 
 .pet-icon {

@@ -1,15 +1,16 @@
 <template>
   <div class="progress-slider-control" :class="{ disabled }">
     <!-- 左侧减号按钮 -->
-    <button
-      type="button"
-      class="step-btn step-minus"
-      :disabled="disabled || isEditing || displayValue <= min"
-      title="减少 1"
-      @click="stepBy(-1)"
-    >
-      −
-    </button>
+    <el-tooltip :content="t('achievements.decreaseOne')" placement="top" :disabled="disabled || isEditing || displayValue <= min">
+      <button
+        type="button"
+        class="step-btn step-minus"
+        :disabled="disabled || isEditing || displayValue <= min"
+        @click="stepBy(-1)"
+      >
+        −
+      </button>
+    </el-tooltip>
 
     <!-- 中间可拖动滑块（数值显示在滑块内部，支持双击编辑） -->
     <div
@@ -52,7 +53,7 @@
           v-else
           ref="valueTextRef"
           class="slider-value-text"
-          :title="disabled ? '' : '拖动滑块调整，或双击数字直接输入'"
+          :title="disabled ? '' : t('achievements.sliderHint')"
           @dblclick.stop="startEditing"
         >
           {{ displayValue }} / {{ max }}
@@ -61,20 +62,24 @@
     </div>
 
     <!-- 右侧加号按钮 -->
-    <button
-      type="button"
-      class="step-btn step-plus"
-      :disabled="disabled || isEditing || (!allowExceedMax && displayValue >= max)"
-      title="增加 1"
-      @click="stepBy(1)"
-    >
-      +
-    </button>
+    <el-tooltip :content="t('achievements.increaseOne')" placement="top" :disabled="disabled || isEditing || (!allowExceedMax && displayValue >= max)">
+      <button
+        type="button"
+        class="step-btn step-plus"
+        :disabled="disabled || isEditing || (!allowExceedMax && displayValue >= max)"
+        @click="stepBy(1)"
+      >
+        +
+      </button>
+    </el-tooltip>
   </div>
 </template>
 
 <script setup>
 import { ref, computed, watch, nextTick, onUnmounted } from 'vue';
+import { useI18n } from '../../i18n';
+
+const { t } = useI18n();
 
 const props = defineProps({
   modelValue: {

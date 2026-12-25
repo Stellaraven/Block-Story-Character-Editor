@@ -1,9 +1,9 @@
 <template>
   <div class="player-attribute-editor">
     <div class="editor-header">
-      <h3 class="title">玩家属性编辑</h3>
+      <h3 class="title">{{ t('attributes.playerTitle') }}</h3>
       <div class="difficulty-info">
-        <span class="label">当前难度：</span>
+        <span class="label">{{ t('attributes.currentDifficulty') }}</span>
         <span class="value">{{ modeName }}</span>
       </div>
     </div>
@@ -36,7 +36,7 @@
     </div>
 
     <div v-if="attributes.length === 0" class="empty-state">
-      <p>当前难度下没有可编辑的玩家属性</p>
+      <p>{{ t('attributes.playerEmpty') }}</p>
     </div>
   </div>
 </template>
@@ -44,20 +44,25 @@
 <script setup>
 import { computed } from 'vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
-import { PLAYER_ATTRIBUTES, getPlayerAttributeKey, convertToType, isValidNumber } from '../../utils/attributeTranslations';
-import { ElMessage } from 'element-plus';
+import { useI18n } from '../../i18n';
+import {
+  PLAYER_ATTRIBUTES,
+  getPlayerAttributeKey,
+  getPlayerAttributeLabel,
+  convertToType,
+  isValidNumber
+} from '../../utils/attributeTranslations';
 
 const store = useSaveEditorStore();
+const { t } = useI18n();
 
 // 当前难度名称
 const modeName = computed(() => {
-  const modeMap = {
-    creative: '创造',
-    hardcore: '硬核',
-    survival: '生存',
-    story: '故事'
-  };
-  return modeMap[store.activeMode] || '未知';
+  const modeKey = store.activeMode;
+  if (modeKey === 'creative' || modeKey === 'hardcore' || modeKey === 'survival' || modeKey === 'story') {
+    return t(`difficulty.${modeKey}`);
+  }
+  return t('difficulty.unknown');
 });
 
 // 当前难度后缀
@@ -74,7 +79,7 @@ const attributes = computed(() => {
     return {
       key: attr.key,
       fullKey,
-      label: attr.label,
+      label: getPlayerAttributeLabel(attr.key, attr.label),
       type: attr.type,
       value: value !== undefined ? value : ''
     };
@@ -145,6 +150,8 @@ function handleEnter(attr, event) {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
   margin-bottom: 24px;
   padding-bottom: 16px;
   border-bottom: 2px solid rgba(255, 255, 255, 0.2);
@@ -201,9 +208,12 @@ function handleEnter(attr, event) {
 
 .attribute-label {
   flex: 1;
+  min-width: 0;
+  padding-right: 12px;
   font-size: 16px;
   color: #ffffff;
   font-weight: 500;
+  word-break: break-word;
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
 }
 

@@ -49,9 +49,18 @@ body {
   --el-color-info: #000000;
 }
 
-/* 按钮动画 */
+/* 按钮动画与多语言自适应宽度 */
 .el-button {
   transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+  width: auto;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.el-button > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .el-button:hover {
@@ -94,12 +103,19 @@ body {
 /* 消息提示优化 */
 .el-message {
   min-width: 320px;
+  max-width: min(640px, calc(100vw - 32px));
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
 }
 
-/* 工具提示优化 */
-.el-tooltip__popper {
-  max-width: 300px;
+/* Element Plus Tooltip 弹层：根据各语言文本自动伸缩宽度并在超长时优雅换行 */
+.el-popper.is-dark,
+.el-popper.is-light {
+  width: max-content;
+  max-width: min(380px, calc(100vw - 24px));
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.45;
 }
 
 /* 动画类 */

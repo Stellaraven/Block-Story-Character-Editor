@@ -1,20 +1,20 @@
 <template>
   <div class="achievement-editor">
     <div class="editor-header">
-      <h2>成就进度编辑器</h2>
+      <h2>{{ t('achievements.title') }}</h2>
       <el-tag v-if="store.activeMode" type="success">
-        当前难度: {{ difficultyLabel }}
+        {{ t('achievements.currentDifficulty', { mode: difficultyLabel }) }}
       </el-tag>
     </div>
 
-    <el-empty v-if="!store.decryptedData" description="请先加载存档" />
+    <el-empty v-if="!store.decryptedData" :description="t('achievements.loadSaveFirst')" />
 
     <div v-else-if="isCreativeMode" class="no-achievements">
-      <el-empty description="创造模式不支持成就系统" />
+      <el-empty :description="t('achievements.creativeUnsupported')" />
     </div>
 
     <div v-else-if="achievements.length === 0" class="no-achievements">
-      <el-empty description="当前难度下没有可编辑的成就" />
+      <el-empty :description="t('achievements.empty')" />
     </div>
 
     <template v-else>
@@ -22,7 +22,7 @@
       <div class="search-bar">
         <el-input
           v-model="searchQuery"
-          placeholder="搜索成就（中文名 / 英文名 / 描述）..."
+          :placeholder="t('achievements.searchPlaceholder')"
           :prefix-icon="Search"
           clearable
           size="large"
@@ -34,7 +34,7 @@
       </div>
 
       <div v-if="filteredAchievements.length === 0" class="no-achievements">
-        <el-empty description="未找到匹配的成就" />
+        <el-empty :description="t('achievements.noMatch')" />
       </div>
 
       <div v-else class="achievement-list">
@@ -44,21 +44,21 @@
           class="achievement-row"
           :class="{ 'completed': achievement.is_completed }"
         >
-          <!-- 左侧 1/3：成就名称（Tooltip 显示成就数据表中的 description） -->
+          <!-- 左侧：成就名称（Tooltip 按当前语言自适应显示条件描述） -->
           <el-tooltip
-            :content="achievement.description || achievement.description_en || achievement.title"
+            :content="getAchievementDescription(achievement)"
             placement="left"
             effect="dark"
           >
             <div class="achievement-name">
-              {{ achievement.title }}
-              <el-tag v-if="achievement.is_completed" type="success" size="small" style="margin-left: 8px">
-                已完成
+              <span class="achievement-title-text">{{ getAchievementTitle(achievement) }}</span>
+              <el-tag v-if="achievement.is_completed" type="success" size="small">
+                {{ t('achievements.completedTag') }}
               </el-tag>
             </div>
           </el-tooltip>
 
-          <!-- 右侧 2/3：可拖动滑块（两侧带 - / + 按钮，内部数字支持双击编辑，最小值 0） -->
+          <!-- 右侧：可拖动滑块（两侧带 - / + 按钮，内部数字支持双击编辑，最小值 0） -->
           <div class="achievement-progress">
             <AchievementProgressSlider
               :model-value="achievement.current_value"
@@ -80,15 +80,30 @@ import { ref, computed, onMounted, watch } from 'vue';
 import { Search } from '@element-plus/icons-vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import { useSaveEditorStore } from '../../stores/saveEditor';
+import { useI18n } from '../../i18n';
 import { difficultyToSuffix } from '../../utils/difficulty';
 import { loadEditableAchievements } from '../../utils/achievements';
 import AchievementProgressSlider from './AchievementProgressSlider.vue';
 
 const store = useSaveEditorStore();
+const { t, isZh } = useI18n();
 const achievements = ref([]);
 const searchQuery = ref('');
 
 const isCreativeMode = computed(() => store.activeMode === 'creative');
+
+function getAchievementTitle(achievement) {
+  return isZh.value
+    ? (achievement.title || achievement.title_en)
+    : (achievement.title_en || achievement.title);
+}
+
+function getAchievementDescription(achievement) {
+  if (isZh.value) {
+    return achievement.description || achievement.description_en || getAchievementTitle(achievement);
+  }
+  return achievement.description_en || achievement.description || getAchievementTitle(achievement);
+}
 
 // 按中英文标题及成就描述过滤
 const filteredAchievements = computed(() => {
@@ -110,13 +125,11 @@ const filteredAchievements = computed(() => {
 });
 
 const difficultyLabel = computed(() => {
-  const map = {
-    creative: '创造',
-    hardcore: '硬核',
-    survival: '生存',
-    story: '故事'
-  };
-  return map[store.activeMode] || '未知';
+  const modeKey = store.activeMode;
+  if (modeKey === 'creative' || modeKey === 'hardcore' || modeKey === 'survival' || modeKey === 'story') {
+    return t(`difficulty.${modeKey}`);
+  }
+  return t('difficulty.unknown');
 });
 
 // 监听难度切换
@@ -179,7 +192,7 @@ function applyCommittedProgress(targetKey, newValue) {
 async function handleProgressCommit(achievement, rawValue) {
   // 禁止编辑已完成的成就
   if (achievement.is_completed) {
-    ElMessage.warning('该成就已完成，无法修改进度');
+    ElMessage.warning(t('achievements.completedWarning'));
     return;
   }
 
@@ -206,22 +219,24 @@ async function handleProgressCommit(achievement, rawValue) {
     // 弹窗询问期间先在滑块上预览目标值；若点否则撤销回 prevValue
     achievement.current_value = nextValue;
 
-    const names = newlyCompleted.map(a => `「${a.title}」`).join('、');
+    const names = newlyCompleted
+      .map(a => t('achievements.nameQuote', { name: getAchievementTitle(a) }))
+      .join(t('achievements.nameSeparator'));
     const confirmText =
       newlyCompleted.length === 1
-        ? `当前进度将调整为 ${nextValue} / ${achievement.max_value}，已达到成就${names}的完成条件。是否确认完成该成就？（完成后将不可再修改）`
-        : `当前进度将调整为 ${nextValue}，将同时达到成就${names}的完成条件。是否确认完成这些成就？（完成后将不可再修改）`;
+        ? t('achievements.confirmSingle', { next: nextValue, max: achievement.max_value, names })
+        : t('achievements.confirmMultiple', { next: nextValue, names });
 
     try {
-      await ElMessageBox.confirm(confirmText, '确认完成成就', {
-        confirmButtonText: '是，完成成就',
-        cancelButtonText: '否，撤销修改',
+      await ElMessageBox.confirm(confirmText, t('achievements.confirmTitle'), {
+        confirmButtonText: t('achievements.confirmOk'),
+        cancelButtonText: t('achievements.confirmCancel'),
         type: 'warning',
         distinguishCancelAndClose: true
       });
 
       applyCommittedProgress(achievement.key, nextValue);
-      ElMessage.success(`成就${names}已完成！`);
+      ElMessage.success(t('achievements.completedSuccess', { names }));
     } catch {
       // 用户选择“否”或关闭弹窗：彻底撤销本次修改
       achievement.current_value = prevValue;
@@ -247,6 +262,8 @@ async function handleProgressCommit(achievement, rawValue) {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
   margin-bottom: 24px;
   padding-bottom: 16px;
   border-bottom: 2px solid #e4e7ed;
@@ -311,17 +328,28 @@ async function handleProgressCommit(achievement, rawValue) {
 }
 
 .achievement-name {
-  flex: 0 0 30%;
-  font-size: 16px;
+  flex: 0 1 36%;
+  min-width: 150px;
+  font-size: 15px;
   font-weight: bold;
-  color: #303133;
   cursor: help;
-  padding: 12px;
+  padding: 10px 12px;
   background: url('../../assets/ui/Button.png') center/cover;
   color: white;
   border-radius: 8px;
   text-align: center;
+  line-height: 1.3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.achievement-title-text {
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 .achievement-name:hover {

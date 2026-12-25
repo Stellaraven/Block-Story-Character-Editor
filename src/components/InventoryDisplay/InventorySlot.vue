@@ -41,29 +41,35 @@
       @input="handleCountInput"
     >{{ itemCount }}</span>
 
-    <!-- Tooltip 提示 - 使用 Teleport 传送到 body -->
+    <!-- Tooltip 提示 - 使用 Teleport 传送到 body 并自动适配视口边界与文本宽度 -->
     <Teleport to="body">
       <div
         v-if="showTooltip && hasItem"
+        ref="tooltipRef"
         class="tooltip"
         :style="tooltipPosition"
       >
         <div class="tooltip-name">{{ itemDisplayName }}</div>
-        <div class="tooltip-info">ID: {{ itemId }}</div>
-        <div class="tooltip-info" v-if="itemType">类型: {{ itemType }}</div>
-        <div class="tooltip-info" v-if="shouldShowData">
-          数据: {{ itemData }}
-          <span v-if="mobInfo" class="tooltip-mob-info">({{ mobInfo.display_name_zh }} / {{ mobInfo.display_name_en }})</span>
+        <div class="tooltip-info">{{ t('inventory.slotTooltip.id', { id: itemId }) }}</div>
+        <div class="tooltip-info" v-if="itemType">
+          {{ t('inventory.slotTooltip.type', { type: itemType }) }}
         </div>
-        <div v-if="imageError" class="tooltip-warning">⚠️ 图标缺失</div>
+        <div class="tooltip-info" v-if="shouldShowData">
+          {{ t('inventory.slotTooltip.data', { data: itemData }) }}
+          <span v-if="mobDisplayName" class="tooltip-mob-info">({{ mobDisplayName }})</span>
+        </div>
+        <div v-if="imageError" class="tooltip-warning">
+          {{ t('inventory.slotTooltip.missingIcon') }}
+        </div>
       </div>
     </Teleport>
   </div>
 </template>
 
 <script setup>
-import { ref, computed, reactive, watch } from 'vue';
+import { ref, computed, reactive, watch, nextTick } from 'vue';
 import { useInventoryDrag } from '../../composables/useInventoryDrag';
+import { useI18n } from '../../i18n';
 import { convertIconPath, getItemIconPath } from '../../utils/assetPath';
 import { getItemByName, getMobById, isSpawnerItem } from '../../data/gameData';
 
@@ -108,13 +114,14 @@ const props = defineProps({
 const emit = defineEmits(['update-count']);
 
 const { isDragging } = useInventoryDrag();
+const { t, isZh } = useI18n();
 const showTooltip = ref(false);
+const tooltipRef = ref(null);
 const imageError = ref(false);
 const tooltipPosition = reactive({
   position: 'fixed',
   left: '0px',
-  top: '0px',
-  transform: 'translate(-50%, -100%)'
+  top: '0px'
 });
 
 // 数量编辑相关
@@ -177,34 +184,49 @@ const itemIcon = computed(() => {
   return getItemIconPath(props.itemName, databaseId);
 });
 
-// 物品显示名称(中文)
+// 物品显示名称（根据当前界面语言切换中英文）
 const itemDisplayName = computed(() => {
-  return itemInfo.value?.name_zh || props.itemName || '未知物品';
+  if (!itemInfo.value) {
+    return props.itemName || t('inventory.slotTooltip.unknownItem');
+  }
+  return isZh.value
+    ? (itemInfo.value.name_zh || itemInfo.value.name_en)
+    : (itemInfo.value.name_en || itemInfo.value.name_zh);
 });
 
 // 物品 ID
 const itemId = computed(() => {
-  return itemInfo.value?.id ?? '未知';
+  return itemInfo.value?.id ?? t('inventory.slotTooltip.unknown');
 });
 
 // 物品类型
 const itemType = computed(() => {
   if (!itemInfo.value) return '';
 
-  const typeMap = {
-    0: '方块',
-    1: '工具/武器',
-    2: '消耗品',
-    4: '其他'
+  const typeKeyMap = {
+    0: 'inventory.itemTypes.block',
+    1: 'inventory.itemTypes.tool',
+    2: 'inventory.itemTypes.consumable',
+    4: 'inventory.itemTypes.other'
   };
 
-  return typeMap[itemInfo.value.databaseID] || '未知';
+  return t(typeKeyMap[itemInfo.value.databaseID] || 'inventory.itemTypes.unknown');
 });
 
 // 怪物信息（如果物品是刷怪箱且有 data 字段，按 O(1) 索引查找）
 const mobInfo = computed(() => {
   if (props.itemData === null || props.itemData === undefined) return null;
   return getMobById(props.itemData);
+});
+
+const mobDisplayName = computed(() => {
+  if (!mobInfo.value) return '';
+  if (isZh.value) {
+    return mobInfo.value.display_name_zh !== mobInfo.value.display_name_en
+      ? `${mobInfo.value.display_name_zh} / ${mobInfo.value.display_name_en}`
+      : mobInfo.value.display_name_en;
+  }
+  return mobInfo.value.display_name_en || mobInfo.value.display_name_zh;
 });
 
 // 判断是否应该显示 data 字段（只有刷怪箱物品才显示）
@@ -214,14 +236,35 @@ const shouldShowData = computed(() => {
   return isSpawnerItem(props.itemName);
 });
 
+function positionTooltipNearSlot(rect) {
+  const margin = 12;
+  const gap = 10;
+  const el = tooltipRef.value;
+  const width = el?.offsetWidth || 180;
+  const height = el?.offsetHeight || 90;
+
+  let left = rect.left + rect.width / 2 - width / 2;
+  left = Math.max(margin, Math.min(left, window.innerWidth - width - margin));
+
+  let top = rect.top - height - gap;
+  if (top < margin) {
+    top = Math.min(rect.bottom + gap, window.innerHeight - height - margin);
+  }
+
+  tooltipPosition.left = `${Math.round(left)}px`;
+  tooltipPosition.top = `${Math.round(top)}px`;
+}
+
 function handleMouseEnter(event) {
   if (hasItem.value && !isDragging.value) {
-    // 计算 tooltip 的绝对位置
     const rect = event.currentTarget.getBoundingClientRect();
-    tooltipPosition.left = `${rect.left + rect.width / 2}px`;
-    tooltipPosition.top = `${rect.top - 10}px`;
-
     showTooltip.value = true;
+    positionTooltipNearSlot(rect);
+    nextTick(() => {
+      if (showTooltip.value) {
+        positionTooltipNearSlot(rect);
+      }
+    });
   }
 }
 
@@ -449,14 +492,18 @@ function handleCountInput(event) {
   caret-color: white;
 }
 
-/* Tooltip 样式 - 通过 Teleport 渲染到 body，使用绝对定位 */
+/* Tooltip 样式 - 通过 Teleport 渲染到 body，按各语言文本自动伸缩宽度并防裁剪 */
 .tooltip {
   background: url('../../assets/ui/semiop.png') center/cover;
   border: 2px solid #666;
   border-radius: 8px;
   padding: 8px 12px;
+  width: max-content;
   min-width: 150px;
-  white-space: nowrap;
+  max-width: min(360px, calc(100vw - 24px));
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: break-word;
   z-index: 9999;
   pointer-events: none;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);

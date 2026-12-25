@@ -16,7 +16,7 @@
     </el-tabs>
 
     <div v-if="!store.decryptedData" class="empty-hint">
-      请先加载存档
+      {{ t('difficulty.loadSaveHint') }}
     </div>
   </div>
 </template>
@@ -24,17 +24,19 @@
 <script setup>
 import { computed } from 'vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
+import { useI18n } from '../../i18n';
 
 const store = useSaveEditorStore();
+const { t } = useI18n();
 
 // 所有可能的难度模式
 const allModes = computed(() => {
   if (!store.decryptedData) {
     return [
-      { key: 'creative', label: '创造', enabled: false },
-      { key: 'hardcore', label: '硬核', enabled: false },
-      { key: 'survival', label: '生存', enabled: false },
-      { key: 'story', label: '故事', enabled: false }
+      { key: 'creative', label: t('difficulty.creative'), enabled: false },
+      { key: 'hardcore', label: t('difficulty.hardcore'), enabled: false },
+      { key: 'survival', label: t('difficulty.survival'), enabled: false },
+      { key: 'story', label: t('difficulty.story'), enabled: false }
     ];
   }
 
@@ -49,11 +51,12 @@ function handleTabChange(newMode) {
 
 <style scoped>
 .difficulty-tabs {
-  height: 100%;
+  min-height: 40px;
   padding: 0 16px;
   display: flex;
   align-items: center;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 8px 16px;
 }
 
 .empty-hint {
@@ -63,7 +66,8 @@ function handleTabChange(newMode) {
 }
 
 :deep(.el-tabs) {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  max-width: 100%;
 }
 
 :deep(.el-tabs__header) {
@@ -74,7 +78,9 @@ function handleTabChange(newMode) {
 :deep(.el-tabs__item) {
   height: 40px;
   line-height: 40px;
+  padding: 0 16px;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 :deep(.el-tabs__item.is-disabled) {

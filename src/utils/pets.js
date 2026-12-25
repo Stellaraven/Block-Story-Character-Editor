@@ -10,11 +10,21 @@ import {
   PET_NAMES,
   PETS_BY_NAME,
   getPetByName,
-  getPetDisplayName,
 } from '../data/gameData';
+import { pickLocalizedText } from '../i18n';
 import { resolvePetIconPath } from './assetPath';
 
-export { PETS, PET_NAMES, getPetByName, getPetDisplayName };
+export { PETS, PET_NAMES, getPetByName };
+
+/**
+ * 获取当前界面语言下的宠物显示名称（中文环境显示中文名，非中文环境显示英文名）
+ */
+export function getPetDisplayName(petName) {
+  if (!petName) return '';
+  const pet = PETS_BY_NAME.get(petName);
+  if (!pet) return petName;
+  return pickLocalizedText(pet.displayName, pet.nameEn || pet.name) || petName;
+}
 
 // 宠物属性键后缀，用于从存档自动兜底识别未知新宠物
 const PET_RUNTIME_ATTR_SUFFIXES = [
@@ -91,7 +101,7 @@ export function discoverUnknownPetsInSave(decryptedData, suffix) {
 export function buildPetList(decryptedData, suffix) {
   const list = PETS.map((pet) => ({
     name: pet.name,
-    displayName: pet.displayName,
+    displayName: pickLocalizedText(pet.displayName, pet.nameEn || pet.name) || pet.name,
     iconUrl: resolvePetIconPath(pet.name, pet.iconPath, pet.iconSprite),
     unlocked: isPetUnlocked(decryptedData, pet.name, suffix),
   }));

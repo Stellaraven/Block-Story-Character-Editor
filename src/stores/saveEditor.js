@@ -3,6 +3,7 @@ import { defineStore, acceptHMRUpdate } from 'pinia';
 import { invoke } from '@tauri-apps/api/core';
 import { ElMessage } from 'element-plus';
 import { ITEMS, GAME_DATA_META } from '../data/gameData';
+import { t } from '../i18n';
 
 // 是否启用存档加解密相关功能（当前游戏已取消存档加密，暂时禁用；后续改为 true 即可恢复）
 export const ENCRYPTION_ENABLED = false;
@@ -44,10 +45,10 @@ export const useSaveEditorStore = defineStore('saveEditor', {
       if (!state.decryptedData) return [];
 
       const allModes = [
-        { key: 'creative', label: '创造', suffix: '_creative' },
-        { key: 'hardcore', label: '硬核', suffix: '_hardcore' },
-        { key: 'survival', label: '生存', suffix: '_survival' },
-        { key: 'story', label: '故事', suffix: '' }
+        { key: 'creative', label: t('difficulty.creative'), suffix: '_creative' },
+        { key: 'hardcore', label: t('difficulty.hardcore'), suffix: '_hardcore' },
+        { key: 'survival', label: t('difficulty.survival'), suffix: '_survival' },
+        { key: 'story', label: t('difficulty.story'), suffix: '' }
       ];
 
       return allModes.map(mode => ({
@@ -83,7 +84,7 @@ export const useSaveEditorStore = defineStore('saveEditor', {
       try {
         this.saveList = await invoke('scan_encrypted_folder');
       } catch (error) {
-        ElMessage.error(`加载存档列表失败: ${error}`);
+        ElMessage.error(t('messages.loadSaveListFailed', { error }));
         console.error(error);
       }
     },
@@ -102,11 +103,18 @@ export const useSaveEditorStore = defineStore('saveEditor', {
 
         ElMessage.success(
           ENCRYPTION_ENABLED
-            ? `存档 "${filename}" 加载成功（${result.encrypted ? '加密存档' : '明文存档'}）`
-            : `存档 "${filename}" 加载成功`
+            ? t('messages.loadSaveSuccessWithFormat', {
+                filename,
+                format: result.encrypted ? t('messages.formatEncrypted') : t('messages.formatPlain')
+              })
+            : t('messages.loadSaveSuccess', { filename })
         );
       } catch (error) {
-        ElMessage.error(ENCRYPTION_ENABLED ? `解密失败: ${error}` : `加载失败: ${error}`);
+        ElMessage.error(
+          ENCRYPTION_ENABLED
+            ? t('messages.decryptSaveFailed', { error })
+            : t('messages.loadSaveFailed', { error })
+        );
         console.error(error);
       } finally {
         this.isLoading = false;
@@ -117,7 +125,7 @@ export const useSaveEditorStore = defineStore('saveEditor', {
     // ENCRYPTION_ENABLED = false 时强制明文保存；开启后按 encrypt 参数或当前格式决定
     async saveSave({ encrypt = null } = {}) {
       if (!this.currentSaveFile) {
-        ElMessage.warning('没有加载的存档');
+        ElMessage.warning(t('messages.noLoadedSave'));
         return;
       }
 
@@ -137,14 +145,14 @@ export const useSaveEditorStore = defineStore('saveEditor', {
         this.currentSaveEncrypted = shouldEncrypt;
         ElMessage.success(
           ENCRYPTION_ENABLED
-            ? (shouldEncrypt ? '保存成功（已加密）' : '保存成功（明文）')
-            : '保存成功'
+            ? (shouldEncrypt ? t('messages.saveSuccessEncrypted') : t('messages.saveSuccessPlain'))
+            : t('messages.saveSuccess')
         );
 
         // 刷新列表：更新修改时间
         this.loadSaveList().catch(() => {});
       } catch (error) {
-        ElMessage.error(`保存失败: ${error}`);
+        ElMessage.error(t('messages.saveFailed', { error }));
         console.error(error);
       } finally {
         this.isLoading = false;
@@ -157,7 +165,6 @@ export const useSaveEditorStore = defineStore('saveEditor', {
 
       // 检测每个难度是否有数据
       const suffixes = ['_creative', '_hardcore', '_survival', ''];
-      const labels = ['创造', '硬核', '生存', '故事'];
       const keys = ['creative', 'hardcore', 'survival', 'story'];
 
       suffixes.forEach((suffix, index) => {
@@ -165,7 +172,7 @@ export const useSaveEditorStore = defineStore('saveEditor', {
         if (hasData) {
           modes.push({
             key: keys[index],
-            label: labels[index],
+            label: t(`difficulty.${keys[index]}`),
             suffix: suffix
           });
         }
@@ -197,7 +204,7 @@ export const useSaveEditorStore = defineStore('saveEditor', {
     // 重置每日任务
     async resetDailyQuests() {
       if (!this.decryptedData) {
-        ElMessage.warning('请先加载存档');
+        ElMessage.warning(t('messages.loadSaveFirst'));
         return;
       }
 
@@ -242,12 +249,17 @@ export const useSaveEditorStore = defineStore('saveEditor', {
 
         // 5. 显示结果
         if (resetCount > 0) {
-          ElMessage.success(`"${this.currentSaveFile}" 的每日任务已重置 (${resetCount} 个任务)`);
+          ElMessage.success(
+            t('messages.dailyResetSuccess', {
+              filename: this.currentSaveFile,
+              count: resetCount
+            })
+          );
         } else {
-          ElMessage.warning('没有已完成的每日任务需要重置');
+          ElMessage.warning(t('messages.dailyResetNone'));
         }
       } catch (error) {
-        ElMessage.error(`重置失败: ${error}`);
+        ElMessage.error(t('messages.dailyResetFailed', { error }));
         console.error(error);
       }
     },
@@ -255,7 +267,7 @@ export const useSaveEditorStore = defineStore('saveEditor', {
     // 导出存档 JSON 到 Dumpedjson 目录
     async exportDecryptedJson() {
       if (!this.decryptedData || !this.currentSaveFile) {
-        ElMessage.warning('请先加载存档');
+        ElMessage.warning(t('messages.loadSaveFirst'));
         return;
       }
 
@@ -267,10 +279,10 @@ export const useSaveEditorStore = defineStore('saveEditor', {
           keyOrder: Object.keys(this.decryptedData || {})
         });
 
-        ElMessage.success(`成功导出到: ${exportPath}`);
+        ElMessage.success(t('messages.exportJsonSuccess', { path: exportPath }));
         console.log('导出路径:', exportPath);
       } catch (error) {
-        ElMessage.error(`导出失败: ${error}`);
+        ElMessage.error(t('messages.exportJsonFailed', { error }));
         console.error(error);
       } finally {
         this.isLoading = false;

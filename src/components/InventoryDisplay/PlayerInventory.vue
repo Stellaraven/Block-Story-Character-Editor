@@ -1,6 +1,6 @@
 <template>
   <div class="player-inventory">
-    <h3 class="inventory-title">人物物品栏</h3>
+    <h3 class="inventory-title">{{ t('inventory.playerInventory') }}</h3>
 
     <div class="inventory-grid">
       <InventorySlot
@@ -22,7 +22,7 @@
     </div>
 
     <div class="inventory-info">
-      <span>如果要删除物品，将物品栏中的物品拖入到中间栏即可删除。</span>
+      <span>{{ t('inventory.deleteHint') }}</span>
     </div>
   </div>
 </template>
@@ -30,6 +30,7 @@
 <script setup>
 import { computed, onUnmounted } from 'vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
+import { useI18n } from '../../i18n';
 import {
   useInventoryDrag,
   readSlotFromSave,
@@ -39,6 +40,7 @@ import InventorySlot from './InventorySlot.vue';
 
 const PANEL_ID = 'Inventory';
 const store = useSaveEditorStore();
+const { t } = useI18n();
 const {
   dragState,
   startInventoryDrag,

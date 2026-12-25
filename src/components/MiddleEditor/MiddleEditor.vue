@@ -2,7 +2,7 @@
   <div class="middle-editor-container">
     <!-- 左侧功能切换按钮 -->
     <div class="left-function-buttons">
-      <el-tooltip content="物品查看器" placement="right">
+      <el-tooltip :content="t('middleEditor.itemBrowser')" placement="right">
         <button
           class="function-btn"
           :class="{ active: activeView === 'item-browser' }"
@@ -18,7 +18,7 @@
         </button>
       </el-tooltip>
 
-      <el-tooltip content="刷怪箱编辑器" placement="right">
+      <el-tooltip :content="t('middleEditor.spawnerEditor')" placement="right">
         <button
           class="function-btn"
           :class="{ active: activeView === 'spawner-editor' }"
@@ -35,7 +35,11 @@
       </el-tooltip>
 
       <el-tooltip
-        :content="isCreativeMode ? '成就编辑器（创造模式无成就系统）' : '成就编辑器'"
+        :content="
+          isCreativeMode
+            ? t('middleEditor.achievementEditorCreativeDisabled')
+            : t('middleEditor.achievementEditor')
+        "
         placement="right"
       >
         <span class="tooltip-anchor" :class="{ 'is-disabled': isCreativeMode }">
@@ -88,55 +92,66 @@
 
       <!-- 拖入删除视觉提示层（纯覆盖层，pointer-events: none，不引起任何布局偏移） -->
       <div v-if="isHoveringDeleteZone" class="delete-drop-overlay">
-        <div class="delete-drop-badge">松开鼠标删除该物品</div>
+        <div class="delete-drop-badge">{{ t('middleEditor.deleteDropBadge') }}</div>
       </div>
     </div>
 
     <!-- 右侧切换按钮 -->
     <div class="right-switch-buttons">
       <!-- 玩家属性按钮 -->
-      <button
-        class="switch-btn"
-        :class="{ active: activeTarget === 'player' }"
-        @click="switchToPlayer"
-        title="玩家属性"
-      >
-        <div class="btn-icon">
-          <img
-            :src="getUIAssetPath('PlayerProperties.png')"
-            class="icon-img"
-            @error="handleIconError"
-          />
-        </div>
-        <span class="btn-label">玩家</span>
-      </button>
+      <el-tooltip :content="t('middleEditor.playerAttributesTooltip')" placement="left">
+        <button
+          class="switch-btn"
+          :class="{ active: activeTarget === 'player' }"
+          @click="switchToPlayer"
+        >
+          <div class="btn-icon">
+            <img
+              :src="getUIAssetPath('PlayerProperties.png')"
+              class="icon-img"
+              @error="handleIconError"
+            />
+          </div>
+          <span class="btn-label">{{ t('middleEditor.player') }}</span>
+        </button>
+      </el-tooltip>
 
       <div class="divider"></div>
 
       <!-- 宠物按钮标题 -->
-      <div class="pet-section-title">宠物</div>
+      <div class="pet-section-title">{{ t('middleEditor.pets') }}</div>
 
       <!-- 宠物按钮列表 -->
       <div class="pet-buttons">
-        <button
+        <el-tooltip
           v-for="pet in petList"
           :key="pet.name"
-          class="switch-btn pet-btn"
-          :class="{
-            active: activeTarget === pet.name,
-            disabled: !pet.unlocked
-          }"
-          :disabled="!pet.unlocked"
-          @click="switchToPet(pet.name)"
-          :title="pet.unlocked ? `${pet.displayName} 属性` : `${pet.displayName} (未解锁)`"
+          :content="
+            pet.unlocked
+              ? t('middleEditor.petAttributesTooltip', { pet: pet.displayName })
+              : t('middleEditor.petLockedTooltip', { pet: pet.displayName })
+          "
+          placement="left"
         >
-          <img
-            :src="pet.iconUrl"
-            :alt="pet.displayName"
-            class="pet-icon"
-            @error="handleIconError"
-          />
-        </button>
+          <span class="tooltip-anchor" :class="{ 'is-disabled': !pet.unlocked }">
+            <button
+              class="switch-btn pet-btn"
+              :class="{
+                active: activeTarget === pet.name,
+                disabled: !pet.unlocked
+              }"
+              :disabled="!pet.unlocked"
+              @click="switchToPet(pet.name)"
+            >
+              <img
+                :src="pet.iconUrl"
+                :alt="pet.displayName"
+                class="pet-icon"
+                @error="handleIconError"
+              />
+            </button>
+          </span>
+        </el-tooltip>
       </div>
     </div>
   </div>
@@ -146,6 +161,7 @@
 import { ref, computed, watch } from 'vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
 import { useInventoryDrag } from '../../composables/useInventoryDrag';
+import { useI18n } from '../../i18n';
 import { difficultyToSuffix } from '../../utils/difficulty';
 import { getUIAssetPath } from '../../utils/assetPath';
 import { buildPetList, getPetDisplayName, isPetUnlocked as checkPetUnlocked } from '../../utils/pets';
@@ -156,6 +172,7 @@ import PlayerAttributeEditor from '../Attributes/PlayerAttributeEditor.vue';
 import PetAttributeEditor from '../Attributes/PetAttributeEditor.vue';
 
 const store = useSaveEditorStore();
+const { t } = useI18n();
 const {
   isHoveringDeleteZone,
   hoverDeleteZone,
@@ -322,12 +339,15 @@ function handleIconError(event) {
 }
 
 .right-switch-buttons {
-  width: 80px;
+  width: max-content;
+  min-width: 84px;
+  max-width: 132px;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  padding: 12px 4px;
+  padding: 12px 8px;
   background: url('../../assets/ui/txtbox.png') center/cover;
   border-left: 2px solid rgba(255, 255, 255, 0.1);
   overflow-y: auto;
@@ -336,18 +356,20 @@ function handleIconError(event) {
 }
 
 .switch-btn {
-  width: 64px;
-  height: 64px;
+  width: 100%;
+  min-width: 64px;
+  min-height: 64px;
+  height: auto;
   border: 2px solid transparent;
   background: url('../../assets/ui/Button.png') center/cover;
   cursor: pointer;
   transition: all 0.3s;
-  padding: 6px;
+  padding: 6px 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 4px;
   color: #bbb;
 }
 
@@ -373,6 +395,7 @@ function handleIconError(event) {
 .btn-icon {
   width: 32px;
   height: 32px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -389,8 +412,10 @@ function handleIconError(event) {
   font-size: 11px;
   font-weight: 500;
   text-align: center;
-  line-height: 1;
-  white-space: nowrap;
+  line-height: 1.2;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 .divider {
@@ -406,8 +431,8 @@ function handleIconError(event) {
   text-align: center;
   margin: 4px 0;
   font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
+  word-break: break-word;
 }
 
 .pet-buttons {
@@ -419,8 +444,11 @@ function handleIconError(event) {
 }
 
 .pet-btn {
-  padding: 4px;
+  width: 60px;
+  min-width: 60px;
   height: 56px;
+  min-height: 56px;
+  padding: 4px;
 }
 
 .pet-icon {

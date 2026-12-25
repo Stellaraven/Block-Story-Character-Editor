@@ -4,7 +4,7 @@
     <div class="search-bar">
       <el-input
         v-model="searchQuery"
-        placeholder="搜索物品（中文/英文）..."
+        :placeholder="t('itemBrowser.searchPlaceholder')"
         :prefix-icon="Search"
         clearable
         size="large"
@@ -40,10 +40,18 @@
             <div v-else class="item-placeholder">?</div>
           </div>
 
-          <!-- 物品名称 -->
+          <!-- 物品名称（随语言自动切换主副显示语言） -->
           <div class="item-names">
-            <div class="item-name-zh" :title="element.name_zh">{{ element.name_zh }}</div>
-            <div class="item-name-en" :title="element.name_en">{{ element.name_en }}</div>
+            <div class="item-name-primary" :title="getPrimaryItemName(element)">
+              {{ getPrimaryItemName(element) }}
+            </div>
+            <div
+              v-if="getSecondaryItemName(element)"
+              class="item-name-secondary"
+              :title="getSecondaryItemName(element)"
+            >
+              {{ getSecondaryItemName(element) }}
+            </div>
           </div>
         </div>
       </div>
@@ -51,7 +59,7 @@
       <!-- 空状态提示 -->
       <el-empty
         v-if="filteredItems.length === 0"
-        description="未找到匹配的物品"
+        :description="t('itemBrowser.noMatch')"
         class="empty-state"
       />
     </div>
@@ -62,10 +70,23 @@
 import { ref, reactive, computed } from 'vue';
 import { Search } from '@element-plus/icons-vue';
 import { useInventoryDrag } from '../../composables/useInventoryDrag';
+import { useI18n } from '../../i18n';
 import { ITEMS } from '../../data/gameData';
 import { convertIconPath } from '../../utils/assetPath';
 
 const { startCatalogDrag, endDrag } = useInventoryDrag();
+const { t, isZh } = useI18n();
+
+function getPrimaryItemName(item) {
+  return isZh.value ? (item.name_zh || item.name_en) : item.name_en;
+}
+
+function getSecondaryItemName(item) {
+  if (isZh.value) {
+    return item.name_en;
+  }
+  return item.name_zh && item.name_zh !== item.name_en ? item.name_zh : '';
+}
 
 // 搜索关键词
 const searchQuery = ref('');
@@ -218,7 +239,7 @@ function handleDragStart(event, item) {
   gap: 4px;
 }
 
-.item-name-zh {
+.item-name-primary {
   font-size: 12px;
   font-weight: bold;
   color: #000000;
@@ -228,28 +249,28 @@ function handleDragStart(event, item) {
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
-  word-break: break-all;
+  overflow-wrap: break-word;
+  word-break: normal;
   cursor: help;
   transition: color 0.2s;
 }
 
-.item-name-zh:hover {
+.item-name-primary:hover {
   color: #3cff00;
 }
 
-.item-name-en {
+.item-name-secondary {
   font-size: 12px;
   color: #ffffff;
   line-height: 1.1;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  word-break: break-all;
   cursor: help;
   transition: color 0.2s;
 }
 
-.item-name-en:hover {
+.item-name-secondary:hover {
   color: #51ff00;
 }
 

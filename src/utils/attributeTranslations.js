@@ -1,4 +1,6 @@
-// 玩家属性翻译映射
+import { t } from '../i18n';
+
+// 玩家属性定义
 export const PLAYER_ATTRIBUTES = [
   { key: 'Skill Points', label: '技能点', type: 'integer' },
   { key: 'Current Experience', label: '当前经验值', type: 'integer' },
@@ -19,13 +21,29 @@ export const PLAYER_ATTRIBUTES = [
   { key: 'Max Magic Damage', label: '最大魔法伤害', type: 'float' }
 ];
 
-// 宠物属性翻译映射
+// 宠物属性定义
 export const PET_ATTRIBUTES = [
   { key: 'Current Experience', label: '当前经验值', type: 'integer' },
   { key: 'Attack', label: '攻击力', type: 'float' },
   { key: 'Fireball', label: '火球伤害', type: 'float' },
   { key: 'MaxHealth', label: '最大生命值', type: 'float' }
 ];
+
+/**
+ * 获取当前界面语言下的玩家属性显示名
+ */
+export function getPlayerAttributeLabel(key, fallback = '') {
+  const translated = t(`attributes.player.${key}`);
+  return translated === `attributes.player.${key}` ? (fallback || key) : translated;
+}
+
+/**
+ * 获取当前界面语言下的宠物属性显示名
+ */
+export function getPetAttributeLabel(key, fallback = '') {
+  const translated = t(`attributes.pet.${key}`);
+  return translated === `attributes.pet.${key}` ? (fallback || key) : translated;
+}
 
 /**
  * 获取玩家属性的完整键名

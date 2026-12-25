@@ -1,6 +1,6 @@
 <template>
   <div class="equipment-slot">
-    <h3 class="slot-title">装备栏</h3>
+    <h3 class="slot-title">{{ t('inventory.equipment') }}</h3>
 
     <div class="equipment-layout">
       <!-- 上排: 头盔、胸甲、护腿、靴子 -->
@@ -41,13 +41,15 @@
     </div>
 
     <div class="equipment-note">
-      注意:装备栏不允许随便拖放物品来修改，请往其他栏位（如物品栏，宠物栏等）放入要穿的装备，进入游戏后穿上。
+      {{ t('inventory.equipmentNote') }}
     </div>
   </div>
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import { useSaveEditorStore } from '../../stores/saveEditor';
+import { useI18n } from '../../i18n';
 import {
   readSlotFromSave,
   updateSlotCountInSave
@@ -56,21 +58,22 @@ import InventorySlot from './InventorySlot.vue';
 
 const PANEL_ID = 'Equipment';
 const store = useSaveEditorStore();
+const { t } = useI18n();
 
 // 装备栏槽位映射 (不包含第6位)
 // 键名格式: Equipment_name_{slotId}{suffix} / Equipment_count_{slotId}{suffix} / Equipment_data_{slotId}{suffix}
-const topRowSlots = [
-  { slotId: 0, label: '头盔' },
-  { slotId: 1, label: '胸甲' },
-  { slotId: 2, label: '护腿' },
-  { slotId: 7, label: '靴子' }
-];
+const topRowSlots = computed(() => [
+  { slotId: 0, label: t('inventory.equipmentSlots.helmet') },
+  { slotId: 1, label: t('inventory.equipmentSlots.chestplate') },
+  { slotId: 2, label: t('inventory.equipmentSlots.leggings') },
+  { slotId: 7, label: t('inventory.equipmentSlots.boots') }
+]);
 
-const bottomRowSlots = [
-  { slotId: 4, label: '戒指' },
-  { slotId: 5, label: '交通工具' },
-  { slotId: 3, label: '项链' }
-];
+const bottomRowSlots = computed(() => [
+  { slotId: 4, label: t('inventory.equipmentSlots.ring') },
+  { slotId: 5, label: t('inventory.equipmentSlots.vehicle') },
+  { slotId: 3, label: t('inventory.equipmentSlots.necklace') }
+]);
 
 // 读取装备槽位数据（名称、耐久/数量、附加数据）
 function getSlot(slotId) {
@@ -119,6 +122,7 @@ function handleUpdateCount({ slotKey, newCount }) {
 
 .equipment-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 16px;
   justify-content: center;
   align-items: flex-start;
@@ -137,10 +141,13 @@ function handleUpdateCount({ slotKey, newCount }) {
   color: #ffd700;
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
   text-align: center;
-  padding: 4px 8px;
+  padding: 4px 10px;
   background: rgba(0, 0, 0, 0.5);
   border-radius: 6px;
   min-width: 80px;
+  width: max-content;
+  max-width: 148px;
+  word-break: break-word;
 }
 
 .equipment-note {
@@ -148,7 +155,9 @@ function handleUpdateCount({ slotKey, newCount }) {
   color: #ffae00;
   text-align: center;
   font-style: italic;
-  padding: 6px 12px;
+  line-height: 1.5;
+  max-width: 100%;
+  padding: 8px 14px;
   background: rgba(0, 0, 0, 0.3);
   border-radius: 6px;
 }

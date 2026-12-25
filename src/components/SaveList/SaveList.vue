@@ -7,14 +7,14 @@
     :class="{ 'is-dragging': isDragging }"
   >
     <div class="header">
-      <h3>存档列表</h3>
+      <h3>{{ t('saveList.title') }}</h3>
       <el-button
         size="small"
         type="primary"
         @click="refreshList"
         :loading="store.isLoading"
       >
-        刷新
+        {{ t('saveList.refresh') }}
       </el-button>
     </div>
 
@@ -24,7 +24,7 @@
         <el-icon :size="64">
           <Upload />
         </el-icon>
-        <p>释放以导入存档文件</p>
+        <p>{{ t('saveList.dropHint') }}</p>
       </div>
     </div>
 
@@ -52,7 +52,7 @@
                 effect="plain"
                 :type="save.encrypted ? 'success' : 'info'"
               >
-                {{ save.encrypted ? '加密' : '明文' }}
+                {{ save.encrypted ? t('topBar.tagEncrypted') : t('topBar.tagPlain') }}
               </el-tag>
             </div>
             <div class="save-time">{{ formatTime(save.last_modified) }}</div>
@@ -62,7 +62,7 @@
 
         <el-empty
           v-if="store.saveList.length === 0"
-          description="暂无存档文件"
+          :description="t('saveList.empty')"
         />
       </div>
     </el-scrollbar>
@@ -75,8 +75,10 @@ import { Document, Upload } from '@element-plus/icons-vue';
 import { ElMessage } from 'element-plus';
 import { invoke } from '@tauri-apps/api/core';
 import { useSaveEditorStore, ENCRYPTION_ENABLED } from '../../stores/saveEditor';
+import { useI18n } from '../../i18n';
 
 const store = useSaveEditorStore();
+const { locale, t } = useI18n();
 const isDragging = ref(false);
 
 // 刷新列表
@@ -93,7 +95,7 @@ async function loadSave(filename) {
 function formatTime(timestamp) {
   if (!timestamp) return '';
   const date = new Date(timestamp * 1000);
-  return date.toLocaleString('zh-CN');
+  return date.toLocaleString(locale.value);
 }
 
 // 格式化文件大小
@@ -131,7 +133,7 @@ async function handleDrop(event) {
   const chrFiles = files.filter(file => file.name.endsWith('.chr'));
 
   if (chrFiles.length === 0) {
-    ElMessage.warning('没有找到 .chr 存档文件');
+    ElMessage.warning(t('saveList.noChrFound'));
     return;
   }
 
@@ -156,7 +158,7 @@ async function handleDrop(event) {
       successCount++;
     } catch (error) {
       console.error(`导入文件 ${file.name} 失败:`, error);
-      ElMessage.error(`导入 ${file.name} 失败: ${error}`);
+      ElMessage.error(t('saveList.importOneFailed', { filename: file.name, error }));
       failCount++;
     }
   }
@@ -164,11 +166,11 @@ async function handleDrop(event) {
   // 刷新列表
   if (successCount > 0) {
     await store.loadSaveList();
-    ElMessage.success(`成功导入 ${successCount} 个存档文件`);
+    ElMessage.success(t('saveList.importSuccessCount', { count: successCount }));
   }
 
   if (failCount > 0 && successCount === 0) {
-    ElMessage.error(`导入失败: ${failCount} 个文件`);
+    ElMessage.error(t('saveList.importFailedCount', { count: failCount }));
   }
 
   store.isLoading = false;
@@ -218,14 +220,23 @@ async function handleDrop(event) {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   margin-bottom: 16px;
 }
 
 .header h3 {
   margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 18px;
   font-weight: bold;
   color: #303133;
+}
+
+.header :deep(.el-button) {
+  flex-shrink: 0;
 }
 
 .save-items {
